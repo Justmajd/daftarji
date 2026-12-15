@@ -41,7 +41,7 @@
     <div class="k">RoboCraft 2.0.0 · المرحلة الثانية · المسار الثالث: المالية والتمويل الأصغر</div>
     <h1>دفترجي: الوصف التقني <span class="en ltr">Daftarji</span></h1>
   </div>
-  <div class="k">كل البيانات اصطناعية 100%</div>
+  <div class="k" style="text-align:left;direction:ltr">daftarji.onrender.com<br>github.com/Justmajd/daftarji</div>
 </div>
 
 <section>
@@ -70,12 +70,12 @@
 </section>
 
 <section>
-  <h2>3. الأدوات الخارجية (استدعاءات حقيقية)</h2>
+  <h2>3. الأدوات الخارجية</h2>
   <table>
     <tr><th style="width:21%">الأداة</th><th>الاستخدام</th><th style="width:27%">الأثر الذي يمكن التحقق منه</th></tr>
-    <tr><td><span class="ltr">DeepSeek API</span></td><td>تخطيط الخطوات واستدعاء الأدوات عبر <span class="ltr">function calling</span> (واجهة متوافقة مع <span class="ltr">OpenAI</span>).</td><td>الخطة المعلنة في المحادثة وسجل الاستدعاءات.</td></tr>
-    <tr><td><span class="ltr">Google Sheets API v4</span></td><td>بعد كل موافقة يُضاف صف في ورقة «السجل»، وتُعاد كتابة ورقة «أرصدة - المحل». الدخول بحساب خدمة وتوقيع <span class="ltr">JWT (RS256)</span> مكتوب في الكود.</td><td>جدول جوجل حقيقي يتغيّر خارج المحادثة، ورابطه ظاهر في رأس المحاكي.</td></tr>
-    <tr><td><span class="ltr">WhatsApp Cloud API</span></td><td>محادثة صاحب المحل من هاتفه: أزرار الموافقة، واستلام ملف الكشف وتنزيله (من خوادم <span class="ltr">Meta</span> فقط)، وإرسال التقرير، وتذكير الزبون بقالب.</td><td>رسائل تصل لهاتف حقيقي. رسائل الزبائن تذهب إلى رقم الاختبار فقط.</td></tr>
+    <tr><td><span class="ltr">DeepSeek API</span><br><b class="ok">مفعّل على الموقع</b></td><td>تخطيط الخطوات واستدعاء الأدوات عبر <span class="ltr">function calling</span> (واجهة متوافقة مع <span class="ltr">OpenAI</span>).</td><td>الخطة المعلنة في المحادثة وسجل الاستدعاءات.</td></tr>
+    <tr><td><span class="ltr">Google Sheets API v4</span><br><b class="ok">مفعّل على الموقع</b></td><td>بعد كل موافقة يُضاف صف في ورقة «السجل»، وتُعاد كتابة ورقة «أرصدة - المحل». الدخول بحساب خدمة وتوقيع <span class="ltr">JWT (RS256)</span> مكتوب في الكود.</td><td>جدول جوجل حقيقي يتغيّر خارج المحادثة، ورابطه في رأس الموقع («📊 جوجل شيت»).</td></tr>
+    <tr><td><span class="ltr">WhatsApp Cloud API</span><br><span style="color:#6b7280">مبني ومختبَر، غير موصول بالعرض</span></td><td>محادثة صاحب المحل من هاتفه: أزرار الموافقة، واستلام ملف الكشف وتنزيله (من خوادم <span class="ltr">Meta</span> فقط)، وإرسال التقرير، وتذكير الزبون بقالب.</td><td>يعمل عند إضافة إعدادات Meta. العرض الحي يستخدم المحاكي بدلًا منه.</td></tr>
   </table>
   <p>أدوات الوكيل الداخلية: <code>close_month</code>، <code>list_overdue</code>، <code>customer_balance</code>، <code>check_transfers_from</code>، <code>list_transfers</code>، <code>parse_money</code>، <code>monthly_report</code>، و3 أدوات اقتراح <code>propose_*</code> هي الوحيدة التي تغيّر شيئًا، وكلها تنتظر الموافقة.</p>
 </section>
@@ -104,16 +104,17 @@
         <li>المطابقة مع الأسباب: دقة المطابقات العالية 99–100% على البيانات الاصطناعية (الهدف ≥95%)، والمتوسطة ≈79% وتُسأل للمالك.</li>
         <li>بوابة الموافقة مع التراجع وسجل التدقيق.</li>
         <li>تخطيط <span class="ltr">DeepSeek</span> مع مخطِّط احتياطي محلي، وفهم مبالغ العامية.</li>
-        <li>مرآة <span class="ltr">Google Sheets</span>، ومحوّل <span class="ltr">WhatsApp Cloud API</span>، وتقرير <span class="ltr">PDF</span> عربي.</li>
+        <li>مرآة <span class="ltr">Google Sheets</span> حقيقية، وتقرير <span class="ltr">PDF</span> عربي.</li>
         <li>مراجعة أسبوعية تلقائية تعمل بدون محادثة.</li>
-        <li>46 اختبارًا آليًا (<code>pytest</code>) وأمر تقييم للدقة شهريًا.</li>
+        <li>48 اختبارًا آليًا (<code>pytest</code>) وأمر تقييم للدقة شهريًا.</li>
+        <li>موقع منشور على <span class="ltr">Render</span> بأزرار بضغطة وحدة ولوحة ملخص للمحل.</li>
       </ul>
     </div>
     <div>
       <p class="no">✖ لم يُنجز بعد</p>
       <ul>
         <li>لا ربط مباشر مع البنك: التحويلات تأتي من ملف الكشف الذي يرسله صاحب المحل، لأن الوصول المصرفي المفتوح غير متاح للمحلات الصغيرة بعد.</li>
-        <li>قالب تذكير الزبائن على واتساب يحتاج موافقة <span class="ltr">Meta</span>، وحتى ذلك الحين يذهب إلى رقم الاختبار فقط.</li>
+        <li>واتساب الحقيقي غير موصول بالعرض: المحوّل جاهز ومختبَر، لكنه يحتاج حساب <span class="ltr">Meta</span> وموافقة على قالب التذكير.</li>
         <li>الرسائل الصوتية غير مدعومة بعد (نص فقط).</li>
         <li>لم يُجرَّب مع محل حقيقي؛ كل الاختبارات على بيانات اصطناعية.</li>
         <li>لا تسجيل ذاتي للمحلات: ربط كل محل برقم صاحبه يتم يدويًا في ملف الإعدادات.</li>
