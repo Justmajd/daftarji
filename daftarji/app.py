@@ -81,6 +81,20 @@ def status():
 FONTS = config.ROOT / "docs" / "fonts"
 
 
+@app.get("/api/sample-statement")
+def sample_statement(shop: str = Query(...)):
+    """The shop's November statement (synthetic), so a visitor can download it and send it back
+    through «ابعت كشف البنك» exactly as an owner would send the file from the bank's app."""
+    _known_shop(shop)
+    folder = config.DATA_DIR / "shops" / shop / "statements"
+    files = sorted(folder.glob("2026-11.*"))
+    if not files:
+        raise HTTPException(404, "no sample statement")
+    f = files[0]
+    name = f"كشف تجريبي - {ledger.shop(shop)['name_ar']} - تشرين الثاني 2026{f.suffix}"
+    return FileResponse(f, filename=name)
+
+
 @app.get("/fonts/{name}")
 def font(name: str):
     path = (FONTS / name).resolve()

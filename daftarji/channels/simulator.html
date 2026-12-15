@@ -158,6 +158,10 @@
   .wa-bar i { font-style: normal; color: #8e8e93; font-size: 16px; }
   .home { height: 22px; background: #f7f7f7; display: grid; place-items: center; }
   .home::after { content: ""; width: 36%; height: 5px; border-radius: 3px; background: #111; }
+  a.sample { display: block; text-align: center; margin-top: 10px; padding: 8px 10px; border-radius: 999px; background: #e7f5f2;
+             color: #0f6b5c; font-weight: 600; font-size: 12.5px; text-decoration: none; border: 1px dashed #9fd6cb; }
+  a.sample:hover { background: #d4efe9; }
+  #sample-top { text-decoration: none; }
 </style>
 </head>
 <body>
@@ -168,6 +172,7 @@
   </div>
   <select id="shop" aria-label="المحل"></select>
   <span class="pill dot" id="mode">…</span>
+  <a class="pill" id="sample-top" href="#" download>⬇️ كشف تجريبي</a>
   <a class="pill" id="sheet" target="_blank" rel="noopener" hidden>📊 جوجل شيت</a>
   <span class="spacer"></span>
   <button class="ghost" id="weekly" title="يشغّل الوكيل بدون أي محادثة">⏰ مراجعة أسبوعية تلقائية</button>
@@ -191,6 +196,7 @@
         <li>اضغط «سكّر الشهر». دفترجي بيطابق كل تحويل مع دين ويشرحلك ليش.</li>
         <li>راجع واضغط ✅. ما بيتغيّر إشي ولا بينبعث إشي قبل موافقتك.</li>
       </ol>
+      <a class="sample" id="sample" href="#" download>⬇️ ما عندك كشف؟ حمّل كشف تجريبي وجرّب</a>
     </div>
     <div class="safe">🔒 دفترجي ما بيحرّك مصاري أبدًا، وكل خطوة إلها تراجع. البيانات هون اصطناعية للعرض.</div>
   </aside>
@@ -393,7 +399,15 @@ async function upload(f) {
     {method: "POST", headers: {"Content-Type": f.type || "application/octet-stream"}, body: f}));
 }
 
-function setPhoneShop() { $("phone-shop").textContent = $("shop").selectedOptions[0]?.textContent.split(" · ")[0] || "المحل"; }
+function setSample() {
+  const opt = $("shop").selectedOptions[0];
+  const fmt = (opt?.textContent.split(" · ")[1] || "").replace("كشف ", "");
+  for (const id of ["sample", "sample-top"]) {
+    $(id).href = `/api/sample-statement?shop=${encodeURIComponent(shop)}`;
+    $(id).title = `كشف بنك تجريبي (${fmt || "ملف"}) لشهر تشرين الثاني. حمّله وبعدين ابعته بزر «ابعت كشف البنك».`;
+  }
+}
+function setPhoneShop() { setSample(); $("phone-shop").textContent = $("shop").selectedOptions[0]?.textContent.split(" · ")[0] || "المحل"; }
 $("shop").onchange = async () => { shop = $("shop").value; setPhoneShop(); resetView(); await loadExamples(); await poll(); };
 $("form").onsubmit = async (e) => {
   e.preventDefault();
