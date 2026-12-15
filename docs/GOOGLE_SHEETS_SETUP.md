@@ -36,6 +36,17 @@ GOOGLE_SERVICE_ACCOUNT_FILE=secrets/google-service-account.json
 
 The sheet gets a balances tab for each shop. Then start the server, close a month, and press «✅ اعتمد الكل». Daftarji replies «📊 سجّلت … حركة على جوجل شيت» with the link, and the rows appear in «السجل».
 
+## On Render (the live site)
+
+The key file must not go in the repo. Render keeps it as a **Secret File** instead:
+
+1. Render → your `daftarji` service → **Environment** → **Secret Files** → **Add Secret File**.
+   File name: `google-service-account.json`. Contents: paste the whole JSON file. Save.
+2. In the same page, add two environment variables:
+   - `GOOGLE_SHEET_ID` = the sheet ID
+   - `GOOGLE_SERVICE_ACCOUNT_FILE` = `/etc/secrets/google-service-account.json`
+3. Save and let it redeploy. On start, Daftarji writes every shop's balances to the sheet, and the site header shows «📊 جوجل شيت».
+
 ## For the judges
 
 To let judges check the sheet without editing it, share it as **Anyone with the link → Viewer** and put the link in the README. The sheet only ever contains synthetic data.
