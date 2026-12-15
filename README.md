@@ -28,6 +28,12 @@ Other messages to try:
 - `قديش على <name>؟`
 - `هل حوّل <name>؟`
 
+## Put it online (Render)
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/Justmajd/daftarji)
+
+The repo has a `render.yaml` Blueprint. On Render choose **New → Blueprint**, pick this repo, and paste a DeepSeek key when asked (or leave it empty to use the offline planner). The demo data is rebuilt on every start. On a public site, model calls are capped at 200 per hour (`DAFTARJI_LLM_PER_HOUR`); past that, the offline planner answers. Messages longer than 500 characters are cut. The free plan sleeps when idle, so the first visit can take about a minute.
+
 ## Sending a bank statement
 
 Daftarji has no live link to the bank. It knows about a transfer only once it has read the statement. The owner downloads the statement from the bank's app (CSV, Excel or PDF) and sends it:

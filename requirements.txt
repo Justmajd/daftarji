@@ -8,6 +8,7 @@ rapidfuzz
 openai
 python-dotenv
 httpx
+cryptography
 pytest
 uharfbuzz
 pypdfium2

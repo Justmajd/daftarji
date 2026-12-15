@@ -134,7 +134,7 @@ def messages(shop: str, after: int = 0):
 
 @app.post("/api/send")
 def send(body: Say):
-    text = body.text.strip()
+    text = body.text.strip()[: config.MAX_MESSAGE_CHARS]
     if not text:
         return {"ok": False}
     memory.owner_said(body.shop, text)

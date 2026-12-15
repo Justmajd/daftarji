@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import json
 import re
+import time
 
 from daftarji import config
 from daftarji.agent.tools import Tools, norm_ar, resolve_month
@@ -170,12 +171,23 @@ class Agent:
             if not r.get("ok"):
                 self.ch.send_text(shop, f"ما لقيت «{text}» بالدفتر. اكتب الاسم مثل ما هو مكتوب عندك.")
             return
-        if self.use_llm:
+        if self.use_llm and self._llm_budget_left():
             try:
                 return self._llm(shop, text)
             except Exception as e:  # network / quota: never leave the owner without an answer
                 self.ch.send_text(shop, f"(النموذج ما رد: {type(e).__name__}. بشتغل بالوضع المحلي.)")
         self._fallback(shop, text)
+
+    def _llm_budget_left(self) -> bool:
+        if not config.LLM_PER_HOUR:
+            return True
+        now = time.monotonic()
+        calls = [t for t in getattr(self, "_llm_calls", []) if now - t < 3600]
+        if len(calls) >= config.LLM_PER_HOUR:
+            self._llm_calls = calls
+            return False
+        self._llm_calls = calls + [now]
+        return True
 
     def handle_upload(self, shop: str, path) -> None:
         """The owner sent a bank statement file: read it, store the transfers, propose matches."""

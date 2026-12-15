@@ -1,0 +1,18 @@
+# Render Blueprint: deploys the Daftarji demo site from this repo.
+# On Render: New > Blueprint > pick this repo. It asks for DEEPSEEK_API_KEY (optional: without it the
+# offline planner answers). Every start resets the demo data, so each visitor session starts clean.
+services:
+  - type: web
+    name: daftarji
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python -m daftarji.cli prepare-demo && uvicorn daftarji.app:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/status
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: DEEPSEEK_API_KEY
+        sync: false
+      - key: DAFTARJI_LLM_PER_HOUR
+        value: "200"
