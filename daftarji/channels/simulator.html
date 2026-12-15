@@ -39,7 +39,7 @@
   main { display: grid; grid-template-columns: 290px minmax(0, 1fr) 340px; gap: 18px; padding: 18px 22px; max-width: 1500px; margin: 0 auto;
          height: calc(100vh - 66px); }
   @media (max-width: 1180px) { main { grid-template-columns: minmax(0, 1fr) 320px; } aside.side { display: none; } }
-  @media (max-width: 820px) { main { grid-template-columns: 1fr; height: auto; } .phone, .chat { height: 80vh; } }
+  @media (max-width: 820px) { main { grid-template-columns: 1fr; height: auto; } .chat { height: 80vh; } .phone { height: 680px; } }
 
   /* ---------- side: dashboard ---------- */
   aside.side { display: flex; flex-direction: column; gap: 12px; overflow-y: auto; }
@@ -125,14 +125,39 @@
   .compose .send { flex: none; height: 46px; border: 0; background: var(--brand); color: #fff; border-radius: 999px; padding: 0 22px; font-weight: 600; }
   .compose .send:hover { background: #0b5f58; }
 
-  /* ---------- customer phone ---------- */
-  .phone { background: #111; border-radius: 40px; padding: 10px; box-shadow: var(--shadow); display: flex; flex-direction: column; min-height: 0; }
-  .screen { background: var(--chat); border-radius: 31px; overflow: hidden; display: flex; flex-direction: column; flex: 1; min-height: 0; }
-  .screen .top { background: #fff; padding: 22px 16px 10px; text-align: center; border-bottom: 1px solid var(--line); position: relative; }
-  .screen .top::before { content: ""; position: absolute; top: 8px; left: 50%; transform: translateX(-50%); width: 80px; height: 6px; border-radius: 3px; background: #222; }
-  .screen .top b { display: block; font-size: 14px; } .screen .top small { color: var(--muted); font-size: 11px; }
-  .phone .feed { padding: 12px; }
-  .phone .msg { max-width: 92%; font-size: 13.5px; }
+  /* ---------- customer phone: a real phone shape ---------- */
+  .phone-col { display: flex; flex-direction: column; align-items: center; gap: 10px; min-height: 0; }
+  .phone-label { font-size: 13px; color: var(--muted); text-align: center; }
+  .phone-label b { color: var(--ink); }
+  .phone { position: relative; height: min(100% - 34px, 720px); aspect-ratio: 9 / 19.5; max-width: 100%;
+           background: #1c1c1e; border-radius: 52px; padding: 11px;
+           box-shadow: 0 0 0 2px #3a3a3c, 0 0 0 4px #121214, 0 24px 50px rgba(16,40,36,.25); display: flex; }
+  .phone::before, .phone::after { content: ""; position: absolute; width: 4px; border-radius: 2px; background: #2c2c2e; }
+  .phone::before { right: -6px; top: 170px; height: 70px; }              /* power */
+  .phone::after { left: -6px; top: 140px; height: 50px; box-shadow: 0 64px 0 #2c2c2e; }  /* volume */
+  .screen { background: #efe7dd; border-radius: 42px; overflow: hidden; display: flex; flex-direction: column; flex: 1; min-height: 0; position: relative; }
+  .island { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); width: 34%; height: 28px; background: #000; border-radius: 20px; z-index: 2; }
+  .status { direction: ltr; display: flex; justify-content: space-between; align-items: center; padding: 14px 26px 6px; font-size: 13px;
+            font-weight: 600; color: #111; background: #f7f7f7; height: 46px; }
+  .status .icons { display: flex; gap: 5px; align-items: center; }
+  .bars { display: flex; gap: 2px; align-items: flex-end; height: 11px; }
+  .bars i { width: 3px; background: #111; border-radius: 1px; }
+  .bars i:nth-child(1) { height: 4px; } .bars i:nth-child(2) { height: 6px; } .bars i:nth-child(3) { height: 8px; } .bars i:nth-child(4) { height: 11px; }
+  .batt { width: 23px; height: 11px; border: 1.5px solid #111; border-radius: 3px; padding: 1px; position: relative; }
+  .batt::after { content: ""; position: absolute; right: -4px; top: 3px; width: 2px; height: 4px; background: #111; border-radius: 0 1px 1px 0; }
+  .batt i { display: block; height: 100%; width: 78%; background: #111; border-radius: 1px; }
+  .wa-head { display: flex; align-items: center; gap: 9px; padding: 6px 12px 8px; background: #f7f7f7; border-bottom: 1px solid #e2e2e2; }
+  .wa-head .back { color: #0a84ff; font-size: 22px; line-height: 1; }
+  .wa-head .av { width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(135deg, #c7d2fe, #a5b4fc); display: grid; place-items: center; font-size: 15px; }
+  .wa-head b { display: block; font-size: 14px; line-height: 1.2; } .wa-head small { color: var(--muted); font-size: 11px; }
+  .phone .feed { padding: 10px; background: #efe7dd; background-image: radial-gradient(rgba(0,0,0,.035) 1px, transparent 1px); background-size: 14px 14px; }
+  .phone .msg { max-width: 90%; font-size: 13px; line-height: 1.6; border-radius: 12px; }
+  .phone .hint { font-size: 12.5px; }
+  .wa-bar { display: flex; gap: 8px; align-items: center; padding: 7px 10px 6px; background: #f7f7f7; border-top: 1px solid #e2e2e2; }
+  .wa-bar span { flex: 1; background: #fff; border: 1px solid #e2e2e2; border-radius: 18px; padding: 6px 12px; font-size: 12px; color: #aaa; }
+  .wa-bar i { font-style: normal; color: #8e8e93; font-size: 16px; }
+  .home { height: 22px; background: #f7f7f7; display: grid; place-items: center; }
+  .home::after { content: ""; width: 36%; height: 5px; border-radius: 3px; background: #111; }
 </style>
 </head>
 <body>
@@ -193,10 +218,17 @@
     </form>
   </section>
 
-  <section class="phone" aria-label="هواتف الزبائن">
-    <div class="screen">
-      <div class="top"><b>هواتف الزبائن (تجريبية)</b><small>ما بيوصلهم إلا اللي اعتمدته</small></div>
-      <div class="feed" id="customer-feed"><div class="hint">لسّا ما انبعثت أي رسالة لزبون.</div></div>
+  <section class="phone-col" aria-label="هاتف الزبون">
+    <div class="phone-label"><b>هاتف الزبون</b> (تجريبي) · ما بيوصله إلا اللي اعتمدته</div>
+    <div class="phone">
+      <div class="screen">
+        <div class="island"></div>
+        <div class="status"><span id="clock">9:41</span><span class="icons"><span class="bars"><i></i><i></i><i></i><i></i></span><span class="batt"><i></i></span></span></div>
+        <div class="wa-head"><span class="back">‹</span><span class="av">🏪</span><div><b id="phone-shop">المحل</b><small>حساب تجاري</small></div></div>
+        <div class="feed" id="customer-feed"><div class="hint">لسّا ما انبعثت أي رسالة لزبون.</div></div>
+        <div class="wa-bar"><i>＋</i><span>رسالة</span><i>🎤</i></div>
+        <div class="home"></div>
+      </div>
     </div>
   </section>
 </main>
@@ -348,6 +380,7 @@ async function init() {
     $("shop").appendChild(o);
   }
   shop = $("shop").value;
+  setPhoneShop();
   await loadExamples();
   await poll();
   setInterval(poll, 1200);
@@ -360,7 +393,8 @@ async function upload(f) {
     {method: "POST", headers: {"Content-Type": f.type || "application/octet-stream"}, body: f}));
 }
 
-$("shop").onchange = async () => { shop = $("shop").value; resetView(); await loadExamples(); await poll(); };
+function setPhoneShop() { $("phone-shop").textContent = $("shop").selectedOptions[0]?.textContent.split(" · ")[0] || "المحل"; }
+$("shop").onchange = async () => { shop = $("shop").value; setPhoneShop(); resetView(); await loadExamples(); await poll(); };
 $("form").onsubmit = async (e) => {
   e.preventDefault();
   const text = $("input").value.trim();
