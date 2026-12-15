@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دفترجي</title>
+<link rel="stylesheet" href="/fonts/plex-local.css">
+<style>
+  :root {
+    --bg: #f3f6f5; --panel: #ffffff; --ink: #0f1f1c; --muted: #6b7c78; --line: #e3eae8;
+    --brand: #0f766e; --brand-2: #14b8a6; --brand-soft: #e6f5f2;
+    --amber: #b45309; --amber-soft: #fff6e0; --red: #be123c; --red-soft: #fdecef;
+    --chat: #f6f2ea; --mine: #dcf7e3; --radius: 18px;
+    --shadow: 0 1px 2px rgba(16,40,36,.06), 0 8px 24px rgba(16,40,36,.06);
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body { margin: 0; font-family: "IBM Plex Sans Arabic", "SF Arabic", "Geeza Pro", Tahoma, sans-serif;
+         background: var(--bg); color: var(--ink); -webkit-font-smoothing: antialiased; }
+  button, input, select { font: inherit; }
+  button { cursor: pointer; }
+
+  /* ---------- top bar ---------- */
+  header { display: flex; align-items: center; gap: 14px; padding: 12px 22px; background: rgba(255,255,255,.85);
+           backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 5; flex-wrap: wrap; }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .mark { width: 40px; height: 40px; border-radius: 12px; background: linear-gradient(135deg, var(--brand), var(--brand-2));
+          color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 22px; box-shadow: 0 4px 12px rgba(15,118,110,.3); }
+  .brand h1 { font-size: 20px; margin: 0; line-height: 1.1; }
+  .brand .sub { font-size: 12px; color: var(--muted); }
+  header select { border: 1px solid var(--line); background: #fff; border-radius: 12px; padding: 8px 12px; font-size: 14px; }
+  .pill { font-size: 12px; padding: 5px 10px; border-radius: 999px; background: var(--brand-soft); color: var(--brand); font-weight: 600; text-decoration: none; white-space: nowrap; }
+  .pill.dot::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--brand-2); margin-inline-end: 6px; vertical-align: middle; }
+  .spacer { flex: 1; }
+  .ghost { border: 1px solid var(--line); background: #fff; color: var(--ink); border-radius: 12px; padding: 8px 14px; font-size: 13px; transition: .15s; }
+  .ghost:hover { border-color: var(--brand-2); color: var(--brand); }
+
+  /* ---------- layout ---------- */
+  main { display: grid; grid-template-columns: 290px minmax(0, 1fr) 340px; gap: 18px; padding: 18px 22px; max-width: 1500px; margin: 0 auto;
+         height: calc(100vh - 66px); }
+  @media (max-width: 1180px) { main { grid-template-columns: minmax(0, 1fr) 320px; } aside.side { display: none; } }
+  @media (max-width: 820px) { main { grid-template-columns: 1fr; height: auto; } .phone, .chat { height: 80vh; } }
+
+  /* ---------- side: dashboard ---------- */
+  aside.side { display: flex; flex-direction: column; gap: 12px; overflow-y: auto; }
+  .stat { background: var(--panel); border-radius: var(--radius); padding: 14px 16px; box-shadow: var(--shadow); border: 1px solid transparent; }
+  .stat .k { font-size: 13px; color: var(--muted); }
+  .stat .v { font-size: 26px; font-weight: 700; margin-top: 2px; letter-spacing: -.5px; }
+  .stat .v small { font-size: 14px; font-weight: 500; color: var(--muted); }
+  .stat .n { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .stat.warn .v { color: var(--amber); }
+  .stat.todo { background: var(--amber-soft); border-color: #f3d48a; cursor: pointer; text-align: inherit; width: 100%; }
+  .stat.todo .v { color: var(--amber); }
+  .stat.todo.zero { background: var(--brand-soft); border-color: transparent; cursor: default; }
+  .stat.todo.zero .v { color: var(--brand); }
+  .steps { background: var(--panel); border-radius: var(--radius); padding: 14px 16px; box-shadow: var(--shadow); }
+  .steps h3 { margin: 0 0 8px; font-size: 14px; }
+  .steps ol { margin: 0; padding: 0; list-style: none; counter-reset: s; display: flex; flex-direction: column; gap: 8px; }
+  .steps li { counter-increment: s; display: flex; gap: 10px; font-size: 13px; line-height: 1.5; color: #334; }
+  .steps li::before { content: counter(s); flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--brand-soft); color: var(--brand);
+                      font-weight: 700; font-size: 12px; display: grid; place-items: center; }
+  .safe { font-size: 12px; color: var(--muted); line-height: 1.6; padding: 4px 6px; }
+
+  /* ---------- owner chat ---------- */
+  .chat { background: var(--panel); border-radius: 22px; box-shadow: var(--shadow); display: flex; flex-direction: column; overflow: hidden; min-height: 0; }
+  .chat-head { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+  .avatar { width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, var(--brand), var(--brand-2)); color: #fff;
+            display: grid; place-items: center; font-weight: 700; flex: none; }
+  .chat-head .who { font-weight: 600; } .chat-head .st { font-size: 12px; color: var(--brand); }
+  .chat-head small { color: var(--muted); font-size: 12px; }
+  #pending-btn { margin-inline-start: auto; border: 0; background: var(--amber-soft); color: var(--amber); font-weight: 600; font-size: 13px;
+                 border-radius: 999px; padding: 7px 14px; display: none; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100% { box-shadow: 0 0 0 0 rgba(180,83,9,.25); } 50% { box-shadow: 0 0 0 6px rgba(180,83,9,0); } }
+  .feed { flex: 1; overflow-y: auto; padding: 18px; display: flex; flex-direction: column; gap: 10px; background: var(--chat); scroll-behavior: smooth; min-height: 0; }
+  .chat .feed { background-image: radial-gradient(rgba(15,118,110,.05) 1px, transparent 1px); background-size: 18px 18px; }
+  .msg { max-width: 82%; padding: 9px 13px 6px; border-radius: 16px; font-size: 15px; line-height: 1.65; white-space: pre-wrap;
+         box-shadow: 0 1px 1px rgba(0,0,0,.06); animation: in .25s ease-out; }
+  @keyframes in { from { opacity: 0; transform: translateY(6px); } }
+  .msg.owner { align-self: flex-start; background: var(--mine); border-start-start-radius: 4px; }
+  .msg.agent, .msg.customer { align-self: flex-end; background: #fff; border-start-end-radius: 4px; }
+  .msg b { font-weight: 700; }
+  .msg .meta { font-size: 11px; color: var(--muted); text-align: left; margin-top: 2px; }
+  .msg .to { font-size: 12px; color: var(--brand); font-weight: 600; margin-bottom: 3px; }
+  .msg.card { border: 1px solid var(--line); }
+  .msg.card.open { border: 1.5px solid #f0c66b; box-shadow: 0 4px 16px rgba(180,83,9,.10); }
+  .card-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .card-btns button { flex: 1 1 auto; min-width: 110px; font-size: 14px; font-weight: 600; border-radius: 12px; padding: 9px 14px;
+                      border: 1px solid var(--line); background: #f7f9f9; color: var(--ink); transition: .15s; }
+  .card-btns button.yes { background: var(--brand); border-color: var(--brand); color: #fff; }
+  .card-btns button.yes:hover { background: #0b5f58; }
+  .card-btns button.no { background: #fff; color: var(--red); border-color: #f3c6d0; }
+  .card-btns button:hover { transform: translateY(-1px); }
+  .card-btns button:disabled { opacity: .45; transform: none; cursor: default; }
+  .msg .file { display: flex; align-items: center; gap: 8px; margin-top: 8px; padding: 10px 12px; background: var(--brand-soft); border-radius: 12px;
+               color: var(--brand); text-decoration: none; font-weight: 600; direction: ltr; justify-content: flex-end; }
+  .hint { color: var(--muted); font-size: 14px; text-align: center; margin: auto; max-width: 420px; line-height: 1.8; }
+  .hint .big { font-size: 40px; display: block; }
+  .thinking { align-self: flex-end; background: #fff; border-radius: 16px; padding: 10px 14px; color: var(--muted); font-size: 13px;
+              display: flex; gap: 8px; align-items: center; box-shadow: 0 1px 1px rgba(0,0,0,.06); }
+  .thinking i { width: 6px; height: 6px; border-radius: 50%; background: var(--brand-2); display: inline-block; animation: b 1s infinite; }
+  .thinking i:nth-child(2) { animation-delay: .15s; } .thinking i:nth-child(3) { animation-delay: .3s; }
+  @keyframes b { 0%,100% { opacity: .3; transform: translateY(0); } 50% { opacity: 1; transform: translateY(-3px); } }
+
+  /* drop a statement anywhere on the chat */
+  .chat.drag .feed { outline: 3px dashed var(--brand-2); outline-offset: -10px; background: var(--brand-soft); }
+
+  /* ---------- quick actions + composer ---------- */
+  .actions { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; padding: 12px 14px 4px; border-top: 1px solid var(--line); }
+  @media (max-width: 1350px) { .actions { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .act { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 9px 6px; border-radius: 14px; border: 1px solid var(--line);
+         background: #fff; font-size: 13px; font-weight: 600; color: var(--ink); transition: .15s; text-align: center; line-height: 1.3; }
+  .act .i { font-size: 20px; }
+  .act:hover { border-color: var(--brand-2); background: var(--brand-soft); color: var(--brand); transform: translateY(-1px); }
+  .act.primary { background: var(--brand); border-color: var(--brand); color: #fff; }
+  .act.primary:hover { background: #0b5f58; color: #fff; }
+  .chips { display: flex; gap: 6px; flex-wrap: nowrap; overflow-x: auto; padding: 6px 14px 0; scrollbar-width: none; }
+  .chips::-webkit-scrollbar { display: none; }
+  .chips button { flex: none; font-size: 12px; border: 1px dashed #c8d6d3; background: transparent; color: var(--muted); border-radius: 999px; padding: 4px 11px; }
+  .chips button:hover { color: var(--brand); border-color: var(--brand-2); }
+  .compose { display: flex; gap: 8px; padding: 10px 14px 14px; align-items: center; }
+  .compose .attach { flex: none; width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--line); background: #fff; font-size: 19px; }
+  .compose .attach:hover { border-color: var(--brand-2); }
+  .compose input { flex: 1; min-width: 0; font-size: 15px; border: 1px solid var(--line); background: #f7f9f9; border-radius: 999px; padding: 12px 18px; outline: none; transition: .15s; }
+  .compose input:focus { border-color: var(--brand-2); background: #fff; box-shadow: 0 0 0 4px rgba(20,184,166,.12); }
+  .compose .send { flex: none; height: 46px; border: 0; background: var(--brand); color: #fff; border-radius: 999px; padding: 0 22px; font-weight: 600; }
+  .compose .send:hover { background: #0b5f58; }
+
+  /* ---------- customer phone ---------- */
+  .phone { background: #111; border-radius: 40px; padding: 10px; box-shadow: var(--shadow); display: flex; flex-direction: column; min-height: 0; }
+  .screen { background: var(--chat); border-radius: 31px; overflow: hidden; display: flex; flex-direction: column; flex: 1; min-height: 0; }
+  .screen .top { background: #fff; padding: 22px 16px 10px; text-align: center; border-bottom: 1px solid var(--line); position: relative; }
+  .screen .top::before { content: ""; position: absolute; top: 8px; left: 50%; transform: translateX(-50%); width: 80px; height: 6px; border-radius: 3px; background: #222; }
+  .screen .top b { display: block; font-size: 14px; } .screen .top small { color: var(--muted); font-size: 11px; }
+  .phone .feed { padding: 12px; }
+  .phone .msg { max-width: 92%; font-size: 13.5px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="mark">د</div>
+    <div><h1>دفترجي</h1><div class="sub">مساعدك لدفتر الدَّين وتحويلات كليك</div></div>
+  </div>
+  <select id="shop" aria-label="المحل"></select>
+  <span class="pill dot" id="mode">…</span>
+  <a class="pill" id="sheet" target="_blank" rel="noopener" hidden>📊 جوجل شيت</a>
+  <span class="spacer"></span>
+  <button class="ghost" id="weekly" title="يشغّل الوكيل بدون أي محادثة">⏰ مراجعة أسبوعية تلقائية</button>
+  <button class="ghost" id="reset" title="يرجع البيانات لبداية العرض">↺ إعادة ضبط العرض</button>
+</header>
+
+<main>
+  <aside class="side" aria-label="ملخص المحل">
+    <button class="stat todo zero" id="s-pending" type="button">
+      <div class="k">بانتظار موافقتك</div>
+      <div class="v" id="v-pending">0</div>
+      <div class="n" id="n-pending">ما في إشي ينتظرك 👌</div>
+    </button>
+    <div class="stat"><div class="k">على الزبائن (كل الدفتر)</div><div class="v" id="v-out">–</div><div class="n" id="n-out"></div></div>
+    <div class="stat warn"><div class="k">متأخرين أكثر من شهر</div><div class="v" id="v-late">–</div><div class="n" id="n-late"></div></div>
+    <div class="stat"><div class="k">تحويلات كليك لسّا ما انربطت</div><div class="v" id="v-tx">–</div><div class="n">غالبًا مشتريات عالكاونتر</div></div>
+    <div class="steps">
+      <h3>كيف بتستخدمه؟</h3>
+      <ol>
+        <li>نزّل كشف البنك من تطبيق البنك وابعته هون (📎 أو اسحبه عالمحادثة).</li>
+        <li>اضغط «سكّر الشهر». دفترجي بيطابق كل تحويل مع دين ويشرحلك ليش.</li>
+        <li>راجع واضغط ✅. ما بيتغيّر إشي ولا بينبعث إشي قبل موافقتك.</li>
+      </ol>
+    </div>
+    <div class="safe">🔒 دفترجي ما بيحرّك مصاري أبدًا، وكل خطوة إلها تراجع. البيانات هون اصطناعية للعرض.</div>
+  </aside>
+
+  <section class="chat" id="chat" aria-label="واتساب صاحب المحل">
+    <div class="chat-head">
+      <div class="avatar">د</div>
+      <div><div class="who">دفترجي</div><div class="st">متصل · <small id="today"></small></div></div>
+      <button id="pending-btn" type="button"></button>
+    </div>
+    <div class="feed" id="owner-feed"><div class="hint"><span class="big">👋</span>أهلين! ابعت كشف البنك، أو اضغط زر من تحت، أو احكيلي شو بدك بلهجتك.</div></div>
+    <div class="actions" id="actions">
+      <button type="button" class="act primary" data-file><span class="i">📥</span>ابعت كشف البنك</button>
+      <button type="button" class="act" data-say="سكّرلي حساب الشهر الماضي"><span class="i">✅</span>سكّر الشهر</button>
+      <button type="button" class="act" data-say="مين لسّا عليه من الشهر الماضي؟"><span class="i">⏰</span>مين متأخر؟</button>
+      <button type="button" class="act" data-say="جهّز تذكيرات للي صارلهم أكثر من شهر"><span class="i">✉️</span>ذكّر المتأخرين</button>
+      <button type="button" class="act" data-say="ابعتلي تقرير الشهر الماضي"><span class="i">📄</span>تقرير الشهر</button>
+    </div>
+    <div class="chips" id="chips"></div>
+    <form class="compose" id="form">
+      <button type="button" class="attach" id="attach" title="ابعت كشف البنك (CSV أو Excel أو PDF)" aria-label="إرفاق كشف البنك">📎</button>
+      <input type="file" id="file" accept=".csv,.xlsx,.xls,.pdf" hidden>
+      <input id="input" autocomplete="off" placeholder="احكيلي شو بدك… مثلًا: سجّل على أبو أحمد ليرتين">
+      <button class="send">إرسال</button>
+    </form>
+  </section>
+
+  <section class="phone" aria-label="هواتف الزبائن">
+    <div class="screen">
+      <div class="top"><b>هواتف الزبائن (تجريبية)</b><small>ما بيوصلهم إلا اللي اعتمدته</small></div>
+      <div class="feed" id="customer-feed"><div class="hint">لسّا ما انبعثت أي رسالة لزبون.</div></div>
+    </div>
+  </section>
+</main>
+
+<script>
+let shop = null, last = 0, seen = new Set(), busy = false;
+const $ = (id) => document.getElementById(id);
+
+async function api(path, body) {
+  const r = await fetch(path, body ? {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)} : {});
+  return r.json();
+}
+
+function btnKind(label) {
+  if (/اعتمد|أرسل|^✅/.test(label)) return "yes";
+  if (/❌|لا هلأ|^⏸|ألغ/.test(label)) return "no";
+  return "";
+}
+
+function render(m) {
+  if (seen.has(m.id)) {
+    const old = document.querySelector(`[data-id="${m.id}"]`);
+    if (old && m.answered) { old.querySelectorAll("button").forEach(b => b.disabled = true); old.classList.remove("open"); }
+    return;
+  }
+  seen.add(m.id);
+  const feed = m.who === "customer" ? $("customer-feed") : $("owner-feed");
+  feed.querySelector(".hint")?.remove();
+  const el = document.createElement("div");
+  el.className = "msg " + m.who;
+  el.dataset.id = m.id;
+  if (m.who === "customer") {
+    const to = document.createElement("div");
+    to.className = "to";
+    to.textContent = `إلى: ${m.to} (${m.phone})`;
+    el.appendChild(to);
+  }
+  // WhatsApp-style *bold*: shown bold here too, as it would be on a phone
+  m.text.split(/(\*[^*\n]+\*)/).forEach(part => {
+    if (/^\*[^*\n]+\*$/.test(part)) { const b = document.createElement("b"); b.textContent = part.slice(1, -1); el.appendChild(b); }
+    else if (part) el.appendChild(document.createTextNode(part));
+  });
+  if (m.file) {
+    const a = document.createElement("a");
+    a.href = m.file; a.target = "_blank"; a.className = "file";
+    a.textContent = "📄 " + m.file.split("/").pop();
+    el.appendChild(a);
+  }
+  if (m.buttons?.length) {
+    el.classList.add("card");
+    if (!m.answered && m.buttons.some(b => btnKind(b.label) === "yes")) el.classList.add("open");
+    const box = document.createElement("div");
+    box.className = "card-btns";
+    for (const b of m.buttons) {
+      const btn = document.createElement("button");
+      btn.textContent = b.label;
+      btn.className = btnKind(b.label);
+      btn.disabled = !!m.answered;
+      btn.onclick = async () => {
+        box.querySelectorAll("button").forEach(x => x.disabled = true);
+        el.classList.remove("open");
+        await act(() => api("/api/button", {shop, payload: b.id, label: b.label}));
+      };
+      box.appendChild(btn);
+    }
+    el.appendChild(box);
+  }
+  const meta = document.createElement("div");
+  meta.className = "meta";
+  meta.textContent = m.ts;
+  el.appendChild(meta);
+  feed.appendChild(el);
+  feed.scrollTop = feed.scrollHeight;
+}
+
+async function refreshSummary() {
+  try {
+    const s = await api(`/api/summary?shop=${shop}`);
+    $("v-out").innerHTML = `${s.outstanding} <small>د.أ</small>`;
+    $("n-out").textContent = `على ${s.customers_owing} زبون`;
+    $("v-late").innerHTML = `${s.overdue_count} <small>زبون</small>`;
+    $("n-late").textContent = `مجموعهم ${s.overdue_total} د.أ`;
+    $("v-tx").textContent = s.unmatched_transfers;
+    showPending();
+  } catch (e) { /* server restarting */ }
+}
+
+function showPending() {
+  // what the owner has to tap: one card can hold a whole batch («اعتمد الكل»)
+  const n = document.querySelectorAll("#owner-feed .msg.card.open").length;
+  $("v-pending").textContent = n;
+  $("s-pending").classList.toggle("zero", !n);
+  $("n-pending").textContent = n ? "اضغط هون لتروح لأول وحدة" : "ما في إشي ينتظرك 👌";
+  $("pending-btn").style.display = n ? "inline-block" : "none";
+  $("pending-btn").textContent = `⏳ ${n} بانتظار موافقتك`;
+}
+
+function goToPending() {
+  const c = document.querySelector("#owner-feed .msg.card.open");
+  if (c) { c.scrollIntoView({behavior: "smooth", block: "center"}); c.animate([{transform: "scale(1.02)"}, {transform: "none"}], 500); }
+}
+$("pending-btn").onclick = goToPending;
+$("s-pending").onclick = goToPending;
+
+async function poll() {
+  if (!shop) return;
+  try {
+    const before = seen.size;
+    const msgs = await api(`/api/messages?shop=${shop}&after=0`);
+    for (const m of msgs) { render(m); last = Math.max(last, m.id); }
+    if (seen.size !== before || !poll.once) { poll.once = true; refreshSummary(); }
+    showPending();
+  } catch (e) { /* server restarting */ }
+}
+
+async function act(fn) {
+  if (busy) return;
+  busy = true;
+  const t = document.createElement("div");
+  t.className = "thinking"; t.innerHTML = "<i></i><i></i><i></i> دفترجي بشتغل…";
+  $("owner-feed").appendChild(t); $("owner-feed").scrollTop = 1e9;
+  try { await fn(); } finally { t.remove(); busy = false; await poll(); refreshSummary(); }
+}
+
+function resetView() {
+  seen = new Set(); last = 0; poll.once = false;
+  $("owner-feed").innerHTML = '<div class="hint"><span class="big">👋</span>أهلين! ابعت كشف البنك، أو اضغط زر من تحت، أو احكيلي شو بدك بلهجتك.</div>';
+  $("customer-feed").innerHTML = '<div class="hint">لسّا ما انبعثت أي رسالة لزبون.</div>';
+}
+
+async function loadExamples() {
+  $("chips").innerHTML = "";
+  for (const ex of await api(`/api/examples?shop=${shop}`)) {
+    const c = document.createElement("button");
+    c.type = "button"; c.textContent = ex;
+    c.onclick = () => { $("input").value = ex; $("input").focus(); };
+    $("chips").appendChild(c);
+  }
+}
+
+async function init() {
+  const st = await api("/api/status");
+  $("mode").textContent = st.llm ? `الذكاء: ${st.model}` : "الوضع المحلي (بدون مفتاح)";
+  $("today").textContent = `اليوم ${st.today}`;
+  if (st.sheets) { $("sheet").href = st.sheets; $("sheet").hidden = false; }
+  for (const s of st.shops) {
+    const o = document.createElement("option");
+    o.value = s.id; o.textContent = `${s.name_ar} · كشف ${s.format.toUpperCase()}`;
+    $("shop").appendChild(o);
+  }
+  shop = $("shop").value;
+  await loadExamples();
+  await poll();
+  setInterval(poll, 1200);
+}
+
+async function say(text) { await act(() => api("/api/send", {shop, text})); }
+async function upload(f) {
+  if (!f) return;
+  await act(() => fetch(`/api/upload?shop=${encodeURIComponent(shop)}&name=${encodeURIComponent(f.name)}`,
+    {method: "POST", headers: {"Content-Type": f.type || "application/octet-stream"}, body: f}));
+}
+
+$("shop").onchange = async () => { shop = $("shop").value; resetView(); await loadExamples(); await poll(); };
+$("form").onsubmit = async (e) => {
+  e.preventDefault();
+  const text = $("input").value.trim();
+  if (!text) return;
+  $("input").value = "";
+  await say(text);
+};
+document.querySelectorAll(".act").forEach(b => b.onclick = () => b.dataset.file !== undefined ? $("file").click() : say(b.dataset.say));
+$("attach").onclick = () => $("file").click();
+$("file").onchange = async () => { const f = $("file").files[0]; $("file").value = ""; await upload(f); };
+const chat = $("chat");
+chat.addEventListener("dragover", e => { e.preventDefault(); chat.classList.add("drag"); });
+chat.addEventListener("dragleave", e => { if (!chat.contains(e.relatedTarget)) chat.classList.remove("drag"); });
+chat.addEventListener("drop", e => { e.preventDefault(); chat.classList.remove("drag"); upload(e.dataTransfer.files[0]); });
+$("weekly").onclick = () => act(() => api("/api/weekly", {shop}));
+$("reset").onclick = async () => {
+  if (!confirm("إعادة ضبط بيانات العرض؟")) return;
+  await act(() => api("/api/reset", {}));
+  resetView();
+};
+init();
+</script>
+</body>
+</html>

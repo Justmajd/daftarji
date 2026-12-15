@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>دفترجي – بيان مصدر البيانات – RoboCraft 2.0.0</title>
+<link rel="stylesheet" href="fonts/plex-local.css">
+<style>
+  @page { size: A4; margin: 14mm 16mm; }
+  :root { --ink:#1f2937; --muted:#4b5563; --navy:#1f3a5f; --teal:#0f766e; --teal-bg:#e6f4f1; --line:#d1d5db; --soft:#f3f6fa; }
+  body { font-family: "IBM Plex Sans Arabic", "Geeza Pro", sans-serif; font-size: 10pt; line-height: 1.6; color: var(--ink); margin: 0; }
+  .ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+  code { direction: ltr; unicode-bidi: isolate; font-family: "SF Mono", Menlo, monospace; font-size: 8.5pt; background: var(--soft); padding: 0 3px; border-radius: 3px; }
+  b { font-weight: 600; }
+  h1 { color: var(--navy); font-size: 17pt; margin: 0; }
+  .k { font-size: 8.5pt; color: var(--muted); }
+  .title { border-bottom: 3px solid var(--navy); padding-bottom: 5px; margin-bottom: 10px; }
+  .box { border: 1.5px solid var(--teal); background: var(--teal-bg); border-radius: 6px; padding: 7px 10px; margin-bottom: 10px; font-size: 11pt; }
+  table { width: 100%; border-collapse: collapse; font-size: 9.3pt; }
+  th, td { border: 1px solid var(--line); padding: 4px 7px; vertical-align: top; text-align: right; }
+  th { background: var(--soft); color: var(--navy); font-weight: 600; width: 24%; }
+  p.sign { margin-top: 12px; }
+</style>
+</head>
+<body>
+<div class="title">
+  <div class="k">RoboCraft 2.0.0 · المرحلة الثانية · المسار الثالث: المالية والتمويل الأصغر</div>
+  <h1>دفترجي: بيان مصدر البيانات</h1>
+</div>
+
+<div class="box"><b>كل البيانات في هذا المشروع اصطناعية 100%، ولّدها الفريق ببرنامج بايثون.</b> لا يحتوي المشروع على أي بيانات مالية أو شخصية حقيقية: لا أسماء زبائن حقيقيين، ولا أرقام حسابات، ولا كشوف بنكية حقيقية، ولا أرقام هواتف حقيقية.</div>
+
+<table>
+  <tr><th>المصدر</th><td>مولّد بايثون كتبه الفريق: <code>daftarji/data_gen/generate.py</code>. يُشغَّل بالأمر <code>python -m daftarji.cli generate</code>، وهو حتمي (البذرة <code>2026</code>)، فأي شخص يعيد التشغيل يحصل على الملفات نفسها.</td></tr>
+  <tr><th>ما يولّده</th><td>3 محلات وهمية (بقالة الياسمين، ميني ماركت السنابل، مكتبة القلم) لمدة 6 أشهر (حزيران – تشرين الثاني 2026). لكل محل: دفتر ديون (100–130 زبونًا، ونحو 570 دينًا، ودفعات نقدية)، وكشوف بنكية شهرية، وملف «الإجابة الصحيحة» لكل تحويل يُستخدم للتقييم فقط ولا يراه الوكيل.</td></tr>
+  <tr><th>الأسماء</th><td>مركّبة عشوائيًا من قوائم أسماء أولى وعائلات شائعة في الأردن (<code>daftarji/names.py</code>)، بالعربية في الدفتر وبالحروف اللاتينية في الكشف، مع كنى مثل «أبو أحمد» و«أم خالد». أي تطابق مع شخص حقيقي صدفة.</td></tr>
+  <tr><th>الهواتف</th><td>تبدأ بـ <code>07000</code>، وهي بادئة غير مستخدمة للهواتف المتنقلة في الأردن، فلا يمكن أن تكون رقمًا حقيقيًا. في العرض الحي، أي رسالة لزبون تذهب فقط إلى رقم اختبار يملكه أحد أعضاء الفريق.</td></tr>
+  <tr><th>الكشوف البنكية</th><td>بصيغ <span class="ltr">CSV</span> و<span class="ltr">XLSX</span> و<span class="ltr">PDF</span>، لا تحمل اسم بنك حقيقي. أرقام المراجع والأرصدة مولّدة. أسماء الموردين عامة ومختلقة. الأسماء المستعارة لـ <span class="ltr">CliQ</span> مركّبة من الاسم ورقمين عشوائيين.</td></tr>
+  <tr><th>الواقعية المقصودة</th><td>صُمّمت الفوضى الموجودة في الواقع عمدًا: تحويل يدفع دينين، ودفعات جزئية، وابن يدفع عن أبيه، ومبيعات مباشرة بـ <span class="ltr">CliQ</span> ليست ديونًا، وتحويلات صادرة للموردين، وأرقام هندية وكلمة <span class="ltr">JOD</span> داخل خلية المبلغ، وصيغ تاريخ مختلفة، و3% من الصفوف محذوفة لاختبار كشف الفجوات، و1% مكررة.</td></tr>
+  <tr><th>ما ليس اصطناعيًا</th><td>الأرقام العامة في المقترح عن <span class="ltr">CliQ</span> والمنشآت الصغيرة مأخوذة من مصادر منشورة ومذكورة هناك. أما مفاتيح الخدمات الخارجية (<span class="ltr">DeepSeek</span>، <span class="ltr">Google</span>، <span class="ltr">WhatsApp</span>) فتوضع فقط في ملف <code>.env</code> المحلي غير المرفوع، وليست في الكود.</td></tr>
+</table>
+
+</body>
+</html>

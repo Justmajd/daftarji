@@ -1,0 +1,5048 @@
+{
+ "shop": {
+  "id": "qalam",
+  "name_ar": "مكتبة القلم",
+  "format": "pdf"
+ },
+ "customers": [
+  {
+   "id": "qalam-c001",
+   "ledger_name": "طارق الحوراني",
+   "phone": "0700096050"
+  },
+  {
+   "id": "qalam-c002",
+   "ledger_name": "فادي المومني",
+   "phone": "0700090255"
+  },
+  {
+   "id": "qalam-c003",
+   "ledger_name": "أم علي",
+   "phone": "0700049440"
+  },
+  {
+   "id": "qalam-c004",
+   "ledger_name": "أبو قيس النعيمات",
+   "phone": "0700098321"
+  },
+  {
+   "id": "qalam-c005",
+   "ledger_name": "أم مالك",
+   "phone": "0700059660"
+  },
+  {
+   "id": "qalam-c006",
+   "ledger_name": "علي الكايد",
+   "phone": "0700041139"
+  },
+  {
+   "id": "qalam-c007",
+   "ledger_name": "فادي الزعبي",
+   "phone": "0700056310"
+  },
+  {
+   "id": "qalam-c008",
+   "ledger_name": "أبو عبدالله الربابعة",
+   "phone": "0700022502"
+  },
+  {
+   "id": "qalam-c009",
+   "ledger_name": "عبدالله الصالح",
+   "phone": "0700095996"
+  },
+  {
+   "id": "qalam-c010",
+   "ledger_name": "سارة القضاة",
+   "phone": "0700046169"
+  },
+  {
+   "id": "qalam-c011",
+   "ledger_name": "أبو سامي عبيدات",
+   "phone": "0700099770"
+  },
+  {
+   "id": "qalam-c012",
+   "ledger_name": "حسن العمري",
+   "phone": "0700010515"
+  },
+  {
+   "id": "qalam-c013",
+   "ledger_name": "أبو فادي الحياري",
+   "phone": "0700010889"
+  },
+  {
+   "id": "qalam-c014",
+   "ledger_name": "حمزة القضاة",
+   "phone": "0700034732"
+  },
+  {
+   "id": "qalam-c015",
+   "ledger_name": "أم سليمان",
+   "phone": "0700067270"
+  },
+  {
+   "id": "qalam-c016",
+   "ledger_name": "محمد البطاينة",
+   "phone": "0700088921"
+  },
+  {
+   "id": "qalam-c017",
+   "ledger_name": "حمزة الشرع",
+   "phone": "0700031155"
+  },
+  {
+   "id": "qalam-c018",
+   "ledger_name": "أبو عمر الزعبي",
+   "phone": "0700049733"
+  },
+  {
+   "id": "qalam-c019",
+   "ledger_name": "أبو حمزة بني هاني",
+   "phone": "0700058652"
+  },
+  {
+   "id": "qalam-c020",
+   "ledger_name": "أم محمد",
+   "phone": "0700077399"
+  },
+  {
+   "id": "qalam-c021",
+   "ledger_name": "فاطمة الشرع",
+   "phone": "0700023414"
+  },
+  {
+   "id": "qalam-c022",
+   "ledger_name": "مصطفى الزعبي",
+   "phone": "0700063373"
+  },
+  {
+   "id": "qalam-c023",
+   "ledger_name": "أبو طارق بني هاني",
+   "phone": "0700042000"
+  },
+  {
+   "id": "qalam-c024",
+   "ledger_name": "أبو سليمان بني هاني",
+   "phone": "0700057764"
+  },
+  {
+   "id": "qalam-c025",
+   "ledger_name": "ليث بني هاني",
+   "phone": "0700026452"
+  },
+  {
+   "id": "qalam-c026",
+   "ledger_name": "أم عبدالله",
+   "phone": "0700096497"
+  },
+  {
+   "id": "qalam-c027",
+   "ledger_name": "سامي الشرع",
+   "phone": "0700083282"
+  },
+  {
+   "id": "qalam-c028",
+   "ledger_name": "مالك الصالح",
+   "phone": "0700082697"
+  },
+  {
+   "id": "qalam-c029",
+   "ledger_name": "أم مصطفى",
+   "phone": "0700069400"
+  },
+  {
+   "id": "qalam-c030",
+   "ledger_name": "أبو إبراهيم الجراح",
+   "phone": "0700064662"
+  },
+  {
+   "id": "qalam-c031",
+   "ledger_name": "أبو إياد الدويري",
+   "phone": "0700014530"
+  },
+  {
+   "id": "qalam-c032",
+   "ledger_name": "فادي الربابعة",
+   "phone": "0700010767"
+  },
+  {
+   "id": "qalam-c033",
+   "ledger_name": "سامي البطاينة",
+   "phone": "0700097321"
+  },
+  {
+   "id": "qalam-c034",
+   "ledger_name": "أبو يزن العمري",
+   "phone": "0700087880"
+  },
+  {
+   "id": "qalam-c035",
+   "ledger_name": "أبو إياد الحوراني",
+   "phone": "0700062007"
+  },
+  {
+   "id": "qalam-c036",
+   "ledger_name": "أبو أحمد الدويري",
+   "phone": "0700071000"
+  },
+  {
+   "id": "qalam-c037",
+   "ledger_name": "منى البطاينة",
+   "phone": "0700069593"
+  },
+  {
+   "id": "qalam-c038",
+   "ledger_name": "سامي الصمادي",
+   "phone": "0700035494"
+  },
+  {
+   "id": "qalam-c039",
+   "ledger_name": "أبو يوسف بني هاني",
+   "phone": "0700082396"
+  },
+  {
+   "id": "qalam-c040",
+   "ledger_name": "أبو أحمد الحوراني",
+   "phone": "0700090597"
+  },
+  {
+   "id": "qalam-c041",
+   "ledger_name": "أبو سامي العتوم",
+   "phone": "0700075356"
+  },
+  {
+   "id": "qalam-c042",
+   "ledger_name": "محمود الحوراني",
+   "phone": "0700095687"
+  },
+  {
+   "id": "qalam-c043",
+   "ledger_name": "أم إبراهيم",
+   "phone": "0700088457"
+  },
+  {
+   "id": "qalam-c044",
+   "ledger_name": "رنا الربابعة",
+   "phone": "0700076207"
+  },
+  {
+   "id": "qalam-c045",
+   "ledger_name": "أبو علي الطراونة",
+   "phone": "0700052945"
+  },
+  {
+   "id": "qalam-c046",
+   "ledger_name": "أبو زيد الحياري",
+   "phone": "0700051614"
+  },
+  {
+   "id": "qalam-c047",
+   "ledger_name": "محمود البطاينة",
+   "phone": "0700078210"
+  },
+  {
+   "id": "qalam-c048",
+   "ledger_name": "أبو حسن عبيدات",
+   "phone": "0700064771"
+  },
+  {
+   "id": "qalam-c049",
+   "ledger_name": "محمد الدويري",
+   "phone": "0700087850"
+  },
+  {
+   "id": "qalam-c050",
+   "ledger_name": "أم حسن",
+   "phone": "0700097773"
+  },
+  {
+   "id": "qalam-c051",
+   "ledger_name": "أبو إياد الطراونة",
+   "phone": "0700087154"
+  },
+  {
+   "id": "qalam-c052",
+   "ledger_name": "أبو سليمان الشياب",
+   "phone": "0700050098"
+  },
+  {
+   "id": "qalam-c053",
+   "ledger_name": "سناء بني هاني",
+   "phone": "0700041110"
+  },
+  {
+   "id": "qalam-c054",
+   "ledger_name": "أبو زيد المومني",
+   "phone": "0700019251"
+  },
+  {
+   "id": "qalam-c055",
+   "ledger_name": "أبو أنس الحياري",
+   "phone": "0700064145"
+  },
+  {
+   "id": "qalam-c056",
+   "ledger_name": "أبو محمد العتوم",
+   "phone": "0700051407"
+  },
+  {
+   "id": "qalam-c057",
+   "ledger_name": "أم زيد",
+   "phone": "0700058286"
+  },
+  {
+   "id": "qalam-c058",
+   "ledger_name": "عبدالله الزعبي",
+   "phone": "0700030262"
+  },
+  {
+   "id": "qalam-c059",
+   "ledger_name": "أبو يزن المومني",
+   "phone": "0700048201"
+  },
+  {
+   "id": "qalam-c060",
+   "ledger_name": "أبو قيس عبيدات",
+   "phone": "0700083462"
+  },
+  {
+   "id": "qalam-c061",
+   "ledger_name": "فادي النعيمات",
+   "phone": "0700045420"
+  },
+  {
+   "id": "qalam-c062",
+   "ledger_name": "لينا الخوالدة",
+   "phone": "0700028878"
+  },
+  {
+   "id": "qalam-c063",
+   "ledger_name": "أبو فادي الحوراني",
+   "phone": "0700053879"
+  },
+  {
+   "id": "qalam-c064",
+   "ledger_name": "أبو سليمان الرواشدة",
+   "phone": "0700087237"
+  },
+  {
+   "id": "qalam-c065",
+   "ledger_name": "مالك الحوراني",
+   "phone": "0700098006"
+  },
+  {
+   "id": "qalam-c066",
+   "ledger_name": "أحمد الشرع",
+   "phone": "0700031904"
+  },
+  {
+   "id": "qalam-c067",
+   "ledger_name": "سناء الحياري",
+   "phone": "0700070734"
+  },
+  {
+   "id": "qalam-c068",
+   "ledger_name": "أبو خالد الدويري",
+   "phone": "0700058464"
+  },
+  {
+   "id": "qalam-c069",
+   "ledger_name": "محمود الرواشدة",
+   "phone": "0700053803"
+  },
+  {
+   "id": "qalam-c070",
+   "ledger_name": "عبدالله البطاينة",
+   "phone": "0700010999"
+  },
+  {
+   "id": "qalam-c071",
+   "ledger_name": "أبو رامي الحياري",
+   "phone": "0700022079"
+  },
+  {
+   "id": "qalam-c072",
+   "ledger_name": "أبو إياد بني هاني",
+   "phone": "0700012797"
+  },
+  {
+   "id": "qalam-c073",
+   "ledger_name": "طارق الصمادي",
+   "phone": "0700019473"
+  },
+  {
+   "id": "qalam-c074",
+   "ledger_name": "أم ليث",
+   "phone": "0700057255"
+  },
+  {
+   "id": "qalam-c075",
+   "ledger_name": "فادي الحوراني",
+   "phone": "0700041538"
+  },
+  {
+   "id": "qalam-c076",
+   "ledger_name": "آية البطاينة",
+   "phone": "0700030674"
+  },
+  {
+   "id": "qalam-c077",
+   "ledger_name": "أبو محمود الصالح",
+   "phone": "0700025030"
+  },
+  {
+   "id": "qalam-c078",
+   "ledger_name": "أبو محمود القضاة",
+   "phone": "0700092807"
+  },
+  {
+   "id": "qalam-c079",
+   "ledger_name": "يوسف الدويري",
+   "phone": "0700058173"
+  },
+  {
+   "id": "qalam-c080",
+   "ledger_name": "أبو زيد العتوم",
+   "phone": "0700038642"
+  },
+  {
+   "id": "qalam-c081",
+   "ledger_name": "علي الحوراني",
+   "phone": "0700025606"
+  },
+  {
+   "id": "qalam-c082",
+   "ledger_name": "أبو عبدالله الحياري",
+   "phone": "0700018942"
+  },
+  {
+   "id": "qalam-c083",
+   "ledger_name": "أبو حمزة الحوراني",
+   "phone": "0700094511"
+  },
+  {
+   "id": "qalam-c084",
+   "ledger_name": "مالك الربابعة",
+   "phone": "0700059224"
+  },
+  {
+   "id": "qalam-c085",
+   "ledger_name": "محمود الرواشدة الكبير",
+   "phone": "0700033840"
+  },
+  {
+   "id": "qalam-c086",
+   "ledger_name": "أبو مالك العمري",
+   "phone": "0700010850"
+  },
+  {
+   "id": "qalam-c087",
+   "ledger_name": "حسن الخوالدة",
+   "phone": "0700043977"
+  },
+  {
+   "id": "qalam-c088",
+   "ledger_name": "أبو أنس العمري",
+   "phone": "0700095868"
+  },
+  {
+   "id": "qalam-c089",
+   "ledger_name": "أبو حسن عبيدات الكبير",
+   "phone": "0700016719"
+  },
+  {
+   "id": "qalam-c090",
+   "ledger_name": "أنس الشياب",
+   "phone": "0700012502"
+  },
+  {
+   "id": "qalam-c091",
+   "ledger_name": "يزن بني هاني",
+   "phone": "0700039647"
+  },
+  {
+   "id": "qalam-c092",
+   "ledger_name": "آية الشرع",
+   "phone": "0700057634"
+  },
+  {
+   "id": "qalam-c093",
+   "ledger_name": "أبو يوسف بني هاني الجار",
+   "phone": "0700068394"
+  },
+  {
+   "id": "qalam-c094",
+   "ledger_name": "إبراهيم النعيمات",
+   "phone": "0700021437"
+  },
+  {
+   "id": "qalam-c095",
+   "ledger_name": "أم إياد",
+   "phone": "0700016890"
+  },
+  {
+   "id": "qalam-c096",
+   "ledger_name": "علي الجراح",
+   "phone": "0700012062"
+  },
+  {
+   "id": "qalam-c097",
+   "ledger_name": "أم سامي",
+   "phone": "0700030055"
+  },
+  {
+   "id": "qalam-c098",
+   "ledger_name": "أبو مالك الحوراني",
+   "phone": "0700094413"
+  },
+  {
+   "id": "qalam-c099",
+   "ledger_name": "أبو سليمان الرواشدة الجار",
+   "phone": "0700082633"
+  },
+  {
+   "id": "qalam-c100",
+   "ledger_name": "خالد الجراح",
+   "phone": "0700057324"
+  }
+ ],
+ "debts": [
+  {
+   "id": "qalam-d0001",
+   "customer_id": "qalam-c095",
+   "date": "2026-06-01T10:29:10",
+   "amount_fils": 11850,
+   "note": "سكر ورز"
+  },
+  {
+   "id": "qalam-d0002",
+   "customer_id": "qalam-c092",
+   "date": "2026-06-01T10:57:02",
+   "amount_fils": 32000,
+   "note": "سكر ورز"
+  },
+  {
+   "id": "qalam-d0003",
+   "customer_id": "qalam-c082",
+   "date": "2026-06-01T19:22:21",
+   "amount_fils": 19150,
+   "note": "قرطاسية"
+  },
+  {
+   "id": "qalam-d0004",
+   "customer_id": "qalam-c034",
+   "date": "2026-06-02T10:29:39",
+   "amount_fils": 22800,
+   "note": "خبز وحليب"
+  },
+  {
+   "id": "qalam-d0005",
+   "customer_id": "qalam-c010",
+   "date": "2026-06-02T11:31:42",
+   "amount_fils": 25300,
+   "note": "خضرة"
+  },
+  {
+   "id": "qalam-d0006",
+   "customer_id": "qalam-c027",
+   "date": "2026-06-03T08:49:34",
+   "amount_fils": 27600,
+   "note": "منظفات"
+  },
+  {
+   "id": "qalam-d0007",
+   "customer_id": "qalam-c070",
+   "date": "2026-06-03T13:49:01",
+   "amount_fils": 26000,
+   "note": "سكر ورز"
+  },
+  {
+   "id": "qalam-d0008",
+   "customer_id": "qalam-c050",
+   "date": "2026-06-03T17:00:24",
+   "amount_fils": 16650,
+   "note": "سكر ورز"
+  },
+  {
+   "id": "qalam-d0009",
+   "customer_id": "qalam-c024",
+   "date": "2026-06-04T16:08:10",
+   "amount_fils": 28950,
+   "note": "أغراض"
+  },
+  {
+   "id": "qalam-d0010",
+   "customer_id": "qalam-c026",
+   "date": "2026-06-04T19:46:18",
+   "amount_fils": 25000,
+   "note": "دخان"
+  },
+  {
+   "id": "qalam-d0011",
+   "customer_id": "qalam-c042",
+   "date": "2026-06-04T20:41:46",
+   "amount_fils": 21100,
+   "note": "منظفات"
+  },
+  {
+   "id": "qalam-d0012",
+   "customer_id": "qalam-c084",
+   "date": "2026-06-05T16:11:05",
+   "amount_fils": 5000,
+   "note": "قرطاسية"
+  },
+  {
+   "id": "qalam-d0013",
+   "customer_id": "qalam-c092",
+   "date": "2026-06-05T21:48:28",
+   "amount_fils": 5550,
+   "note": "سكر ورز"
+  },
+  {
+   "id": "qalam-d0014",
+   "customer_id": "qalam-c019",
+   "date": "2026-06-06T08:00:02",
+   "amount_fils": 32650,
+   "note": "سكر ورز"
+  },
+  {
+   "id": "qalam-d0015",
+   "customer_id": "qalam-c051",
+   "date": "2026-06-06T12:40:04",
+   "amount_fils": 2000,
+   "note": "منظفات"
+  },
+  {
+   "id": "qalam-d0016",
+   "customer_id": "qalam-c036",
+   "date": "2026-06-06T21:11:54",
+   "amount_fils": 11000,
+   "note": "معلبات"
+  },
+  {
+   "id": "qalam-d0017",
+   "customer_id": "qalam-c027",
+   "date": "2026-06-07T12:52:59",
+   "amount_fils": 9750,
+   "note": "خبز وحليب"
+  },
+  {
+   "id": "qalam-d0018",
+   "customer_id": "qalam-c028",
+   "date": "2026-06-07T16:32:13",
+   "amount_fils": 19000,
+   "note": "معلبات"
+  },
+  {
+   "id": "qalam-d0019",
+   "customer_id": "qalam-c077",
+   "date": "2026-06-08T10:52:28",
+   "amount_fils": 12000,
+   "note": "خبز وحليب"
+  },
+  {
+   "id": "qalam-d0020",
+   "customer_id": "qalam-c039",
+   "date": "2026-06-08T14:57:43",
+   "amount_fils": 15950,
+   "note": "خضرة"
+  },
+  {
+   "id": "qalam-d0021",
+   "customer_id": "qalam-c039",
+   "date": "2026-06-08T15:30:22",
+   "amount_fils": 6850,
+   "note": "دخان"
+  },
+  {
+   "id": "qalam-d0022",
+   "customer_id": "qalam-c004",
+   "date": "2026-06-08T19:37:03",
+   "amount_fils": 23550,
+   "note": "خبز وحليب"
+  },
+  {
+   "id": "qalam-d0023",
+   "customer_id": "qalam-c091",
+   "date": "2026-06-09T11:05:58",
+   "amount_fils": 31900,
+   "note": "قرطاسية"
+  },
+  {
+   "id": "qalam-d0024",
+   "customer_id": "qalam-c039",
+   "date": "2026-06-09T21:16:39",
+   "amount_fils": 9250,
+   "note": "حاجات البيت"
+  },
+  {
+   "id": "qalam-d0025",
+   "customer_id": "qalam-c082",
+   "date": "2026-06-09T21:21:33",
+   "amount_fils": 9000,
+   "note": "خضرة"
+  },
+  {
+   "id": "qalam-d0026",
+   "customer_id": "qalam-c027",
+   "date": "2026-06-10T21:55:33",
+   "amount_fils": 20000,
+   "note": "أغراض"
+  },
+  {
+   "id": "qalam-d0027",
+   "customer_id": "qalam-c072",
+   "date": "2026-06-10T21:57:37",
+   "amount_fils": 1900,
+   "note": "سكر ورز"
+  },
+  {
+   "id": "qalam-d0028",
+   "customer_id": "qalam-c003",
+   "date": "2026-06-11T16:02:12",
+   "amount_fils": 29000,
+   "note": "غاز"
+  },
+  {
+   "id": "qalam-d0029",
+   "customer_id": "qalam-c091",
+   "date": "2026-06-12T17:16:14",
+   "amount_fils": 21700,
+   "note": "دخان"
+  },
+  {
+   "id": "qalam-d0030",
+   "customer_id": "qalam-c033",
+   "date": "2026-06-12T19:49:24",
+   "amount_fils": 3150,
+   "note": "غاز"
+  },
+  {
+   "id": "qalam-d0031",
+   "customer_id": "qalam-c020",
+   "date": "2026-06-12T21:46:43",
+   "amount_fils": 18850,
+   "note": "أغراض"
+  },
+  {
+   "id": "qalam-d0032",
+   "customer_id": "qalam-c015",
+   "date": "2026-06-12T22:38:46",
+   "amount_fils": 13150,
+   "note": "قرطاسية"
+  },
+  {
+   "id": "qalam-d0033",
+   "customer_id": "qalam-c004",
+   "date": "2026-06-13T08:25:04",
+   "amount_fils": 11700,
+   "note": "أغراض"
+  },
+  {
+   "id": "qalam-d0034",
+   "customer_id": "qalam-c040",
+   "date": "2026-06-13T15:16:05",
+   "amount_fils": 25150,
+   "note": "قرطاسية"
+  },
+  {
+   "id": "qalam-d0035",
+   "customer_id": "qalam-c001",
+   "date": "2026-06-13T16:12:16",
+   "amount_fils": 8050,
+   "note": "حاجات البيت"
+  },
+  {
+   "id": "qalam-d0036",
+   "customer_id": "qalam-c044",
+   "date": "2026-06-13T18:35:38",
+   "amount_fils": 35000,
+   "note": "حاجات البيت"
+  },
+  {
+   "id": "qalam-d0037",
+   "customer_id": "qalam-c013",
+   "date": "2026-06-14T09:05:50",
+   "amount_fils": 2450,
+   "note": "أغراض"
+  },
+  {
+   "id": "qalam-d0038",
+   "customer_id": "qalam-c010",
+   "date": "2026-06-14T14:28:46",
+   "amount_fils": 13700,
+   "note": "حاجات البيت"
+  },
+  {
+   "id": "qalam-d0039",
+   "customer_id": "qalam-c007",
+   "date": "2026-06-14T15:23:50",
+   "amount_fils": 11400,
+   "note": "خضرة"
+  },
+  {
+   "id": "qalam-d0040",
+   "customer_id": "qalam-c009",
+   "date": "2026-06-15T09:12:59",
+   "amount_fils": 9000,
+   "note": "أغراض"
+  },
+  {
+   "id": "qalam-d0041",
+   "customer_id": "qalam-c059",
+   "date": "2026-06-15T12:57:01",
+   "amount_fils": 15250,
+   "note": "حاجات البيت"
+  },
+  {
+   "id": "qalam-d0042",
+   "customer_id": "qalam-c029",
+   "date": "2026-06-15T13:03:19",
+   "amount_fils": 17000,
+   "note": "غاز"
+  },
+  {
+   "id": "qalam-d0043",
+   "customer_id": "qalam-c010",
+   "date": "2026-06-15T14:06:24",
+   "amount_fils": 34150,
+   "note": "دخان"
+  },
+  {
+   "id": "qalam-d0044",
+   "customer_id": "qalam-c049",
+   "date": "2026-06-15T18:00:30",
+   "amount_fils": 8000,
+   "note": "غاز"
+  },
+  {
+   "id": "qalam-d0045",
+   "customer_id": "qalam-c050",
+   "date": "2026-06-15T18:52:13",
+   "amount_fils": 7150,
+   "note": "أغراض"
+  },
+  {
+   "id": "qalam-d0046",
+   "customer_id": "qalam-c033",
+   "date": "2026-06-15T22:25:56",
+   "amount_fils": 14000,
+   "note": "دخان"
+  },
+  {
+   "id": "qalam-d0047",
+   "customer_id": "qalam-c043",
+   "date": "2026-06-16T12:56:17",
+   "amount_fils": 28000,
+   "note": "أغراض"
+  },
+  {
+   "id": "qalam-d0048",
+   "customer_id": "qalam-c073",
+   "date": "2026-06-16T15:05:18",
+   "amount_fils": 17150,
+   "note": "قرطاسية"
+  },
+  {
+   "id": "qalam-d0049",
+   "customer_id": "qalam-c025",
+   "date": "2026-06-17T12:21:36",
+   "amount_fils": 17100,
+   "note": "معلبات"
+  },
+  {
+   "id": "qalam-d0050",
+   "customer_id": "qalam-c007",
+   "date": "2026-06-17T17:00:31",
+   "amount_fils": 32400,
+   "note": "أغراض"
+  },
+  {
+   "id": "qalam-d0051",
+   "customer_id": "qalam-c006",
+   "date": "2026-06-17T17:51:45",
+   "amount_fils": 33000,
+   "note": "سكر ورز"
+  },
+  {
+   "id": "qalam-d0052",
+   "customer_id": "qalam-c093",
+   "date": "2026-06-17T18:55:38",
+   "amount_fils": 2450,
+   "note": "قرطاسية"
+  },
+  {
+   "id": "qalam-d0053",
+   "customer_id": "qalam-c093",
+   "date": "2026-06-18T09:00:57",
+   "amount_fils": 6400,
+   "note": "خضرة"
+  },
+  {
+   "id": "qalam-d0054",
+   "customer_id": "qalam-c013",
+   "date": "2026-06-18T11:29:04",
+   "amount_fils": 19200,
+   "note": "قرطاسية"
+  },
+  {
+   "id": "qalam-d0055",
+   "customer_id": "qalam-c033",
+   "date": "2026-06-18T11:59:29",
+   "amount_fils": 3000,
+   "note": "حاجات البيت"
+  },
+  {
+   "id": "qalam-d0056",
+   "customer_id": "qalam-c049",
+   "date": "2026-06-18T20:10:08",
+   "amount_fils": 28000,
+   "note": "معلبات"
+  },
+  {
+   "id": "qalam-d0057",
+   "customer_id": "qalam-c092",
+   "date": "2026-06-19T15:33:29",
+   "amount_fils": 15000,
+   "note": "معلبات"
+  },
+  {
+   "id": "qalam-d0058",
+   "customer_id": "qalam-c023",
+   "date": "2026-06-19T15:40:01",
+   "amount_fils": 19000,
+   "note": "معلبات"
+  },
+  {
+   "id": "qalam-d0059",
+   "customer_id": "qalam-c022",
+   "date": "2026-06-19T22:04:02",
+   "amount_fils": 5000,
+   "note": "غاز"
+  },
+  {
+   "id": "qalam-d0060",
+   "customer_id": "qalam-c029",
+   "date": "2026-06-20T08:12:18",
+   "amount_fils": 11500,
+   "note": "خضرة"
+  },
+  {
+   "id": "qalam-d0061",
+   "customer_id": "qalam-c075",
+   "date": "2026-06-20T18:54:03",
+   "amount_fils": 18550,
+   "note": "منظفات"
+  },
+  {
+   "id": "qalam-d0062",
+   "customer_id": "qalam-c100",
+   "date": "2026-06-21T15:32:13",
+   "amount_fils": 8500,
+   "note": "حاجات البيت"
+  },
+  {
+   "id": "qalam-d0063",
+   "customer_id": "qalam-c053",
+   "date": "2026-06-21T15:39:11",
+   "amount_fils": 23000,
+   "note": "منظفات"
+  },
+  {
+   "id": "qalam-d0064",
+   "customer_id": "qalam-c025",
+   "date": "2026-06-21T15:40:06",
+   "amount_fils": 7450,
+   "note": "حاجات البيت"
+  },
+  {
+   "id": "qalam-d0065",
+   "customer_id": "qalam-c034",
+   "date": "2026-06-22T08:45:16",
+   "amount_fils": 22000,
+   "note": "سكر ورز"
+  },
+  {
+   "id": "qalam-d0066",
+   "customer_id": "qalam-c034",
+   "date": "2026-06-22T17:32:37",
+   "amount_fils": 21100,
+   "note": "منظفات"
+  },
+  {
+   "id": "qalam-d0067",
+   "customer_id": "qalam-c082",
+   "date": "2026-06-23T10:53:12",
+   "amount_fils": 1000,
+   "note": "دخان"
+  },
+  {
+   "id": "qalam-d0068",
+   "customer_id": "qalam-c097",
+   "date": "2026-06-23T10:59:24",
+   "amount_fils": 32650,
+   "note": "قرطاسية"
+  },
+  {
+   "id": "qalam-d0069",
+   "customer_id": "qalam-c100",
+   "date": "2026-06-23T12:08:44",
+   "amount_fils": 32550,
+   "note": "منظفات"
+  },
+  {
+   "id": "qalam-d0070",
+   "customer_id": "qalam-c097",
+   "date": "2026-06-23T15:42:09",
+   "amount_fils": 3600,
+   "note": "غاز"
+  },
+  {
+   "id": "qalam-d0071",
+   "customer_id": "qalam-c006",
+   "date": "2026-06-24T12:43:45",
+   "amount_fils": 21800,
+   "note": "خبز وحليب"
+  },
+  {
+   "id": "qalam-d0072",
+   "customer_id": "qalam-c097",
+   "date": "2026-06-24T15:13:22",
+   "amount_fils": 28600,
+   "note": "حاجات البيت"
+  },
+  {
+   "id": "qalam-d0073",
+   "customer_id": "qalam-c015",
+   "date": "2026-06-24T18:07:08",
+   "amount_fils": 21750,
+   "note": "قرطاسية"
+  },
+  {
+   "id": "qalam-d0074",
+   "customer_id": "qalam-c007",
+   "date": "2026-06-24T21:47:31",
+   "amount_fils": 17950,
+   "note": "خبز وحليب"
+  },
+  {
+   "id": "qalam-d0075",
+   "customer_id": "qalam-c042",
+   "date": "2026-06-25T09:50:31",
+   "amount_fils": 5000,
+   "note": "خضرة"
+  },
+  {
+   "id": "qalam-d0076",
+   "customer_id": "qalam-c088",
+   "date": "2026-06-25T15:23:01",
+   "amount_fils": 6000,
+   "note": "خضرة"
+  },
+  {
+   "id": "qalam-d0077",
+   "customer_id": "qalam-c052",
+   "date": "2026-06-25T17:18:31",
+   "amount_fils": 9100,
+   "note": "قرطاسية"
+  },
+  {
+   "id": "qalam-d0078",
+   "customer_id": "qalam-c098",
+   "date": "2026-06-26T10:27:13",
+   "amount_fils": 13750,
+   "note": "أغراض"
+  },
+  {
+   "id": "qalam-d0079",
+   "customer_id": "qalam-c008",
+   "date": "2026-06-26T15:57:04",
+   "amount_fils": 22600,
+   "note": "حاجات البيت"
+  },
+  {
+   "id": "qalam-d0080",
+   "customer_id": "qalam-c011",
+   "date": "2026-06-26T20:53:13",
+   "amount_fils": 34050,
+   "note": "حاجات البيت"
+  },
+  {
+   "id": "qalam-d0081",
+   "customer_id": "qalam-c081",
+   "date": "2026-06-27T08:23:51",
+   "amount_fils": 18700,
+   "note": "حاجات البيت"
+  },
+  {
+   "id": "qalam-d0082",
+   "customer_id": "qalam-c028",
+   "date": "2026-06-27T14:43:33",
+   "amount_fils": 20550,
+   "note": "معلبات"
+  },
+  {
+   "id": "qalam-d0083",
+   "customer_id": "qalam-c049",
+   "date": "2026-06-27T15:59:48",
+   "amount_fils": 31450,
+   "note": "معلبات"
+  },
+  {
+   "id": "qalam-d0084",
+   "customer_id": "qalam-c070",
+   "date": "2026-06-27T16:51:53",
+   "amount_fils": 28800,
+   "note": "أغراض"
+  },
+  {
+   "id": "qalam-d0085",
+   "customer_id": "qalam-c100",
+   "date": "2026-06-27T21:38:15",
+   "amount_fils": 13000,
+   "note": "خضرة"
+  },
+  {
+   "id": "qalam-d0086",
+   "customer_id": "qalam-c044",
+   "date": "2026-06-28T12:28:35",
+   "amount_fils": 6000,
+   "note": "حاجات البيت"
+  },
+  {
+   "id": "qalam-d0087",
+   "customer_id": "qalam-c040",
+   "date": "2026-06-28T13:57:19",
+   "amount_fils": 15000,
+   "note": "دخان"
+  },
+  {
+   "id": "qalam-d0088",
+   "customer_id": "qalam-c028",
+   "date": "2026-06-29T11:07:40",
+   "amount_fils": 18200,
+   "note": "حاجات البيت"
+  },
+  {
+   "id": "qalam-d0089",
+   "customer_id": "qalam-c074",
+   "date": "2026-06-29T11:38:54",
+   "amount_fils": 16450,
+   "note": "خبز وحليب"
+  },
+  {
+   "id": "qalam-d0090",
+   "customer_id": "qalam-c007",
+   "date": "2026-06-29T14:37:06",
+   "amount_fils": 20000,
+   "note": "سكر ورز"
+  },
+  {
+   "id": "qalam-d0091",
+   "customer_id": "qalam-c013",
+   "date": "2026-06-29T16:38:57",
+   "amount_fils": 3450,
+   "note": "دخان"
+  },
+  {
+   "id": "qalam-d0092",
+   "customer_id": "qalam-c069",
+   "date": "2026-06-30T12:25:24",
+   "amount_fils": 9850,
+   "note": "خبز وحليب"
+  },
+  {
+   "id": "qalam-d0093",
+   "customer_id": "qalam-c008",
+   "date": "2026-06-30T13:44:49",
+   "amount_fils": 32750,
+   "note": "منظفات"
+  },
+  {
+   "id": "qalam-d0094",
+   "customer_id": "qalam-c028",
+   "date": "2026-07-01T09:59:41",
+   "amount_fils": 20000,
+   "note": "أغراض"
+  },
+  {
+   "id": "qalam-d0095",
+   "customer_id": "qalam-c033",
+   "date": "2026-07-01T11:58:01",
+   "amount_fils": 33250,
+   "note": "حاجات البيت"
+  },
+  {
+   "id": "qalam-d0096",
+   "customer_id": "qalam-c088",
+   "date": "2026-07-01T17:18:54",
+   "amount_fils": 25000,
+   "note": "أغراض"
+  },
+  {
+   "id": "qalam-d0097",
+   "customer_id": "qalam-c033",
+   "date": "2026-07-01T20:16:24",
+   "amount_fils": 11150,
+   "note": "منظفات"
+  },
+  {
+   "id": "qalam-d0098",
+   "customer_id": "qalam-c070",
+   "date": "2026-07-01T20:38:52",
+   "amount_fils": 27000,
+   "note": "أغراض"
+  },
+  {
+   "id": "qalam-d0099",
+   "customer_id": "qalam-c018",
+   "date": "2026-07-01T20:46:32",
+   "amount_fils": 24000,
+   "note": "دخان"
+  },
+  {
+   "id": "qalam-d0100",
+   "customer_id": "qalam-c053",
+   "date": "2026-07-01T22:34:35",
+   "amount_fils": 6300,
+   "note": "خبز وحليب"
+  },
+  {
+   "id": "qalam-d0101",
+   "customer_id": "qalam-c095",
+   "date": "2026-07-02T11:34:18",
+   "amount_fils": 3050,
+   "note": "قرطاسية"
+  },
+  {
+   "id": "qalam-d0102",
+   "customer_id": "qalam-c062",
+   "date": "2026-07-02T11:49:02",
+   "amount_fils": 33400,
+   "note": "سكر ورز"
+  },
+  {
+   "id": "qalam-d0103",
+   "customer_id": "qalam-c070",
+   "date": "2026-07-02T15:46:38",
+   "amount_fils": 24000,
+   "note": "حاجات البيت"
+  },
+  {
+   "id": "qalam-d0104",
+   "customer_id": "qalam-c097",
+   "date": "2026-07-02T19:03:55",
+   "amount_fils": 12050,
+   "note": "منظفات"
+  },
+  {
+   "id": "qalam-d0105",
+   "customer_id": "qalam-c019",
+   "date": "2026-07-03T09:00:25",
+   "amount_fils": 18000,
+   "note": "غاز"
+  },
+  {
+   "id": "qalam-d0106",
+   "customer_id": "qalam-c035",
+   "date": "2026-07-03T11:24:09",
+   "amount_fils": 30000,
+   "note": "غاز"
+  },
+  {
+   "id": "qalam-d0107",
+   "customer_id": "qalam-c002",
+   "date": "2026-07-03T13:43:13",
+   "amount_fils": 26350,
+   "note": "خبز وحليب"
+  },
+  {
+   "id": "qalam-d0108",
+   "customer_id": "qalam-c044",
+   "date": "2026-07-03T20:14:31",
+   "amount_fils": 19000,
+   "note": "قرطاسية"
+  },
+  {
+   "id": "qalam-d0109",
+   "customer_id": "qalam-c029",
+   "date": "2026-07-04T08:20:36",
+   "amount_fils": 5000,
+   "note": "قرطاسية"
+  },
+  {
+   "id": "qalam-d0110",
+   "customer_id": "qalam-c032",
+   "date": "2026-07-04T12:27:43",
+   "amount_fils": 18000,
+   "note": "خبز وحليب"
+  },
+  {
+   "id": "qalam-d0111",
+   "customer_id": "qalam-c002",
+   "date": "2026-07-04T15:41:25",
+   "amount_fils": 32950,
+   "note": "حاجات البيت"
+  },
+  {
+   "id": "qalam-d0112",
+   "customer_id": "qalam-c008",
+   "date": "2026-07-04T19:46:14",
+   "amount_fils": 30050,
+   "note": "أغراض"
+  },
+  {
+   "id": "qalam-d0113",
+   "customer_id": "qalam-c004",
+   "date": "2026-07-05T10:54:43",
+   "amount_fils": 8400,
+   "note": "قرطاسية"
+  },
+  {
+   "id": "qalam-d0114",
+   "customer_id": "qalam-c003",
+   "date": "2026-07-06T08:28:52",
+   "amount_fils": 10800,
+   "note": "سكر ورز"
+  },
+  {
+   "id": "qalam-d0115",
+   "customer_id": "qalam-c043",
+   "date": "2026-07-06T09:45:13",
+   "amount_fils": 21150,
+   "note": "منظفات"
+  },
+  {
+   "id": "qalam-d0116",
+   "customer_id": "qalam-c051",
+   "date": "2026-07-06T13:10:19",
+   "amount_fils": 17350,
+   "note": "معلبات"
+  },
+  {
+   "id": "qalam-d0117",
+   "customer_id": "qalam-c010",
+   "date": "2026-07-06T16:14:08",
+   "amount_fils": 12000,
+   "note": "قرطاسية"
+  },
+  {
+   "id": "qalam-d0118",
+   "customer_id": "qalam-c067",
+   "date": "2026-07-06T20:41:17",
+   "amount_fils": 19800,
+   "note": "خضرة"
+  },
+  {
+   "id": "qalam-d0119",
+   "customer_id": "qalam-c042",
+   "date": "2026-07-06T21:55:49",
+   "amount_fils": 29450,
+   "note": "أغراض"
+  },
+  {
+   "id": "qalam-d0120",
+   "customer_id": "qalam-c091",
+   "date": "2026-07-07T10:08:08",
+   "amount_fils": 5000,
+   "note": "معلبات"
+  },
+  {
+   "id": "qalam-d0121",
+   "customer_id": "qalam-c032",
+   "date": "2026-07-07T13:14:27",
+   "amount_fils": 22000,
+   "note": "غاز"
+  },
+  {
+   "id": "qalam-d0122",
+   "customer_id": "qalam-c036",
+   "date": "2026-07-08T12:20:07",
+   "amount_fils": 13200,
+   "note": "خبز وحليب"
+  },
+  {
+   "id": "qalam-d0123",
+   "customer_id": "qalam-c023",
+   "date": "2026-07-08T17:04:48",
+   "amount_fils": 27100,
+   "note": "خبز وحليب"
+  },
+  {
+   "id": "qalam-d0124",
+   "customer_id": "qalam-c077",
+   "date": "2026-07-08T17:05:38",
+   "amount_fils": 11950,
+   "note": "أغراض"
+  },
+  {
+   "id": "qalam-d0125",
+   "customer_id": "qalam-c040",
+   "date": "2026-07-08T17:25:28",
+   "amount_fils": 34000,
+   "note": "أغراض"
+  },
+  {
+   "id": "qalam-d0126",
+   "customer_id": "qalam-c076",
+   "date": "2026-07-08T17:33:19",
+   "amount_fils": 24400,
+   "note": "معلبات"
+  },
+  {
+   "id": "qalam-d0127",
+   "customer_id": "qalam-c093",
+   "date": "2026-07-08T18:01:53",
+   "amount_fils": 11000,
+   "note": "حاجات البيت"
+  },
+  {
+   "id": "qalam-d0128",
+   "customer_id": "qalam-c074",
+   "date": "2026-07-08T18:17:56",
+   "amount_fils": 25000,
+   "note": "خبز وحليب"
+  },
+  {
+   "id": "qalam-d0129",
+   "customer_id": "qalam-c074",
+   "date": "2026-07-09T08:01:52",
+   "amount_fils": 15650,
+   "note": "أغراض"
+  },
+  {
+   "id": "qalam-d0130",
+   "customer_id": "qalam-c069",
+   "date": "2026-07-09T10:18:24",
+   "amount_fils": 15400,
+   "note": "معلبات"
+  },
+  {
+   "id": "qalam-d0131",
+   "customer_id": "qalam-c039",
+   "date": "2026-07-09T10:29:06",
+   "amount_fils": 1050,
+   "note": "معلبات"
+  },
+  {
+   "id": "qalam-d0132",
+   "customer_id": "qalam-c013",
+   "date": "2026-07-09T19:11:00",
+   "amount_fils": 16000,
+   "note": "خضرة"
+  },
+  {
+   "id": "qalam-d0133",
+   "customer_id": "qalam-c072",
+   "date": "2026-07-10T13:33:32",
+   "amount_fils": 16050,
+   "note": "دخان"
+  },
+  {
+   "id": "qalam-d0134",
+   "customer_id": "qalam-c051",
+   "date": "2026-07-11T08:24:22",
+   "amount_fils": 26450,
+   "note": "دخان"
+  },
+  {
+   "id": "qalam-d0135",
+   "customer_id": "qalam-c024",
+   "date": "2026-07-11T18:57:25",
+   "amount_fils": 31950,
+   "note": "دخان"
+  },
+  {
+   "id": "qalam-d0136",
+   "customer_id": "qalam-c075",
+   "date": "2026-07-11T18:58:42",
+   "amount_fils": 23000,
+   "note": "منظفات"
+  },
+  {
+   "id": "qalam-d0137",
+   "customer_id": "qalam-c081",
+   "date": "2026-07-11T19:54:05",
+   "amount_fils": 24450,
+   "note": "أغراض"
+  },
+  {
+   "id": "qalam-d0138",
+   "customer_id": "qalam-c100",
+   "date": "2026-07-11T22:25:50",
+   "amount_fils": 13100,
+   "note": "غاز"
+  },
+  {
+   "id": "qalam-d0139",
+   "customer_id": "qalam-c043",
+   "date": "2026-07-12T11:56:42",
+   "amount_fils": 11500,
+   "note": "غاز"
+  },
+  {
+   "id": "qalam-d0140",
+   "customer_id": "qalam-c061",
+   "date": "2026-07-12T12:23:07",
+   "amount_fils": 14150,
+   "note": "خبز وحليب"
+  },
+  {
+   "id": "qalam-d0141",
+   "customer_id": "qalam-c072",
+   "date": "2026-07-12T14:57:41",
+   "amount_fils": 23000,
+   "note": "سكر ورز"
+  },
+  {
+   "id": "qalam-d0142",
+   "customer_id": "qalam-c095",
+   "date": "2026-07-13T13:46:45",
+   "amount_fils": 16350,
+   "note": "دخان"
+  },
+  {
+   "id": "qalam-d0143",
+   "customer_id": "qalam-c019",
+   "date": "2026-07-13T14:04:04",
+   "amount_fils": 34650,
+   "note": "خضرة"
+  },
+  {
+   "id": "qalam-d0144",
+   "customer_id": "qalam-c081",
+   "date": "2026-07-14T15:13:18",
+   "amount_fils": 5600,
+   "note": "سكر ورز"
+  },
+  {
+   "id": "qalam-d0145",
+   "customer_id": "qalam-c007",
+   "date": "2026-07-14T18:31:51",
+   "amount_fils": 31000,
+   "note": "منظفات"
+  },
+  {
+   "id": "qalam-d0146",
+   "customer_id": "qalam-c018",
+   "date": "2026-07-14T22:45:58",
+   "amount_fils": 28550,
+   "note": "منظفات"
+  },
+  {
+   "id": "qalam-d0147",
+   "customer_id": "qalam-c070",
+   "date": "2026-07-15T08:49:34",
+   "amount_fils": 17650,
+   "note": "سكر ورز"
+  },
+  {
+   "id": "qalam-d0148",
+   "customer_id": "qalam-c050",
+   "date": "2026-07-15T10:32:29",
+   "amount_fils": 29450,
+   "note": "خبز وحليب"
+  },
+  {
+   "id": "qalam-d0149",
+   "customer_id": "qalam-c091",
+   "date": "2026-07-15T11:57:50",
+   "amount_fils": 31000,
+   "note": "خضرة"
+  },
+  {
+   "id": "qalam-d0150",
+   "customer_id": "qalam-c042",
+   "date": "2026-07-15T14:56:47",
+   "amount_fils": 25200,
+   "note": "معلبات"
+  },
+  {
+   "id": "qalam-d0151",
+   "customer_id": "qalam-c020",
+   "date": "2026-07-15T22:44:54",
+   "amount_fils": 650,
+   "note": "دخان"
+  },
+  {
+   "id": "qalam-d0152",
+   "customer_id": "qalam-c033",
+   "date": "2026-07-16T11:13:08",
+   "amount_fils": 25750,
+   "note": "حاجات البيت"
+  },
+  {
+   "id": "qalam-d0153",
+   "customer_id": "qalam-c008",
+   "date": "2026-07-16T17:52:04",
+   "amount_fils": 13000,
+   "note": "دخان"
+  },
+  {
+   "id": "qalam-d0154",
+   "customer_id": "qalam-c028",
+   "date": "2026-07-17T11:58:34",
+   "amount_fils": 10700,
+   "note": "سكر ورز"
+  },
+  {
+   "id": "qalam-d0155",
+   "customer_id": "qalam-c004",
+   "date": "2026-07-17T17:09:27",
+   "amount_fils": 9000,
+   "note": "منظفات"
+  },
+  {
+   "id": "qalam-d0156",
+   "customer_id": "qalam-c090",
+   "date": "2026-07-18T11:20:32",
+   "amount_fils": 15800,
+   "note": "دخان"
+  },
+  {
+   "id": "qalam-d0157",
+   "customer_id": "qalam-c084",
+   "date": "2026-07-18T12:40:06",
+   "amount_fils": 11900,
+   "note": "معلبات"
+  },
+  {
+   "id": "qalam-d0158",
+   "customer_id": "qalam-c094",
+   "date": "2026-07-18T15:16:01",
+   "amount_fils": 10900,
+   "note": "حاجات البيت"
+  },
+  {
+   "id": "qalam-d0159",
+   "customer_id": "qalam-c043",
+   "date": "2026-07-18T16:31:15",
+   "amount_fils": 31900,
+   "note": "معلبات"
+  },
+  {
+   "id": "qalam-d0160",
+   "customer_id": "qalam-c039",
+   "date": "2026-07-18T17:11:06",
+   "amount_fils": 35000,
+   "note": "خضرة"
+  },
+  {
+   "id": "qalam-d0161",
+   "customer_id": "qalam-c002",
+   "date": "2026-07-18T17:50:40",
+   "amount_fils": 19100,
+   "note": "حاجات البيت"
+  },
+  {
+   "id": "qalam-d0162",
+   "customer_id": "qalam-c006",
+   "date": "2026-07-19T13:13:43",
+   "amount_fils": 12450,
+   "note": "خبز وحليب"
+  },
+  {
+   "id": "qalam-d0163",
+   "customer_id": "qalam-c062",
+   "date": "2026-07-19T19:29:50",
+   "amount_fils": 27900,
+   "note": "خضرة"
+  },
+  {
+   "id": "qalam-d0164",
+   "customer_id": "qalam-c070",
+   "date": "2026-07-19T22:27:54",
+   "amount_fils": 6650,
+   "note": "قرطاسية"
+  },
+  {
+   "id": "qalam-d0165",
+   "customer_id": "qalam-c004",
+   "date": "2026-07-20T18:53:19",
+   "amount_fils": 18000,
+   "note": "حاجات البيت"
+  },
+  {
+   "id": "qalam-d0166",
+   "customer_id": "qalam-c018",
+   "date": "2026-07-21T09:40:25",
+   "amount_fils": 15200,
+   "note": "خضرة"
+  },
+  {
+   "id": "qalam-d0167",
+   "customer_id": "qalam-c094",
+   "date": "2026-07-21T11:00:07",
+   "amount_fils": 15000,
+   "note": "منظفات"
+  },
+  {
+   "id": "qalam-d0168",
+   "customer_id": "qalam-c024",
+   "date": "2026-07-21T13:37:36",
+   "amount_fils": 30800,
+   "note": "منظفات"
+  },
+  {
+   "id": "qalam-d0169",
+   "customer_id": "qalam-c051",
+   "date": "2026-07-21T17:44:38",
+   "amount_fils": 6750,
+   "note": "غاز"
+  },
+  {
+   "id": "qalam-d0170",
+   "customer_id": "qalam-c069",
+   "date": "2026-07-21T22:54:19",
+   "amount_fils": 13350,
+   "note": "قرطاسية"
+  },
+  {
+   "id": "qalam-d0171",
+   "customer_id": "qalam-c077",
+   "date": "2026-07-22T09:33:41",
+   "amount_fils": 29550,
+   "note": "قرطاسية"
+  },
+  {
+   "id": "qalam-d0172",
+   "customer_id": "qalam-c082",
+   "date": "2026-07-22T10:50:33",
+   "amount_fils": 32600,
+   "note": "سكر ورز"
+  },
+  {
+   "id": "qalam-d0173",
+   "customer_id": "qalam-c002",
+   "date": "2026-07-22T10:54:20",
+   "amount_fils": 20400,
+   "note": "قرطاسية"
+  },
+  {
+   "id": "qalam-d0174",
+   "customer_id": "qalam-c057",
+   "date": "2026-07-22T16:50:08",
+   "amount_fils": 34250,
+   "note": "حاجات البيت"
+  },
+  {
+   "id": "qalam-d0175",
+   "customer_id": "qalam-c049",
+   "date": "2026-07-22T18:45:05",
+   "amount_fils": 32000,
+   "note": "حاجات البيت"
+  },
+  {
+   "id": "qalam-d0176",
+   "customer_id": "qalam-c018",
+   "date": "2026-07-22T18:53:21",
+   "amount_fils": 7000,
+   "note": "سكر ورز"
+  },
+  {
+   "id": "qalam-d0177",
+   "customer_id": "qalam-c042",
+   "date": "2026-07-24T12:52:47",
+   "amount_fils": 5700,
+   "note": "خبز وحليب"
+  },
+  {
+   "id": "qalam-d0178",
+   "customer_id": "qalam-c029",
+   "date": "2026-07-24T16:13:39",
+   "amount_fils": 2000,
+   "note": "خضرة"
+  },
+  {
+   "id": "qalam-d0179",
+   "customer_id": "qalam-c002",
+   "date": "2026-07-24T18:21:52",
+   "amount_fils": 9000,
+   "note": "خبز وحليب"
+  },
+  {
+   "id": "qalam-d0180",
+   "customer_id": "qalam-c025",
+   "date": "2026-07-24T21:03:01",
+   "amount_fils": 10450,
+   "note": "منظفات"
+  },
+  {
+   "id": "qalam-d0181",
+   "customer_id": "qalam-c059",
+   "date": "2026-07-24T21:44:02",
+   "amount_fils": 7750,
+   "note": "سكر ورز"
+  },
+  {
+   "id": "qalam-d0182",
+   "customer_id": "qalam-c099",
+   "date": "2026-07-24T22:10:43",
+   "amount_fils": 22100,
+   "note": "خبز وحليب"
+  },
+  {
+   "id": "qalam-d0183",
+   "customer_id": "qalam-c025",
+   "date": "2026-07-25T08:53:04",
+   "amount_fils": 5000,
+   "note": "قرطاسية"
+  },
+  {
+   "id": "qalam-d0184",
+   "customer_id": "qalam-c033",
+   "date": "2026-07-25T10:52:14",
+   "amount_fils": 26600,
+   "note": "حاجات البيت"
+  },
+  {
+   "id": "qalam-d0185",
+   "customer_id": "qalam-c057",
+   "date": "2026-07-25T13:14:10",
+   "amount_fils": 26450,
+   "note": "أغراض"
+  },
+  {
+   "id": "qalam-d0186",
+   "customer_id": "qalam-c022",
+   "date": "2026-07-25T18:29:48",
+   "amount_fils": 35000,
+   "note": "سكر ورز"
+  },
+  {
+   "id": "qalam-d0187",
+   "customer_id": "qalam-c020",
+   "date": "2026-07-25T22:04:09",
+   "amount_fils": 8150,
+   "note": "خبز وحليب"
+  },
+  {
+   "id": "qalam-d0188",
+   "customer_id": "qalam-c094",
+   "date": "2026-07-26T08:38:09",
+   "amount_fils": 25300,
+   "note": "أغراض"
+  },
+  {
+   "id": "qalam-d0189",
+   "customer_id": "qalam-c047",
+   "date": "2026-07-26T20:09:19",
+   "amount_fils": 11200,
+   "note": "معلبات"
+  },
+  {
+   "id": "qalam-d0190",
+   "customer_id": "qalam-c064",
+   "date": "2026-07-27T09:45:15",
+   "amount_fils": 4050,
+   "note": "دخان"
+  },
+  {
+   "id": "qalam-d0191",
+   "customer_id": "qalam-c084",
+   "date": "2026-07-27T20:59:41",
+   "amount_fils": 2650,
+   "note": "خضرة"
+  },
+  {
+   "id": "qalam-d0192",
+   "customer_id": "qalam-c018",
+   "date": "2026-07-28T11:16:07",
+   "amount_fils": 22000,
+   "note": "معلبات"
+  },
+  {
+   "id": "qalam-d0193",
+   "customer_id": "qalam-c032",
+   "date": "2026-07-28T15:03:56",
+   "amount_fils": 24100,
+   "note": "معلبات"
+  },
+  {
+   "id": "qalam-d0194",
+   "customer_id": "qalam-c073",
+   "date": "2026-07-28T15:39:34",
+   "amount_fils": 9100,
+   "note": "خضرة"
+  },
+  {
+   "id": "qalam-d0195",
+   "customer_id": "qalam-c025",
+   "date": "2026-07-28T17:25:05",
+   "amount_fils": 17000,
+   "note": "خضرة"
+  },
+  {
+   "id": "qalam-d0196",
+   "customer_id": "qalam-c082",
+   "date": "2026-07-28T22:21:42",
+   "amount_fils": 32650,
+   "note": "قرطاسية"
+  },
+  {
+   "id": "qalam-d0197",
+   "customer_id": "qalam-c081",
+   "date": "2026-07-28T22:38:45",
+   "amount_fils": 24400,
+   "note": "سكر ورز"
+  },
+  {
+   "id": "qalam-d0198",
+   "customer_id": "qalam-c047",
+   "date": "2026-07-29T08:05:43",
+   "amount_fils": 32550,
+   "note": "منظفات"
+  },
+  {
+   "id": "qalam-d0199",
+   "customer_id": "qalam-c042",
+   "date": "2026-07-29T18:03:44",
+   "amount_fils": 2500,
+   "note": "غاز"
+  },
+  {
+   "id": "qalam-d0200",
+   "customer_id": "qalam-c008",
+   "date": "2026-07-29T18:48:56",
+   "amount_fils": 12800,
+   "note": "خبز وحليب"
+  },
+  {
+   "id": "qalam-d0201",
+   "customer_id": "qalam-c050",
+   "date": "2026-07-29T20:26:30",
+   "amount_fils": 3850,
+   "note": "أغراض"
+  },
+  {
+   "id": "qalam-d0202",
+   "customer_id": "qalam-c081",
+   "date": "2026-07-30T17:26:16",
+   "amount_fils": 25000,
+   "note": "سكر ورز"
+  },
+  {
+   "id": "qalam-d0203",
+   "customer_id": "qalam-c095",
+   "date": "2026-07-30T17:27:51",
+   "amount_fils": 15800,
+   "note": "خبز وحليب"
+  },
+  {
+   "id": "qalam-d0204",
+   "customer_id": "qalam-c010",
+   "date": "2026-07-31T11:20:31",
+   "amount_fils": 11600,
+   "note": "خضرة"
+  },
+  {
+   "id": "qalam-d0205",
+   "customer_id": "qalam-c044",
+   "date": "2026-07-31T12:14:34",
+   "amount_fils": 30850,
+   "note": "دخان"
+  },
+  {
+   "id": "qalam-d0206",
+   "customer_id": "qalam-c026",
+   "date": "2026-07-31T14:21:25",
+   "amount_fils": 17550,
+   "note": "خبز وحليب"
+  },
+  {
+   "id": "qalam-d0207",
+   "customer_id": "qalam-c008",
+   "date": "2026-08-01T14:54:52",
+   "amount_fils": 6500,
+   "note": "قرطاسية"
+  },
+  {
+   "id": "qalam-d0208",
+   "customer_id": "qalam-c003",
+   "date": "2026-08-01T17:36:57",
+   "amount_fils": 25350,
+   "note": "غاز"
+  },
+  {
+   "id": "qalam-d0209",
+   "customer_id": "qalam-c099",
+   "date": "2026-08-02T09:27:01",
+   "amount_fils": 19000,
+   "note": "أغراض"
+  },
+  {
+   "id": "qalam-d0210",
+   "customer_id": "qalam-c070",
+   "date": "2026-08-02T11:36:40",
+   "amount_fils": 13000,
+   "note": "دخان"
+  },
+  {
+   "id": "qalam-d0211",
+   "customer_id": "qalam-c023",
+   "date": "2026-08-02T11:38:07",
+   "amount_fils": 22850,
+   "note": "غاز"
+  },
+  {
+   "id": "qalam-d0212",
+   "customer_id": "qalam-c022",
+   "date": "2026-08-03T08:13:42",
+   "amount_fils": 28000,
+   "note": "خضرة"
+  },
+  {
+   "id": "qalam-d0213",
+   "customer_id": "qalam-c036",
+   "date": "2026-08-03T14:29:40",
+   "amount_fils": 23200,
+   "note": "حاجات البيت"
+  },
+  {
+   "id": "qalam-d0214",
+   "customer_id": "qalam-c003",
+   "date": "2026-08-03T18:13:02",
+   "amount_fils": 8400,
+   "note": "معلبات"
+  },
+  {
+   "id": "qalam-d0215",
+   "customer_id": "qalam-c077",
+   "date": "2026-08-04T09:14:20",
+   "amount_fils": 11500,
+   "note": "معلبات"
+  },
+  {
+   "id": "qalam-d0216",
+   "customer_id": "qalam-c032",
+   "date": "2026-08-04T10:00:44",
+   "amount_fils": 3450,
+   "note": "سكر ورز"
+  },
+  {
+   "id": "qalam-d0217",
+   "customer_id": "qalam-c032",
+   "date": "2026-08-04T17:51:08",
+   "amount_fils": 15350,
+   "note": "خضرة"
+  },
+  {
+   "id": "qalam-d0218",
+   "customer_id": "qalam-c008",
+   "date": "2026-08-04T20:29:10",
+   "amount_fils": 30000,
+   "note": "دخان"
+  },
+  {
+   "id": "qalam-d0219",
+   "customer_id": "qalam-c099",
+   "date": "2026-08-05T15:17:23",
+   "amount_fils": 21700,
+   "note": "غاز"
+  },
+  {
+   "id": "qalam-d0220",
+   "customer_id": "qalam-c010",
+   "date": "2026-08-05T15:36:23",
+   "amount_fils": 28100,
+   "note": "غاز"
+  },
+  {
+   "id": "qalam-d0221",
+   "customer_id": "qalam-c047",
+   "date": "2026-08-06T13:09:27",
+   "amount_fils": 19200,
+   "note": "منظفات"
+  },
+  {
+   "id": "qalam-d0222",
+   "customer_id": "qalam-c042",
+   "date": "2026-08-06T19:24:00",
+   "amount_fils": 11450,
+   "note": "أغراض"
+  },
+  {
+   "id": "qalam-d0223",
+   "customer_id": "qalam-c077",
+   "date": "2026-08-07T13:05:38",
+   "amount_fils": 8650,
+   "note": "منظفات"
+  },
+  {
+   "id": "qalam-d0224",
+   "customer_id": "qalam-c076",
+   "date": "2026-08-07T16:24:15",
+   "amount_fils": 2350,
+   "note": "منظفات"
+  },
+  {
+   "id": "qalam-d0225",
+   "customer_id": "qalam-c008",
+   "date": "2026-08-07T16:41:22",
+   "amount_fils": 6200,
+   "note": "خضرة"
+  },
+  {
+   "id": "qalam-d0226",
+   "customer_id": "qalam-c093",
+   "date": "2026-08-07T17:01:49",
+   "amount_fils": 9450,
+   "note": "غاز"
+  },
+  {
+   "id": "qalam-d0227",
+   "customer_id": "qalam-c076",
+   "date": "2026-08-07T19:19:12",
+   "amount_fils": 7250,
+   "note": "حاجات البيت"
+  },
+  {
+   "id": "qalam-d0228",
+   "customer_id": "qalam-c051",
+   "date": "2026-08-07T22:17:59",
+   "amount_fils": 11200,
+   "note": "سكر ورز"
+  },
+  {
+   "id": "qalam-d0229",
+   "customer_id": "qalam-c069",
+   "date": "2026-08-08T08:15:13",
+   "amount_fils": 6000,
+   "note": "خضرة"
+  },
+  {
+   "id": "qalam-d0230",
+   "customer_id": "qalam-c097",
+   "date": "2026-08-08T09:18:17",
+   "amount_fils": 19550,
+   "note": "معلبات"
+  },
+  {
+   "id": "qalam-d0231",
+   "customer_id": "qalam-c019",
+   "date": "2026-08-08T15:58:28",
+   "amount_fils": 34050,
+   "note": "دخان"
+  },
+  {
+   "id": "qalam-d0232",
+   "customer_id": "qalam-c100",
+   "date": "2026-08-09T08:04:49",
+   "amount_fils": 34600,
+   "note": "دخان"
+  },
+  {
+   "id": "qalam-d0233",
+   "customer_id": "qalam-c019",
+   "date": "2026-08-09T09:33:16",
+   "amount_fils": 33000,
+   "note": "معلبات"
+  },
+  {
+   "id": "qalam-d0234",
+   "customer_id": "qalam-c074",
+   "date": "2026-08-10T19:44:22",
+   "amount_fils": 7000,
+   "note": "قرطاسية"
+  },
+  {
+   "id": "qalam-d0235",
+   "customer_id": "qalam-c022",
+   "date": "2026-08-11T10:10:29",
+   "amount_fils": 19100,
+   "note": "معلبات"
+  },
+  {
+   "id": "qalam-d0236",
+   "customer_id": "qalam-c064",
+   "date": "2026-08-11T11:50:09",
+   "amount_fils": 28550,
+   "note": "حاجات البيت"
+  },
+  {
+   "id": "qalam-d0237",
+   "customer_id": "qalam-c045",
+   "date": "2026-08-11T15:32:02",
+   "amount_fils": 26550,
+   "note": "معلبات"
+  },
+  {
+   "id": "qalam-d0238",
+   "customer_id": "qalam-c092",
+   "date": "2026-08-12T16:43:32",
+   "amount_fils": 11050,
+   "note": "منظفات"
+  },
+  {
+   "id": "qalam-d0239",
+   "customer_id": "qalam-c043",
+   "date": "2026-08-12T18:31:14",
+   "amount_fils": 18350,
+   "note": "منظفات"
+  },
+  {
+   "id": "qalam-d0240",
+   "customer_id": "qalam-c069",
+   "date": "2026-08-13T18:57:53",
+   "amount_fils": 2100,
+   "note": "أغراض"
+  },
+  {
+   "id": "qalam-d0241",
+   "customer_id": "qalam-c073",
+   "date": "2026-08-13T21:22:44",
+   "amount_fils": 11000,
+   "note": "خضرة"
+  },
+  {
+   "id": "qalam-d0242",
+   "customer_id": "qalam-c035",
+   "date": "2026-08-14T14:12:34",
+   "amount_fils": 35000,
+   "note": "خضرة"
+  },
+  {
+   "id": "qalam-d0243",
+   "customer_id": "qalam-c073",
+   "date": "2026-08-14T16:27:58",
+   "amount_fils": 28400,
+   "note": "منظفات"
+  },
+  {
+   "id": "qalam-d0244",
+   "customer_id": "qalam-c090",
+   "date": "2026-08-14T21:16:24",
+   "amount_fils": 24400,
+   "note": "حاجات البيت"
+  },
+  {
+   "id": "qalam-d0245",
+   "customer_id": "qalam-c095",
+   "date": "2026-08-15T11:59:08",
+   "amount_fils": 4200,
+   "note": "دخان"
+  },
+  {
+   "id": "qalam-d0246",
+   "customer_id": "qalam-c002",
+   "date": "2026-08-15T19:08:20",
+   "amount_fils": 24900,
+   "note": "معلبات"
+  },
+  {
+   "id": "qalam-d0247",
+   "customer_id": "qalam-c090",
+   "date": "2026-08-15T20:51:27",
+   "amount_fils": 11000,
+   "note": "غاز"
+  },
+  {
+   "id": "qalam-d0248",
+   "customer_id": "qalam-c027",
+   "date": "2026-08-15T22:05:59",
+   "amount_fils": 25650,
+   "note": "دخان"
+  },
+  {
+   "id": "qalam-d0249",
+   "customer_id": "qalam-c003",
+   "date": "2026-08-16T08:31:59",
+   "amount_fils": 7200,
+   "note": "منظفات"
+  },
+  {
+   "id": "qalam-d0250",
+   "customer_id": "qalam-c028",
+   "date": "2026-08-16T11:04:12",
+   "amount_fils": 8000,
+   "note": "قرطاسية"
+  },
+  {
+   "id": "qalam-d0251",
+   "customer_id": "qalam-c023",
+   "date": "2026-08-16T12:22:27",
+   "amount_fils": 32100,
+   "note": "قرطاسية"
+  },
+  {
+   "id": "qalam-d0252",
+   "customer_id": "qalam-c035",
+   "date": "2026-08-16T13:13:14",
+   "amount_fils": 7700,
+   "note": "خضرة"
+  },
+  {
+   "id": "qalam-d0253",
+   "customer_id": "qalam-c026",
+   "date": "2026-08-17T18:20:31",
+   "amount_fils": 9650,
+   "note": "معلبات"
+  },
+  {
+   "id": "qalam-d0254",
+   "customer_id": "qalam-c023",
+   "date": "2026-08-17T22:38:36",
+   "amount_fils": 34000,
+   "note": "معلبات"
+  },
+  {
+   "id": "qalam-d0255",
+   "customer_id": "qalam-c036",
+   "date": "2026-08-18T11:23:24",
+   "amount_fils": 26400,
+   "note": "خبز وحليب"
+  },
+  {
+   "id": "qalam-d0256",
+   "customer_id": "qalam-c051",
+   "date": "2026-08-18T11:42:23",
+   "amount_fils": 28100,
+   "note": "دخان"
+  },
+  {
+   "id": "qalam-d0257",
+   "customer_id": "qalam-c033",
+   "date": "2026-08-18T12:14:49",
+   "amount_fils": 21000,
+   "note": "قرطاسية"
+  },
+  {
+   "id": "qalam-d0258",
+   "customer_id": "qalam-c045",
+   "date": "2026-08-18T14:07:00",
+   "amount_fils": 19150,
+   "note": "منظفات"
+  },
+  {
+   "id": "qalam-d0259",
+   "customer_id": "qalam-c050",
+   "date": "2026-08-19T16:52:24",
+   "amount_fils": 8400,
+   "note": "أغراض"
+  },
+  {
+   "id": "qalam-d0260",
+   "customer_id": "qalam-c100",
+   "date": "2026-08-19T21:02:50",
+   "amount_fils": 29700,
+   "note": "خبز وحليب"
+  },
+  {
+   "id": "qalam-d0261",
+   "customer_id": "qalam-c042",
+   "date": "2026-08-19T22:25:15",
+   "amount_fils": 12950,
+   "note": "أغراض"
+  },
+  {
+   "id": "qalam-d0262",
+   "customer_id": "qalam-c006",
+   "date": "2026-08-20T12:03:33",
+   "amount_fils": 1000,
+   "note": "أغراض"
+  },
+  {
+   "id": "qalam-d0263",
+   "customer_id": "qalam-c025",
+   "date": "2026-08-20T14:38:25",
+   "amount_fils": 30350,
+   "note": "معلبات"
+  },
+  {
+   "id": "qalam-d0264",
+   "customer_id": "qalam-c098",
+   "date": "2026-08-21T09:24:20",
+   "amount_fils": 4800,
+   "note": "خبز وحليب"
+  },
+  {
+   "id": "qalam-d0265",
+   "customer_id": "qalam-c064",
+   "date": "2026-08-21T17:56:46",
+   "amount_fils": 33000,
+   "note": "خبز وحليب"
+  },
+  {
+   "id": "qalam-d0266",
+   "customer_id": "qalam-c011",
+   "date": "2026-08-21T18:11:28",
+   "amount_fils": 30000,
+   "note": "دخان"
+  },
+  {
+   "id": "qalam-d0267",
+   "customer_id": "qalam-c007",
+   "date": "2026-08-22T09:18:45",
+   "amount_fils": 34000,
+   "note": "أغراض"
+  },
+  {
+   "id": "qalam-d0268",
+   "customer_id": "qalam-c008",
+   "date": "2026-08-22T12:13:28",
+   "amount_fils": 15450,
+   "note": "سكر ورز"
+  },
+  {
+   "id": "qalam-d0269",
+   "customer_id": "qalam-c013",
+   "date": "2026-08-22T15:52:56",
+   "amount_fils": 14350,
+   "note": "منظفات"
+  },
+  {
+   "id": "qalam-d0270",
+   "customer_id": "qalam-c029",
+   "date": "2026-08-22T17:45:44",
+   "amount_fils": 28700,
+   "note": "خبز وحليب"
+  },
+  {
+   "id": "qalam-d0271",
+   "customer_id": "qalam-c040",
+   "date": "2026-08-22T18:28:35",
+   "amount_fils": 10650,
+   "note": "معلبات"
+  },
+  {
+   "id": "qalam-d0272",
+   "customer_id": "qalam-c022",
+   "date": "2026-08-22T19:29:25",
+   "amount_fils": 21350,
+   "note": "خبز وحليب"
+  },
+  {
+   "id": "qalam-d0273",
+   "customer_id": "qalam-c050",
+   "date": "2026-08-22T19:56:50",
+   "amount_fils": 11200,
+   "note": "قرطاسية"
+  },
+  {
+   "id": "qalam-d0274",
+   "customer_id": "qalam-c098",
+   "date": "2026-08-22T20:42:48",
+   "amount_fils": 6750,
+   "note": "حاجات البيت"
+  },
+  {
+   "id": "qalam-d0275",
+   "customer_id": "qalam-c039",
+   "date": "2026-08-23T13:55:53",
+   "amount_fils": 9000,
+   "note": "غاز"
+  },
+  {
+   "id": "qalam-d0276",
+   "customer_id": "qalam-c098",
+   "date": "2026-08-23T15:34:26",
+   "amount_fils": 18800,
+   "note": "أغراض"
+  },
+  {
+   "id": "qalam-d0277",
+   "customer_id": "qalam-c081",
+   "date": "2026-08-23T16:32:21",
+   "amount_fils": 34150,
+   "note": "غاز"
+  },
+  {
+   "id": "qalam-d0278",
+   "customer_id": "qalam-c079",
+   "date": "2026-08-23T21:36:05",
+   "amount_fils": 15100,
+   "note": "حاجات البيت"
+  },
+  {
+   "id": "qalam-d0279",
+   "customer_id": "qalam-c007",
+   "date": "2026-08-23T22:48:43",
+   "amount_fils": 26400,
+   "note": "غاز"
+  },
+  {
+   "id": "qalam-d0280",
+   "customer_id": "qalam-c003",
+   "date": "2026-08-25T15:24:14",
+   "amount_fils": 18550,
+   "note": "خبز وحليب"
+  },
+  {
+   "id": "qalam-d0281",
+   "customer_id": "qalam-c081",
+   "date": "2026-08-25T19:45:53",
+   "amount_fils": 26850,
+   "note": "حاجات البيت"
+  },
+  {
+   "id": "qalam-d0282",
+   "customer_id": "qalam-c081",
+   "date": "2026-08-25T20:56:22",
+   "amount_fils": 2000,
+   "note": "غاز"
+  },
+  {
+   "id": "qalam-d0283",
+   "customer_id": "qalam-c044",
+   "date": "2026-08-26T14:26:40",
+   "amount_fils": 21650,
+   "note": "أغراض"
+  },
+  {
+   "id": "qalam-d0284",
+   "customer_id": "qalam-c100",
+   "date": "2026-08-26T19:33:26",
+   "amount_fils": 15200,
+   "note": "خضرة"
+  },
+  {
+   "id": "qalam-d0285",
+   "customer_id": "qalam-c045",
+   "date": "2026-08-26T22:18:28",
+   "amount_fils": 20000,
+   "note": "غاز"
+  },
+  {
+   "id": "qalam-d0286",
+   "customer_id": "qalam-c074",
+   "date": "2026-08-27T18:00:20",
+   "amount_fils": 25000,
+   "note": "حاجات البيت"
+  },
+  {
+   "id": "qalam-d0287",
+   "customer_id": "qalam-c018",
+   "date": "2026-08-27T19:40:40",
+   "amount_fils": 7250,
+   "note": "معلبات"
+  },
+  {
+   "id": "qalam-d0288",
+   "customer_id": "qalam-c026",
+   "date": "2026-08-28T18:23:45",
+   "amount_fils": 16000,
+   "note": "منظفات"
+  },
+  {
+   "id": "qalam-d0289",
+   "customer_id": "qalam-c052",
+   "date": "2026-08-29T15:09:54",
+   "amount_fils": 21000,
+   "note": "خضرة"
+  },
+  {
+   "id": "qalam-d0290",
+   "customer_id": "qalam-c020",
+   "date": "2026-08-30T09:46:09",
+   "amount_fils": 25800,
+   "note": "أغراض"
+  },
+  {
+   "id": "qalam-d0291",
+   "customer_id": "qalam-c024",
+   "date": "2026-08-30T19:39:27",
+   "amount_fils": 23750,
+   "note": "منظفات"
+  },
+  {
+   "id": "qalam-d0292",
+   "customer_id": "qalam-c052",
+   "date": "2026-08-31T13:26:10",
+   "amount_fils": 26050,
+   "note": "غاز"
+  },
+  {
+   "id": "qalam-d0293",
+   "customer_id": "qalam-c009",
+   "date": "2026-09-01T22:13:47",
+   "amount_fils": 17000,
+   "note": "خبز وحليب"
+  },
+  {
+   "id": "qalam-d0294",
+   "customer_id": "qalam-c073",
+   "date": "2026-09-02T09:12:17",
+   "amount_fils": 19000,
+   "note": "قرطاسية"
+  },
+  {
+   "id": "qalam-d0295",
+   "customer_id": "qalam-c091",
+   "date": "2026-09-02T12:32:53",
+   "amount_fils": 12600,
+   "note": "قرطاسية"
+  },
+  {
+   "id": "qalam-d0296",
+   "customer_id": "qalam-c049",
+   "date": "2026-09-03T08:57:18",
+   "amount_fils": 24250,
+   "note": "خضرة"
+  },
+  {
+   "id": "qalam-d0297",
+   "customer_id": "qalam-c075",
+   "date": "2026-09-03T12:19:00",
+   "amount_fils": 24600,
+   "note": "أغراض"
+  },
+  {
+   "id": "qalam-d0298",
+   "customer_id": "qalam-c036",
+   "date": "2026-09-03T19:16:14",
+   "amount_fils": 10900,
+   "note": "سكر ورز"
+  },
+  {
+   "id": "qalam-d0299",
+   "customer_id": "qalam-c097",
+   "date": "2026-09-04T16:30:26",
+   "amount_fils": 5550,
+   "note": "منظفات"
+  },
+  {
+   "id": "qalam-d0300",
+   "customer_id": "qalam-c079",
+   "date": "2026-09-04T21:29:19",
+   "amount_fils": 33200,
+   "note": "خضرة"
+  },
+  {
+   "id": "qalam-d0301",
+   "customer_id": "qalam-c043",
+   "date": "2026-09-04T21:38:06",
+   "amount_fils": 9000,
+   "note": "حاجات البيت"
+  },
+  {
+   "id": "qalam-d0302",
+   "customer_id": "qalam-c077",
+   "date": "2026-09-05T12:31:11",
+   "amount_fils": 33100,
+   "note": "قرطاسية"
+  },
+  {
+   "id": "qalam-d0303",
+   "customer_id": "qalam-c052",
+   "date": "2026-09-05T20:53:02",
+   "amount_fils": 31050,
+   "note": "أغراض"
+  },
+  {
+   "id": "qalam-d0304",
+   "customer_id": "qalam-c073",
+   "date": "2026-09-06T15:14:49",
+   "amount_fils": 900,
+   "note": "قرطاسية"
+  },
+  {
+   "id": "qalam-d0305",
+   "customer_id": "qalam-c091",
+   "date": "2026-09-06T20:01:34",
+   "amount_fils": 16000,
+   "note": "خضرة"
+  },
+  {
+   "id": "qalam-d0306",
+   "customer_id": "qalam-c057",
+   "date": "2026-09-07T09:16:38",
+   "amount_fils": 10500,
+   "note": "غاز"
+  },
+  {
+   "id": "qalam-d0307",
+   "customer_id": "qalam-c059",
+   "date": "2026-09-07T13:02:16",
+   "amount_fils": 33100,
+   "note": "قرطاسية"
+  },
+  {
+   "id": "qalam-d0308",
+   "customer_id": "qalam-c004",
+   "date": "2026-09-07T13:15:41",
+   "amount_fils": 6500,
+   "note": "منظفات"
+  },
+  {
+   "id": "qalam-d0309",
+   "customer_id": "qalam-c006",
+   "date": "2026-09-07T14:26:34",
+   "amount_fils": 31700,
+   "note": "خبز وحليب"
+  },
+  {
+   "id": "qalam-d0310",
+   "customer_id": "qalam-c082",
+   "date": "2026-09-07T20:57:06",
+   "amount_fils": 31300,
+   "note": "معلبات"
+  },
+  {
+   "id": "qalam-d0311",
+   "customer_id": "qalam-c072",
+   "date": "2026-09-07T22:00:44",
+   "amount_fils": 7950,
+   "note": "غاز"
+  },
+  {
+   "id": "qalam-d0312",
+   "customer_id": "qalam-c098",
+   "date": "2026-09-07T22:18:38",
+   "amount_fils": 24000,
+   "note": "غاز"
+  },
+  {
+   "id": "qalam-d0313",
+   "customer_id": "qalam-c025",
+   "date": "2026-09-07T22:50:56",
+   "amount_fils": 23050,
+   "note": "حاجات البيت"
+  },
+  {
+   "id": "qalam-d0314",
+   "customer_id": "qalam-c033",
+   "date": "2026-09-08T15:37:02",
+   "amount_fils": 20550,
+   "note": "قرطاسية"
+  },
+  {
+   "id": "qalam-d0315",
+   "customer_id": "qalam-c081",
+   "date": "2026-09-08T16:07:50",
+   "amount_fils": 27350,
+   "note": "حاجات البيت"
+  },
+  {
+   "id": "qalam-d0316",
+   "customer_id": "qalam-c018",
+   "date": "2026-09-09T10:08:18",
+   "amount_fils": 25400,
+   "note": "منظفات"
+  },
+  {
+   "id": "qalam-d0317",
+   "customer_id": "qalam-c081",
+   "date": "2026-09-09T11:11:08",
+   "amount_fils": 2400,
+   "note": "حاجات البيت"
+  },
+  {
+   "id": "qalam-d0318",
+   "customer_id": "qalam-c052",
+   "date": "2026-09-09T12:28:20",
+   "amount_fils": 25000,
+   "note": "معلبات"
+  },
+  {
+   "id": "qalam-d0319",
+   "customer_id": "qalam-c073",
+   "date": "2026-09-09T13:45:38",
+   "amount_fils": 25250,
+   "note": "غاز"
+  },
+  {
+   "id": "qalam-d0320",
+   "customer_id": "qalam-c073",
+   "date": "2026-09-09T14:14:50",
+   "amount_fils": 27000,
+   "note": "خضرة"
+  },
+  {
+   "id": "qalam-d0321",
+   "customer_id": "qalam-c051",
+   "date": "2026-09-09T17:36:45",
+   "amount_fils": 33000,
+   "note": "خبز وحليب"
+  },
+  {
+   "id": "qalam-d0322",
+   "customer_id": "qalam-c018",
+   "date": "2026-09-10T21:38:16",
+   "amount_fils": 9000,
+   "note": "خضرة"
+  },
+  {
+   "id": "qalam-d0323",
+   "customer_id": "qalam-c077",
+   "date": "2026-09-11T09:33:22",
+   "amount_fils": 11550,
+   "note": "حاجات البيت"
+  },
+  {
+   "id": "qalam-d0324",
+   "customer_id": "qalam-c018",
+   "date": "2026-09-11T10:41:36",
+   "amount_fils": 24000,
+   "note": "قرطاسية"
+  },
+  {
+   "id": "qalam-d0325",
+   "customer_id": "qalam-c023",
+   "date": "2026-09-11T15:21:08",
+   "amount_fils": 21250,
+   "note": "غاز"
+  },
+  {
+   "id": "qalam-d0326",
+   "customer_id": "qalam-c072",
+   "date": "2026-09-11T19:51:51",
+   "amount_fils": 31200,
+   "note": "قرطاسية"
+  },
+  {
+   "id": "qalam-d0327",
+   "customer_id": "qalam-c076",
+   "date": "2026-09-11T20:04:12",
+   "amount_fils": 2400,
+   "note": "حاجات البيت"
+  },
+  {
+   "id": "qalam-d0328",
+   "customer_id": "qalam-c079",
+   "date": "2026-09-12T19:01:46",
+   "amount_fils": 4000,
+   "note": "أغراض"
+  },
+  {
+   "id": "qalam-d0329",
+   "customer_id": "qalam-c062",
+   "date": "2026-09-12T19:31:22",
+   "amount_fils": 17100,
+   "note": "دخان"
+  },
+  {
+   "id": "qalam-d0330",
+   "customer_id": "qalam-c023",
+   "date": "2026-09-12T22:22:40",
+   "amount_fils": 16800,
+   "note": "معلبات"
+  },
+  {
+   "id": "qalam-d0331",
+   "customer_id": "qalam-c007",
+   "date": "2026-09-13T11:40:41",
+   "amount_fils": 16150,
+   "note": "دخان"
+  },
+  {
+   "id": "qalam-d0332",
+   "customer_id": "qalam-c069",
+   "date": "2026-09-13T13:31:30",
+   "amount_fils": 28600,
+   "note": "حاجات البيت"
+  },
+  {
+   "id": "qalam-d0333",
+   "customer_id": "qalam-c082",
+   "date": "2026-09-13T14:19:17",
+   "amount_fils": 1300,
+   "note": "أغراض"
+  },
+  {
+   "id": "qalam-d0334",
+   "customer_id": "qalam-c002",
+   "date": "2026-09-13T20:05:14",
+   "amount_fils": 21000,
+   "note": "دخان"
+  },
+  {
+   "id": "qalam-d0335",
+   "customer_id": "qalam-c029",
+   "date": "2026-09-13T20:30:28",
+   "amount_fils": 28500,
+   "note": "معلبات"
+  },
+  {
+   "id": "qalam-d0336",
+   "customer_id": "qalam-c034",
+   "date": "2026-09-13T21:25:09",
+   "amount_fils": 22000,
+   "note": "دخان"
+  },
+  {
+   "id": "qalam-d0337",
+   "customer_id": "qalam-c088",
+   "date": "2026-09-14T09:54:54",
+   "amount_fils": 34350,
+   "note": "غاز"
+  },
+  {
+   "id": "qalam-d0338",
+   "customer_id": "qalam-c040",
+   "date": "2026-09-14T15:18:44",
+   "amount_fils": 6200,
+   "note": "أغراض"
+  },
+  {
+   "id": "qalam-d0339",
+   "customer_id": "qalam-c009",
+   "date": "2026-09-14T20:44:02",
+   "amount_fils": 12350,
+   "note": "حاجات البيت"
+  },
+  {
+   "id": "qalam-d0340",
+   "customer_id": "qalam-c098",
+   "date": "2026-09-15T18:00:42",
+   "amount_fils": 12000,
+   "note": "أغراض"
+  },
+  {
+   "id": "qalam-d0341",
+   "customer_id": "qalam-c073",
+   "date": "2026-09-15T19:23:43",
+   "amount_fils": 21600,
+   "note": "سكر ورز"
+  },
+  {
+   "id": "qalam-d0342",
+   "customer_id": "qalam-c082",
+   "date": "2026-09-16T08:57:23",
+   "amount_fils": 22400,
+   "note": "قرطاسية"
+  },
+  {
+   "id": "qalam-d0343",
+   "customer_id": "qalam-c009",
+   "date": "2026-09-16T13:03:14",
+   "amount_fils": 27350,
+   "note": "أغراض"
+  },
+  {
+   "id": "qalam-d0344",
+   "customer_id": "qalam-c009",
+   "date": "2026-09-16T17:42:04",
+   "amount_fils": 5000,
+   "note": "قرطاسية"
+  },
+  {
+   "id": "qalam-d0345",
+   "customer_id": "qalam-c001",
+   "date": "2026-09-16T21:20:04",
+   "amount_fils": 2200,
+   "note": "غاز"
+  },
+  {
+   "id": "qalam-d0346",
+   "customer_id": "qalam-c028",
+   "date": "2026-09-18T10:17:16",
+   "amount_fils": 21000,
+   "note": "دخان"
+  },
+  {
+   "id": "qalam-d0347",
+   "customer_id": "qalam-c069",
+   "date": "2026-09-18T10:49:48",
+   "amount_fils": 9950,
+   "note": "حاجات البيت"
+  },
+  {
+   "id": "qalam-d0348",
+   "customer_id": "qalam-c062",
+   "date": "2026-09-18T12:14:48",
+   "amount_fils": 15800,
+   "note": "معلبات"
+  },
+  {
+   "id": "qalam-d0349",
+   "customer_id": "qalam-c006",
+   "date": "2026-09-18T15:41:26",
+   "amount_fils": 14650,
+   "note": "دخان"
+  },
+  {
+   "id": "qalam-d0350",
+   "customer_id": "qalam-c092",
+   "date": "2026-09-19T17:34:42",
+   "amount_fils": 21500,
+   "note": "قرطاسية"
+  },
+  {
+   "id": "qalam-d0351",
+   "customer_id": "qalam-c035",
+   "date": "2026-09-19T19:57:07",
+   "amount_fils": 33000,
+   "note": "أغراض"
+  },
+  {
+   "id": "qalam-d0352",
+   "customer_id": "qalam-c049",
+   "date": "2026-09-20T09:27:51",
+   "amount_fils": 23400,
+   "note": "سكر ورز"
+  },
+  {
+   "id": "qalam-d0353",
+   "customer_id": "qalam-c052",
+   "date": "2026-09-20T16:27:44",
+   "amount_fils": 18700,
+   "note": "منظفات"
+  },
+  {
+   "id": "qalam-d0354",
+   "customer_id": "qalam-c019",
+   "date": "2026-09-20T20:04:49",
+   "amount_fils": 31400,
+   "note": "منظفات"
+  },
+  {
+   "id": "qalam-d0355",
+   "customer_id": "qalam-c053",
+   "date": "2026-09-20T21:01:43",
+   "amount_fils": 19450,
+   "note": "سكر ورز"
+  },
+  {
+   "id": "qalam-d0356",
+   "customer_id": "qalam-c095",
+   "date": "2026-09-21T09:55:11",
+   "amount_fils": 20250,
+   "note": "غاز"
+  },
+  {
+   "id": "qalam-d0357",
+   "customer_id": "qalam-c056",
+   "date": "2026-09-22T14:51:47",
+   "amount_fils": 17000,
+   "note": "خبز وحليب"
+  },
+  {
+   "id": "qalam-d0358",
+   "customer_id": "qalam-c095",
+   "date": "2026-09-22T15:20:08",
+   "amount_fils": 10000,
+   "note": "معلبات"
+  },
+  {
+   "id": "qalam-d0359",
+   "customer_id": "qalam-c019",
+   "date": "2026-09-22T16:11:11",
+   "amount_fils": 18450,
+   "note": "غاز"
+  },
+  {
+   "id": "qalam-d0360",
+   "customer_id": "qalam-c047",
+   "date": "2026-09-22T18:55:05",
+   "amount_fils": 34000,
+   "note": "معلبات"
+  },
+  {
+   "id": "qalam-d0361",
+   "customer_id": "qalam-c027",
+   "date": "2026-09-22T19:01:17",
+   "amount_fils": 12900,
+   "note": "غاز"
+  },
+  {
+   "id": "qalam-d0362",
+   "customer_id": "qalam-c044",
+   "date": "2026-09-23T14:23:02",
+   "amount_fils": 13000,
+   "note": "دخان"
+  },
+  {
+   "id": "qalam-d0363",
+   "customer_id": "qalam-c057",
+   "date": "2026-09-23T18:43:58",
+   "amount_fils": 27700,
+   "note": "معلبات"
+  },
+  {
+   "id": "qalam-d0364",
+   "customer_id": "qalam-c051",
+   "date": "2026-09-24T11:25:47",
+   "amount_fils": 6650,
+   "note": "منظفات"
+  },
+  {
+   "id": "qalam-d0365",
+   "customer_id": "qalam-c097",
+   "date": "2026-09-24T11:50:25",
+   "amount_fils": 27550,
+   "note": "غاز"
+  },
+  {
+   "id": "qalam-d0366",
+   "customer_id": "qalam-c079",
+   "date": "2026-09-24T20:26:54",
+   "amount_fils": 25950,
+   "note": "قرطاسية"
+  },
+  {
+   "id": "qalam-d0367",
+   "customer_id": "qalam-c056",
+   "date": "2026-09-25T10:26:55",
+   "amount_fils": 10500,
+   "note": "أغراض"
+  },
+  {
+   "id": "qalam-d0368",
+   "customer_id": "qalam-c019",
+   "date": "2026-09-25T22:43:58",
+   "amount_fils": 26150,
+   "note": "دخان"
+  },
+  {
+   "id": "qalam-d0369",
+   "customer_id": "qalam-c059",
+   "date": "2026-09-26T14:36:19",
+   "amount_fils": 24000,
+   "note": "خبز وحليب"
+  },
+  {
+   "id": "qalam-d0370",
+   "customer_id": "qalam-c047",
+   "date": "2026-09-26T15:19:57",
+   "amount_fils": 17000,
+   "note": "معلبات"
+  },
+  {
+   "id": "qalam-d0371",
+   "customer_id": "qalam-c077",
+   "date": "2026-09-26T19:28:06",
+   "amount_fils": 23200,
+   "note": "أغراض"
+  },
+  {
+   "id": "qalam-d0372",
+   "customer_id": "qalam-c069",
+   "date": "2026-09-26T19:47:01",
+   "amount_fils": 25600,
+   "note": "دخان"
+  },
+  {
+   "id": "qalam-d0373",
+   "customer_id": "qalam-c001",
+   "date": "2026-09-27T14:02:00",
+   "amount_fils": 7000,
+   "note": "خبز وحليب"
+  },
+  {
+   "id": "qalam-d0374",
+   "customer_id": "qalam-c047",
+   "date": "2026-09-27T21:45:23",
+   "amount_fils": 4250,
+   "note": "خبز وحليب"
+  },
+  {
+   "id": "qalam-d0375",
+   "customer_id": "qalam-c025",
+   "date": "2026-09-28T09:10:26",
+   "amount_fils": 22650,
+   "note": "منظفات"
+  },
+  {
+   "id": "qalam-d0376",
+   "customer_id": "qalam-c053",
+   "date": "2026-09-28T18:28:20",
+   "amount_fils": 9300,
+   "note": "منظفات"
+  },
+  {
+   "id": "qalam-d0377",
+   "customer_id": "qalam-c033",
+   "date": "2026-09-28T21:13:39",
+   "amount_fils": 26700,
+   "note": "خضرة"
+  },
+  {
+   "id": "qalam-d0378",
+   "customer_id": "qalam-c009",
+   "date": "2026-09-28T22:57:35",
+   "amount_fils": 34300,
+   "note": "قرطاسية"
+  },
+  {
+   "id": "qalam-d0379",
+   "customer_id": "qalam-c094",
+   "date": "2026-09-29T15:51:28",
+   "amount_fils": 4000,
+   "note": "قرطاسية"
+  },
+  {
+   "id": "qalam-d0380",
+   "customer_id": "qalam-c093",
+   "date": "2026-09-30T14:53:37",
+   "amount_fils": 11900,
+   "note": "غاز"
+  },
+  {
+   "id": "qalam-d0381",
+   "customer_id": "qalam-c024",
+   "date": "2026-09-30T16:28:55",
+   "amount_fils": 850,
+   "note": "خضرة"
+  },
+  {
+   "id": "qalam-d0382",
+   "customer_id": "qalam-c027",
+   "date": "2026-10-01T11:30:42",
+   "amount_fils": 10450,
+   "note": "خبز وحليب"
+  },
+  {
+   "id": "qalam-d0383",
+   "customer_id": "qalam-c013",
+   "date": "2026-10-01T13:54:22",
+   "amount_fils": 19250,
+   "note": "خضرة"
+  },
+  {
+   "id": "qalam-d0384",
+   "customer_id": "qalam-c049",
+   "date": "2026-10-01T15:38:35",
+   "amount_fils": 26350,
+   "note": "أغراض"
+  },
+  {
+   "id": "qalam-d0385",
+   "customer_id": "qalam-c003",
+   "date": "2026-10-01T17:01:37",
+   "amount_fils": 14650,
+   "note": "سكر ورز"
+  },
+  {
+   "id": "qalam-d0386",
+   "customer_id": "qalam-c029",
+   "date": "2026-10-01T22:00:29",
+   "amount_fils": 25200,
+   "note": "خضرة"
+  },
+  {
+   "id": "qalam-d0387",
+   "customer_id": "qalam-c057",
+   "date": "2026-10-03T09:28:23",
+   "amount_fils": 33100,
+   "note": "خضرة"
+  },
+  {
+   "id": "qalam-d0388",
+   "customer_id": "qalam-c025",
+   "date": "2026-10-03T12:45:27",
+   "amount_fils": 32900,
+   "note": "خبز وحليب"
+  },
+  {
+   "id": "qalam-d0389",
+   "customer_id": "qalam-c053",
+   "date": "2026-10-03T14:52:16",
+   "amount_fils": 11500,
+   "note": "سكر ورز"
+  },
+  {
+   "id": "qalam-d0390",
+   "customer_id": "qalam-c081",
+   "date": "2026-10-03T15:16:48",
+   "amount_fils": 1550,
+   "note": "خضرة"
+  },
+  {
+   "id": "qalam-d0391",
+   "customer_id": "qalam-c018",
+   "date": "2026-10-03T17:34:58",
+   "amount_fils": 26750,
+   "note": "معلبات"
+  },
+  {
+   "id": "qalam-d0392",
+   "customer_id": "qalam-c044",
+   "date": "2026-10-03T21:35:04",
+   "amount_fils": 6950,
+   "note": "سكر ورز"
+  },
+  {
+   "id": "qalam-d0393",
+   "customer_id": "qalam-c100",
+   "date": "2026-10-04T09:33:00",
+   "amount_fils": 17300,
+   "note": "معلبات"
+  },
+  {
+   "id": "qalam-d0394",
+   "customer_id": "qalam-c003",
+   "date": "2026-10-04T14:04:27",
+   "amount_fils": 5900,
+   "note": "منظفات"
+  },
+  {
+   "id": "qalam-d0395",
+   "customer_id": "qalam-c047",
+   "date": "2026-10-04T15:50:48",
+   "amount_fils": 14450,
+   "note": "سكر ورز"
+  },
+  {
+   "id": "qalam-d0396",
+   "customer_id": "qalam-c002",
+   "date": "2026-10-04T17:53:50",
+   "amount_fils": 17200,
+   "note": "خبز وحليب"
+  },
+  {
+   "id": "qalam-d0397",
+   "customer_id": "qalam-c025",
+   "date": "2026-10-04T18:57:18",
+   "amount_fils": 18650,
+   "note": "غاز"
+  },
+  {
+   "id": "qalam-d0398",
+   "customer_id": "qalam-c074",
+   "date": "2026-10-05T10:37:27",
+   "amount_fils": 26850,
+   "note": "أغراض"
+  },
+  {
+   "id": "qalam-d0399",
+   "customer_id": "qalam-c099",
+   "date": "2026-10-05T12:37:39",
+   "amount_fils": 34400,
+   "note": "غاز"
+  },
+  {
+   "id": "qalam-d0400",
+   "customer_id": "qalam-c033",
+   "date": "2026-10-05T17:42:22",
+   "amount_fils": 29750,
+   "note": "خبز وحليب"
+  },
+  {
+   "id": "qalam-d0401",
+   "customer_id": "qalam-c024",
+   "date": "2026-10-05T21:34:55",
+   "amount_fils": 6700,
+   "note": "قرطاسية"
+  },
+  {
+   "id": "qalam-d0402",
+   "customer_id": "qalam-c053",
+   "date": "2026-10-06T10:20:58",
+   "amount_fils": 9800,
+   "note": "أغراض"
+  },
+  {
+   "id": "qalam-d0403",
+   "customer_id": "qalam-c006",
+   "date": "2026-10-06T13:29:08",
+   "amount_fils": 22000,
+   "note": "غاز"
+  },
+  {
+   "id": "qalam-d0404",
+   "customer_id": "qalam-c026",
+   "date": "2026-10-06T15:39:43",
+   "amount_fils": 26900,
+   "note": "سكر ورز"
+  },
+  {
+   "id": "qalam-d0405",
+   "customer_id": "qalam-c074",
+   "date": "2026-10-07T11:32:26",
+   "amount_fils": 13950,
+   "note": "منظفات"
+  },
+  {
+   "id": "qalam-d0406",
+   "customer_id": "qalam-c047",
+   "date": "2026-10-07T11:50:07",
+   "amount_fils": 21500,
+   "note": "سكر ورز"
+  },
+  {
+   "id": "qalam-d0407",
+   "customer_id": "qalam-c069",
+   "date": "2026-10-07T22:59:42",
+   "amount_fils": 26450,
+   "note": "منظفات"
+  },
+  {
+   "id": "qalam-d0408",
+   "customer_id": "qalam-c069",
+   "date": "2026-10-08T09:35:17",
+   "amount_fils": 18200,
+   "note": "سكر ورز"
+  },
+  {
+   "id": "qalam-d0409",
+   "customer_id": "qalam-c036",
+   "date": "2026-10-08T13:17:22",
+   "amount_fils": 30000,
+   "note": "دخان"
+  },
+  {
+   "id": "qalam-d0410",
+   "customer_id": "qalam-c008",
+   "date": "2026-10-08T15:09:59",
+   "amount_fils": 26750,
+   "note": "منظفات"
+  },
+  {
+   "id": "qalam-d0411",
+   "customer_id": "qalam-c100",
+   "date": "2026-10-08T18:32:25",
+   "amount_fils": 21150,
+   "note": "أغراض"
+  },
+  {
+   "id": "qalam-d0412",
+   "customer_id": "qalam-c053",
+   "date": "2026-10-09T14:30:06",
+   "amount_fils": 11500,
+   "note": "حاجات البيت"
+  },
+  {
+   "id": "qalam-d0413",
+   "customer_id": "qalam-c094",
+   "date": "2026-10-09T15:12:29",
+   "amount_fils": 32450,
+   "note": "خضرة"
+  },
+  {
+   "id": "qalam-d0414",
+   "customer_id": "qalam-c028",
+   "date": "2026-10-09T19:28:16",
+   "amount_fils": 2000,
+   "note": "دخان"
+  },
+  {
+   "id": "qalam-d0415",
+   "customer_id": "qalam-c077",
+   "date": "2026-10-10T08:45:01",
+   "amount_fils": 19000,
+   "note": "دخان"
+  },
+  {
+   "id": "qalam-d0416",
+   "customer_id": "qalam-c001",
+   "date": "2026-10-10T13:36:46",
+   "amount_fils": 3400,
+   "note": "خبز وحليب"
+  },
+  {
+   "id": "qalam-d0417",
+   "customer_id": "qalam-c051",
+   "date": "2026-10-10T19:39:50",
+   "amount_fils": 28300,
+   "note": "دخان"
+  },
+  {
+   "id": "qalam-d0418",
+   "customer_id": "qalam-c010",
+   "date": "2026-10-11T08:22:23",
+   "amount_fils": 23450,
+   "note": "معلبات"
+  },
+  {
+   "id": "qalam-d0419",
+   "customer_id": "qalam-c052",
+   "date": "2026-10-11T10:05:58",
+   "amount_fils": 32000,
+   "note": "منظفات"
+  },
+  {
+   "id": "qalam-d0420",
+   "customer_id": "qalam-c035",
+   "date": "2026-10-11T11:14:53",
+   "amount_fils": 19900,
+   "note": "معلبات"
+  },
+  {
+   "id": "qalam-d0421",
+   "customer_id": "qalam-c082",
+   "date": "2026-10-12T22:41:41",
+   "amount_fils": 17900,
+   "note": "خضرة"
+  },
+  {
+   "id": "qalam-d0422",
+   "customer_id": "qalam-c034",
+   "date": "2026-10-13T14:42:02",
+   "amount_fils": 22250,
+   "note": "غاز"
+  },
+  {
+   "id": "qalam-d0423",
+   "customer_id": "qalam-c026",
+   "date": "2026-10-13T14:50:11",
+   "amount_fils": 12950,
+   "note": "أغراض"
+  },
+  {
+   "id": "qalam-d0424",
+   "customer_id": "qalam-c035",
+   "date": "2026-10-13T18:06:11",
+   "amount_fils": 5000,
+   "note": "أغراض"
+  },
+  {
+   "id": "qalam-d0425",
+   "customer_id": "qalam-c064",
+   "date": "2026-10-13T18:47:51",
+   "amount_fils": 7800,
+   "note": "أغراض"
+  },
+  {
+   "id": "qalam-d0426",
+   "customer_id": "qalam-c092",
+   "date": "2026-10-13T21:56:30",
+   "amount_fils": 24950,
+   "note": "خضرة"
+  },
+  {
+   "id": "qalam-d0427",
+   "customer_id": "qalam-c075",
+   "date": "2026-10-14T12:35:51",
+   "amount_fils": 5000,
+   "note": "خبز وحليب"
+  },
+  {
+   "id": "qalam-d0428",
+   "customer_id": "qalam-c050",
+   "date": "2026-10-15T09:53:53",
+   "amount_fils": 13150,
+   "note": "دخان"
+  },
+  {
+   "id": "qalam-d0429",
+   "customer_id": "qalam-c022",
+   "date": "2026-10-15T14:36:09",
+   "amount_fils": 30400,
+   "note": "غاز"
+  },
+  {
+   "id": "qalam-d0430",
+   "customer_id": "qalam-c059",
+   "date": "2026-10-15T14:45:27",
+   "amount_fils": 33950,
+   "note": "سكر ورز"
+  },
+  {
+   "id": "qalam-d0431",
+   "customer_id": "qalam-c053",
+   "date": "2026-10-15T16:30:21",
+   "amount_fils": 19000,
+   "note": "دخان"
+  },
+  {
+   "id": "qalam-d0432",
+   "customer_id": "qalam-c035",
+   "date": "2026-10-15T19:13:54",
+   "amount_fils": 2050,
+   "note": "دخان"
+  },
+  {
+   "id": "qalam-d0433",
+   "customer_id": "qalam-c010",
+   "date": "2026-10-16T09:11:19",
+   "amount_fils": 3900,
+   "note": "أغراض"
+  },
+  {
+   "id": "qalam-d0434",
+   "customer_id": "qalam-c050",
+   "date": "2026-10-16T15:27:10",
+   "amount_fils": 6900,
+   "note": "معلبات"
+  },
+  {
+   "id": "qalam-d0435",
+   "customer_id": "qalam-c094",
+   "date": "2026-10-16T17:14:37",
+   "amount_fils": 17850,
+   "note": "غاز"
+  },
+  {
+   "id": "qalam-d0436",
+   "customer_id": "qalam-c059",
+   "date": "2026-10-16T22:58:54",
+   "amount_fils": 15000,
+   "note": "خبز وحليب"
+  },
+  {
+   "id": "qalam-d0437",
+   "customer_id": "qalam-c008",
+   "date": "2026-10-17T12:37:45",
+   "amount_fils": 17000,
+   "note": "منظفات"
+  },
+  {
+   "id": "qalam-d0438",
+   "customer_id": "qalam-c013",
+   "date": "2026-10-17T17:49:20",
+   "amount_fils": 16400,
+   "note": "خبز وحليب"
+  },
+  {
+   "id": "qalam-d0439",
+   "customer_id": "qalam-c099",
+   "date": "2026-10-17T21:59:41",
+   "amount_fils": 19750,
+   "note": "غاز"
+  },
+  {
+   "id": "qalam-d0440",
+   "customer_id": "qalam-c082",
+   "date": "2026-10-18T12:09:59",
+   "amount_fils": 15000,
+   "note": "منظفات"
+  },
+  {
+   "id": "qalam-d0441",
+   "customer_id": "qalam-c001",
+   "date": "2026-10-18T16:35:55",
+   "amount_fils": 26350,
+   "note": "خضرة"
+  },
+  {
+   "id": "qalam-d0442",
+   "customer_id": "qalam-c069",
+   "date": "2026-10-18T16:52:18",
+   "amount_fils": 22000,
+   "note": "دخان"
+  },
+  {
+   "id": "qalam-d0443",
+   "customer_id": "qalam-c093",
+   "date": "2026-10-18T22:27:28",
+   "amount_fils": 28300,
+   "note": "قرطاسية"
+  },
+  {
+   "id": "qalam-d0444",
+   "customer_id": "qalam-c057",
+   "date": "2026-10-19T09:09:35",
+   "amount_fils": 600,
+   "note": "خبز وحليب"
+  },
+  {
+   "id": "qalam-d0445",
+   "customer_id": "qalam-c053",
+   "date": "2026-10-19T19:20:33",
+   "amount_fils": 23700,
+   "note": "قرطاسية"
+  },
+  {
+   "id": "qalam-d0446",
+   "customer_id": "qalam-c010",
+   "date": "2026-10-20T09:18:33",
+   "amount_fils": 34000,
+   "note": "معلبات"
+  },
+  {
+   "id": "qalam-d0447",
+   "customer_id": "qalam-c081",
+   "date": "2026-10-20T10:09:19",
+   "amount_fils": 21800,
+   "note": "دخان"
+  },
+  {
+   "id": "qalam-d0448",
+   "customer_id": "qalam-c088",
+   "date": "2026-10-20T10:25:33",
+   "amount_fils": 21700,
+   "note": "غاز"
+  },
+  {
+   "id": "qalam-d0449",
+   "customer_id": "qalam-c069",
+   "date": "2026-10-20T11:09:06",
+   "amount_fils": 24000,
+   "note": "خضرة"
+  },
+  {
+   "id": "qalam-d0450",
+   "customer_id": "qalam-c088",
+   "date": "2026-10-20T15:53:58",
+   "amount_fils": 7150,
+   "note": "معلبات"
+  },
+  {
+   "id": "qalam-d0451",
+   "customer_id": "qalam-c022",
+   "date": "2026-10-20T19:15:52",
+   "amount_fils": 26000,
+   "note": "قرطاسية"
+  },
+  {
+   "id": "qalam-d0452",
+   "customer_id": "qalam-c059",
+   "date": "2026-10-20T19:28:22",
+   "amount_fils": 10600,
+   "note": "حاجات البيت"
+  },
+  {
+   "id": "qalam-d0453",
+   "customer_id": "qalam-c098",
+   "date": "2026-10-21T10:35:15",
+   "amount_fils": 21700,
+   "note": "سكر ورز"
+  },
+  {
+   "id": "qalam-d0454",
+   "customer_id": "qalam-c090",
+   "date": "2026-10-22T11:58:11",
+   "amount_fils": 23950,
+   "note": "غاز"
+  },
+  {
+   "id": "qalam-d0455",
+   "customer_id": "qalam-c100",
+   "date": "2026-10-23T11:56:41",
+   "amount_fils": 27000,
+   "note": "خبز وحليب"
+  },
+  {
+   "id": "qalam-d0456",
+   "customer_id": "qalam-c095",
+   "date": "2026-10-23T13:08:32",
+   "amount_fils": 18900,
+   "note": "قرطاسية"
+  },
+  {
+   "id": "qalam-d0457",
+   "customer_id": "qalam-c042",
+   "date": "2026-10-23T16:45:05",
+   "amount_fils": 8500,
+   "note": "منظفات"
+  },
+  {
+   "id": "qalam-d0458",
+   "customer_id": "qalam-c093",
+   "date": "2026-10-24T11:43:48",
+   "amount_fils": 21200,
+   "note": "أغراض"
+  },
+  {
+   "id": "qalam-d0459",
+   "customer_id": "qalam-c011",
+   "date": "2026-10-25T12:47:21",
+   "amount_fils": 4800,
+   "note": "خبز وحليب"
+  },
+  {
+   "id": "qalam-d0460",
+   "customer_id": "qalam-c025",
+   "date": "2026-10-25T14:10:24",
+   "amount_fils": 16900,
+   "note": "قرطاسية"
+  },
+  {
+   "id": "qalam-d0461",
+   "customer_id": "qalam-c022",
+   "date": "2026-10-25T17:00:22",
+   "amount_fils": 34300,
+   "note": "دخان"
+  },
+  {
+   "id": "qalam-d0462",
+   "customer_id": "qalam-c042",
+   "date": "2026-10-25T17:40:09",
+   "amount_fils": 30050,
+   "note": "معلبات"
+  },
+  {
+   "id": "qalam-d0463",
+   "customer_id": "qalam-c093",
+   "date": "2026-10-25T17:49:57",
+   "amount_fils": 31150,
+   "note": "أغراض"
+  },
+  {
+   "id": "qalam-d0464",
+   "customer_id": "qalam-c036",
+   "date": "2026-10-25T18:00:53",
+   "amount_fils": 34800,
+   "note": "قرطاسية"
+  },
+  {
+   "id": "qalam-d0465",
+   "customer_id": "qalam-c015",
+   "date": "2026-10-25T22:01:35",
+   "amount_fils": 33350,
+   "note": "حاجات البيت"
+  },
+  {
+   "id": "qalam-d0466",
+   "customer_id": "qalam-c098",
+   "date": "2026-10-26T08:23:00",
+   "amount_fils": 16300,
+   "note": "أغراض"
+  },
+  {
+   "id": "qalam-d0467",
+   "customer_id": "qalam-c010",
+   "date": "2026-10-26T16:07:18",
+   "amount_fils": 11450,
+   "note": "خبز وحليب"
+  },
+  {
+   "id": "qalam-d0468",
+   "customer_id": "qalam-c057",
+   "date": "2026-10-26T17:19:20",
+   "amount_fils": 14950,
+   "note": "غاز"
+  },
+  {
+   "id": "qalam-d0469",
+   "customer_id": "qalam-c074",
+   "date": "2026-10-26T22:00:01",
+   "amount_fils": 16000,
+   "note": "قرطاسية"
+  },
+  {
+   "id": "qalam-d0470",
+   "customer_id": "qalam-c010",
+   "date": "2026-10-27T13:22:03",
+   "amount_fils": 6450,
+   "note": "غاز"
+  },
+  {
+   "id": "qalam-d0471",
+   "customer_id": "qalam-c039",
+   "date": "2026-10-27T14:26:26",
+   "amount_fils": 3950,
+   "note": "أغراض"
+  },
+  {
+   "id": "qalam-d0472",
+   "customer_id": "qalam-c024",
+   "date": "2026-10-27T22:50:06",
+   "amount_fils": 18200,
+   "note": "قرطاسية"
+  },
+  {
+   "id": "qalam-d0473",
+   "customer_id": "qalam-c051",
+   "date": "2026-10-28T13:20:16",
+   "amount_fils": 32000,
+   "note": "منظفات"
+  },
+  {
+   "id": "qalam-d0474",
+   "customer_id": "qalam-c040",
+   "date": "2026-10-29T09:10:15",
+   "amount_fils": 24700,
+   "note": "غاز"
+  },
+  {
+   "id": "qalam-d0475",
+   "customer_id": "qalam-c070",
+   "date": "2026-10-29T10:34:21",
+   "amount_fils": 22650,
+   "note": "سكر ورز"
+  },
+  {
+   "id": "qalam-d0476",
+   "customer_id": "qalam-c053",
+   "date": "2026-10-29T12:59:49",
+   "amount_fils": 2550,
+   "note": "أغراض"
+  },
+  {
+   "id": "qalam-d0477",
+   "customer_id": "qalam-c020",
+   "date": "2026-10-29T14:39:14",
+   "amount_fils": 7800,
+   "note": "خضرة"
+  },
+  {
+   "id": "qalam-d0478",
+   "customer_id": "qalam-c050",
+   "date": "2026-10-29T14:48:56",
+   "amount_fils": 1750,
+   "note": "معلبات"
+  },
+  {
+   "id": "qalam-d0479",
+   "customer_id": "qalam-c067",
+   "date": "2026-10-29T18:27:57",
+   "amount_fils": 3750,
+   "note": "سكر ورز"
+  },
+  {
+   "id": "qalam-d0480",
+   "customer_id": "qalam-c007",
+   "date": "2026-10-29T18:52:56",
+   "amount_fils": 25650,
+   "note": "سكر ورز"
+  },
+  {
+   "id": "qalam-d0481",
+   "customer_id": "qalam-c059",
+   "date": "2026-10-29T22:48:56",
+   "amount_fils": 1050,
+   "note": "غاز"
+  },
+  {
+   "id": "qalam-d0482",
+   "customer_id": "qalam-c074",
+   "date": "2026-10-30T09:30:35",
+   "amount_fils": 27050,
+   "note": "أغراض"
+  },
+  {
+   "id": "qalam-d0483",
+   "customer_id": "qalam-c026",
+   "date": "2026-10-30T09:39:21",
+   "amount_fils": 26000,
+   "note": "خبز وحليب"
+  },
+  {
+   "id": "qalam-d0484",
+   "customer_id": "qalam-c008",
+   "date": "2026-10-30T13:04:01",
+   "amount_fils": 31000,
+   "note": "منظفات"
+  },
+  {
+   "id": "qalam-d0485",
+   "customer_id": "qalam-c062",
+   "date": "2026-10-30T16:00:34",
+   "amount_fils": 33600,
+   "note": "دخان"
+  },
+  {
+   "id": "qalam-d0486",
+   "customer_id": "qalam-c061",
+   "date": "2026-10-31T14:14:21",
+   "amount_fils": 28000,
+   "note": "خبز وحليب"
+  },
+  {
+   "id": "qalam-d0487",
+   "customer_id": "qalam-c062",
+   "date": "2026-10-31T14:45:16",
+   "amount_fils": 25200,
+   "note": "خضرة"
+  },
+  {
+   "id": "qalam-d0488",
+   "customer_id": "qalam-c043",
+   "date": "2026-10-31T19:50:53",
+   "amount_fils": 21000,
+   "note": "أغراض"
+  },
+  {
+   "id": "qalam-d0489",
+   "customer_id": "qalam-c002",
+   "date": "2026-11-01T22:43:41",
+   "amount_fils": 33450,
+   "note": "غاز"
+  },
+  {
+   "id": "qalam-d0490",
+   "customer_id": "qalam-c026",
+   "date": "2026-11-03T21:32:46",
+   "amount_fils": 2900,
+   "note": "معلبات"
+  },
+  {
+   "id": "qalam-d0491",
+   "customer_id": "qalam-c023",
+   "date": "2026-11-04T09:53:02",
+   "amount_fils": 25150,
+   "note": "خضرة"
+  },
+  {
+   "id": "qalam-d0492",
+   "customer_id": "qalam-c029",
+   "date": "2026-11-04T11:08:11",
+   "amount_fils": 28000,
+   "note": "خضرة"
+  },
+  {
+   "id": "qalam-d0493",
+   "customer_id": "qalam-c007",
+   "date": "2026-11-04T11:55:09",
+   "amount_fils": 23350,
+   "note": "دخان"
+  },
+  {
+   "id": "qalam-d0494",
+   "customer_id": "qalam-c042",
+   "date": "2026-11-04T13:53:06",
+   "amount_fils": 7300,
+   "note": "خبز وحليب"
+  },
+  {
+   "id": "qalam-d0495",
+   "customer_id": "qalam-c059",
+   "date": "2026-11-05T08:10:31",
+   "amount_fils": 11050,
+   "note": "خضرة"
+  },
+  {
+   "id": "qalam-d0496",
+   "customer_id": "qalam-c059",
+   "date": "2026-11-05T15:12:49",
+   "amount_fils": 5550,
+   "note": "أغراض"
+  },
+  {
+   "id": "qalam-d0497",
+   "customer_id": "qalam-c028",
+   "date": "2026-11-06T10:23:53",
+   "amount_fils": 10000,
+   "note": "منظفات"
+  },
+  {
+   "id": "qalam-d0498",
+   "customer_id": "qalam-c073",
+   "date": "2026-11-06T16:24:52",
+   "amount_fils": 24700,
+   "note": "أغراض"
+  },
+  {
+   "id": "qalam-d0499",
+   "customer_id": "qalam-c093",
+   "date": "2026-11-07T18:00:55",
+   "amount_fils": 3000,
+   "note": "خبز وحليب"
+  },
+  {
+   "id": "qalam-d0500",
+   "customer_id": "qalam-c088",
+   "date": "2026-11-07T19:05:54",
+   "amount_fils": 24050,
+   "note": "حاجات البيت"
+  },
+  {
+   "id": "qalam-d0501",
+   "customer_id": "qalam-c074",
+   "date": "2026-11-07T20:34:54",
+   "amount_fils": 34000,
+   "note": "خبز وحليب"
+  },
+  {
+   "id": "qalam-d0502",
+   "customer_id": "qalam-c008",
+   "date": "2026-11-07T22:04:32",
+   "amount_fils": 25150,
+   "note": "غاز"
+  },
+  {
+   "id": "qalam-d0503",
+   "customer_id": "qalam-c092",
+   "date": "2026-11-08T20:32:55",
+   "amount_fils": 23000,
+   "note": "دخان"
+  },
+  {
+   "id": "qalam-d0504",
+   "customer_id": "qalam-c079",
+   "date": "2026-11-08T22:09:13",
+   "amount_fils": 19000,
+   "note": "أغراض"
+  },
+  {
+   "id": "qalam-d0505",
+   "customer_id": "qalam-c035",
+   "date": "2026-11-09T08:11:41",
+   "amount_fils": 13000,
+   "note": "خضرة"
+  },
+  {
+   "id": "qalam-d0506",
+   "customer_id": "qalam-c025",
+   "date": "2026-11-09T13:22:08",
+   "amount_fils": 7050,
+   "note": "خضرة"
+  },
+  {
+   "id": "qalam-d0507",
+   "customer_id": "qalam-c056",
+   "date": "2026-11-09T15:19:39",
+   "amount_fils": 22400,
+   "note": "سكر ورز"
+  },
+  {
+   "id": "qalam-d0508",
+   "customer_id": "qalam-c092",
+   "date": "2026-11-10T12:35:51",
+   "amount_fils": 32000,
+   "note": "سكر ورز"
+  },
+  {
+   "id": "qalam-d0509",
+   "customer_id": "qalam-c064",
+   "date": "2026-11-11T09:06:25",
+   "amount_fils": 7350,
+   "note": "منظفات"
+  },
+  {
+   "id": "qalam-d0510",
+   "customer_id": "qalam-c043",
+   "date": "2026-11-11T12:26:28",
+   "amount_fils": 21800,
+   "note": "دخان"
+  },
+  {
+   "id": "qalam-d0511",
+   "customer_id": "qalam-c009",
+   "date": "2026-11-11T16:04:49",
+   "amount_fils": 8200,
+   "note": "قرطاسية"
+  },
+  {
+   "id": "qalam-d0512",
+   "customer_id": "qalam-c077",
+   "date": "2026-11-11T16:27:36",
+   "amount_fils": 34000,
+   "note": "خضرة"
+  },
+  {
+   "id": "qalam-d0513",
+   "customer_id": "qalam-c090",
+   "date": "2026-11-11T16:48:54",
+   "amount_fils": 34000,
+   "note": "غاز"
+  },
+  {
+   "id": "qalam-d0514",
+   "customer_id": "qalam-c057",
+   "date": "2026-11-11T20:57:49",
+   "amount_fils": 33000,
+   "note": "معلبات"
+  },
+  {
+   "id": "qalam-d0515",
+   "customer_id": "qalam-c082",
+   "date": "2026-11-12T17:36:05",
+   "amount_fils": 12350,
+   "note": "دخان"
+  },
+  {
+   "id": "qalam-d0516",
+   "customer_id": "qalam-c077",
+   "date": "2026-11-12T20:20:02",
+   "amount_fils": 19100,
+   "note": "غاز"
+  },
+  {
+   "id": "qalam-d0517",
+   "customer_id": "qalam-c077",
+   "date": "2026-11-12T22:32:52",
+   "amount_fils": 31200,
+   "note": "خضرة"
+  },
+  {
+   "id": "qalam-d0518",
+   "customer_id": "qalam-c076",
+   "date": "2026-11-12T22:49:35",
+   "amount_fils": 20000,
+   "note": "معلبات"
+  },
+  {
+   "id": "qalam-d0519",
+   "customer_id": "qalam-c009",
+   "date": "2026-11-13T22:18:33",
+   "amount_fils": 33000,
+   "note": "قرطاسية"
+  },
+  {
+   "id": "qalam-d0520",
+   "customer_id": "qalam-c070",
+   "date": "2026-11-13T22:52:57",
+   "amount_fils": 14200,
+   "note": "قرطاسية"
+  },
+  {
+   "id": "qalam-d0521",
+   "customer_id": "qalam-c036",
+   "date": "2026-11-14T16:10:58",
+   "amount_fils": 10050,
+   "note": "حاجات البيت"
+  },
+  {
+   "id": "qalam-d0522",
+   "customer_id": "qalam-c091",
+   "date": "2026-11-15T14:15:17",
+   "amount_fils": 8000,
+   "note": "دخان"
+  },
+  {
+   "id": "qalam-d0523",
+   "customer_id": "qalam-c010",
+   "date": "2026-11-16T11:05:54",
+   "amount_fils": 22900,
+   "note": "حاجات البيت"
+  },
+  {
+   "id": "qalam-d0524",
+   "customer_id": "qalam-c059",
+   "date": "2026-11-16T13:32:34",
+   "amount_fils": 35000,
+   "note": "خبز وحليب"
+  },
+  {
+   "id": "qalam-d0525",
+   "customer_id": "qalam-c092",
+   "date": "2026-11-16T21:16:05",
+   "amount_fils": 15000,
+   "note": "أغراض"
+  },
+  {
+   "id": "qalam-d0526",
+   "customer_id": "qalam-c001",
+   "date": "2026-11-17T14:20:29",
+   "amount_fils": 8000,
+   "note": "خضرة"
+  },
+  {
+   "id": "qalam-d0527",
+   "customer_id": "qalam-c097",
+   "date": "2026-11-17T14:44:03",
+   "amount_fils": 26000,
+   "note": "سكر ورز"
+  },
+  {
+   "id": "qalam-d0528",
+   "customer_id": "qalam-c094",
+   "date": "2026-11-17T19:34:28",
+   "amount_fils": 31350,
+   "note": "أغراض"
+  },
+  {
+   "id": "qalam-d0529",
+   "customer_id": "qalam-c034",
+   "date": "2026-11-18T08:38:55",
+   "amount_fils": 4300,
+   "note": "قرطاسية"
+  },
+  {
+   "id": "qalam-d0530",
+   "customer_id": "qalam-c079",
+   "date": "2026-11-18T11:08:19",
+   "amount_fils": 19450,
+   "note": "أغراض"
+  },
+  {
+   "id": "qalam-d0531",
+   "customer_id": "qalam-c095",
+   "date": "2026-11-18T18:28:10",
+   "amount_fils": 30100,
+   "note": "سكر ورز"
+  },
+  {
+   "id": "qalam-d0532",
+   "customer_id": "qalam-c095",
+   "date": "2026-11-19T10:43:32",
+   "amount_fils": 24000,
+   "note": "خضرة"
+  },
+  {
+   "id": "qalam-d0533",
+   "customer_id": "qalam-c100",
+   "date": "2026-11-19T16:13:33",
+   "amount_fils": 3850,
+   "note": "خضرة"
+  },
+  {
+   "id": "qalam-d0534",
+   "customer_id": "qalam-c029",
+   "date": "2026-11-19T16:36:25",
+   "amount_fils": 30450,
+   "note": "حاجات البيت"
+  },
+  {
+   "id": "qalam-d0535",
+   "customer_id": "qalam-c001",
+   "date": "2026-11-19T19:24:30",
+   "amount_fils": 24600,
+   "note": "منظفات"
+  },
+  {
+   "id": "qalam-d0536",
+   "customer_id": "qalam-c051",
+   "date": "2026-11-19T19:43:53",
+   "amount_fils": 17950,
+   "note": "دخان"
+  },
+  {
+   "id": "qalam-d0537",
+   "customer_id": "qalam-c043",
+   "date": "2026-11-19T22:44:27",
+   "amount_fils": 32000,
+   "note": "معلبات"
+  },
+  {
+   "id": "qalam-d0538",
+   "customer_id": "qalam-c047",
+   "date": "2026-11-20T19:06:38",
+   "amount_fils": 9350,
+   "note": "خضرة"
+  },
+  {
+   "id": "qalam-d0539",
+   "customer_id": "qalam-c067",
+   "date": "2026-11-21T13:12:47",
+   "amount_fils": 16000,
+   "note": "معلبات"
+  },
+  {
+   "id": "qalam-d0540",
+   "customer_id": "qalam-c036",
+   "date": "2026-11-21T13:20:27",
+   "amount_fils": 9050,
+   "note": "خضرة"
+  },
+  {
+   "id": "qalam-d0541",
+   "customer_id": "qalam-c020",
+   "date": "2026-11-21T14:53:36",
+   "amount_fils": 27000,
+   "note": "غاز"
+  },
+  {
+   "id": "qalam-d0542",
+   "customer_id": "qalam-c026",
+   "date": "2026-11-21T17:19:14",
+   "amount_fils": 6650,
+   "note": "حاجات البيت"
+  },
+  {
+   "id": "qalam-d0543",
+   "customer_id": "qalam-c020",
+   "date": "2026-11-21T21:23:28",
+   "amount_fils": 23500,
+   "note": "غاز"
+  },
+  {
+   "id": "qalam-d0544",
+   "customer_id": "qalam-c084",
+   "date": "2026-11-22T09:16:29",
+   "amount_fils": 20000,
+   "note": "منظفات"
+  },
+  {
+   "id": "qalam-d0545",
+   "customer_id": "qalam-c052",
+   "date": "2026-11-22T14:22:05",
+   "amount_fils": 14100,
+   "note": "دخان"
+  },
+  {
+   "id": "qalam-d0546",
+   "customer_id": "qalam-c084",
+   "date": "2026-11-22T18:40:44",
+   "amount_fils": 7250,
+   "note": "أغراض"
+  },
+  {
+   "id": "qalam-d0547",
+   "customer_id": "qalam-c029",
+   "date": "2026-11-23T15:24:48",
+   "amount_fils": 32000,
+   "note": "معلبات"
+  },
+  {
+   "id": "qalam-d0548",
+   "customer_id": "qalam-c011",
+   "date": "2026-11-24T08:30:18",
+   "amount_fils": 20250,
+   "note": "غاز"
+  },
+  {
+   "id": "qalam-d0549",
+   "customer_id": "qalam-c040",
+   "date": "2026-11-24T12:16:27",
+   "amount_fils": 25350,
+   "note": "معلبات"
+  },
+  {
+   "id": "qalam-d0550",
+   "customer_id": "qalam-c090",
+   "date": "2026-11-24T19:19:31",
+   "amount_fils": 1250,
+   "note": "خبز وحليب"
+  },
+  {
+   "id": "qalam-d0551",
+   "customer_id": "qalam-c036",
+   "date": "2026-11-24T20:07:51",
+   "amount_fils": 24000,
+   "note": "أغراض"
+  },
+  {
+   "id": "qalam-d0552",
+   "customer_id": "qalam-c050",
+   "date": "2026-11-25T08:40:38",
+   "amount_fils": 31550,
+   "note": "سكر ورز"
+  },
+  {
+   "id": "qalam-d0553",
+   "customer_id": "qalam-c045",
+   "date": "2026-11-25T13:08:52",
+   "amount_fils": 23250,
+   "note": "غاز"
+  },
+  {
+   "id": "qalam-d0554",
+   "customer_id": "qalam-c009",
+   "date": "2026-11-25T16:09:07",
+   "amount_fils": 26350,
+   "note": "سكر ورز"
+  },
+  {
+   "id": "qalam-d0555",
+   "customer_id": "qalam-c099",
+   "date": "2026-11-26T08:05:50",
+   "amount_fils": 25900,
+   "note": "خضرة"
+  },
+  {
+   "id": "qalam-d0556",
+   "customer_id": "qalam-c006",
+   "date": "2026-11-26T14:48:33",
+   "amount_fils": 4600,
+   "note": "أغراض"
+  },
+  {
+   "id": "qalam-d0557",
+   "customer_id": "qalam-c023",
+   "date": "2026-11-26T15:03:52",
+   "amount_fils": 29750,
+   "note": "خبز وحليب"
+  },
+  {
+   "id": "qalam-d0558",
+   "customer_id": "qalam-c092",
+   "date": "2026-11-26T21:25:15",
+   "amount_fils": 11000,
+   "note": "خبز وحليب"
+  },
+  {
+   "id": "qalam-d0559",
+   "customer_id": "qalam-c049",
+   "date": "2026-11-28T09:29:22",
+   "amount_fils": 32150,
+   "note": "دخان"
+  },
+  {
+   "id": "qalam-d0560",
+   "customer_id": "qalam-c053",
+   "date": "2026-11-28T12:03:15",
+   "amount_fils": 31700,
+   "note": "خضرة"
+  },
+  {
+   "id": "qalam-d0561",
+   "customer_id": "qalam-c002",
+   "date": "2026-11-28T13:02:01",
+   "amount_fils": 24000,
+   "note": "سكر ورز"
+  },
+  {
+   "id": "qalam-d0562",
+   "customer_id": "qalam-c036",
+   "date": "2026-11-28T15:22:24",
+   "amount_fils": 17250,
+   "note": "دخان"
+  },
+  {
+   "id": "qalam-d0563",
+   "customer_id": "qalam-c098",
+   "date": "2026-11-28T18:19:21",
+   "amount_fils": 9000,
+   "note": "معلبات"
+  },
+  {
+   "id": "qalam-d0564",
+   "customer_id": "qalam-c043",
+   "date": "2026-11-28T20:57:07",
+   "amount_fils": 9950,
+   "note": "معلبات"
+  },
+  {
+   "id": "qalam-d0565",
+   "customer_id": "qalam-c013",
+   "date": "2026-11-28T21:37:47",
+   "amount_fils": 1000,
+   "note": "أغراض"
+  },
+  {
+   "id": "qalam-d0566",
+   "customer_id": "qalam-c090",
+   "date": "2026-11-29T11:07:22",
+   "amount_fils": 31000,
+   "note": "خضرة"
+  },
+  {
+   "id": "qalam-d0567",
+   "customer_id": "qalam-c025",
+   "date": "2026-11-29T13:35:39",
+   "amount_fils": 31450,
+   "note": "غاز"
+  },
+  {
+   "id": "qalam-d0568",
+   "customer_id": "qalam-c025",
+   "date": "2026-11-29T14:59:21",
+   "amount_fils": 8100,
+   "note": "معلبات"
+  },
+  {
+   "id": "qalam-d0569",
+   "customer_id": "qalam-c008",
+   "date": "2026-11-30T16:52:20",
+   "amount_fils": 24200,
+   "note": "دخان"
+  },
+  {
+   "id": "qalam-d0570",
+   "customer_id": "qalam-c095",
+   "date": "2026-11-30T22:53:49",
+   "amount_fils": 23500,
+   "note": "قرطاسية"
+  }
+ ],
+ "cash_payments": [
+  {
+   "debt_id": "qalam-d0203",
+   "date": "2026-08-16T22:27:51",
+   "amount_fils": 3300
+  },
+  {
+   "debt_id": "qalam-d0196",
+   "date": "2026-08-05T00:21:42",
+   "amount_fils": 32650
+  },
+  {
+   "debt_id": "qalam-d0342",
+   "date": "2026-10-20T14:57:23",
+   "amount_fils": 13400
+  },
+  {
+   "debt_id": "qalam-d0440",
+   "date": "2026-10-23T14:09:59",
+   "amount_fils": 15000
+  },
+  {
+   "debt_id": "qalam-d0336",
+   "date": "2026-09-21T06:25:09",
+   "amount_fils": 12000
+  },
+  {
+   "debt_id": "qalam-d0043",
+   "date": "2026-07-02T19:06:24",
+   "amount_fils": 34150
+  },
+  {
+   "debt_id": "qalam-d0467",
+   "date": "2026-11-05T21:07:18",
+   "amount_fils": 3450
+  },
+  {
+   "debt_id": "qalam-d0523",
+   "date": "2026-11-22T13:05:54",
+   "amount_fils": 22900
+  },
+  {
+   "debt_id": "qalam-d0361",
+   "date": "2026-10-12T23:01:17",
+   "amount_fils": 12900
+  },
+  {
+   "debt_id": "qalam-d0008",
+   "date": "2026-06-21T00:00:24",
+   "amount_fils": 16650
+  },
+  {
+   "debt_id": "qalam-d0045",
+   "date": "2026-07-03T03:52:13",
+   "amount_fils": 7150
+  },
+  {
+   "debt_id": "qalam-d0490",
+   "date": "2026-11-14T03:32:46",
+   "amount_fils": 2900
+  },
+  {
+   "debt_id": "qalam-d0177",
+   "date": "2026-08-18T15:52:47",
+   "amount_fils": 5700
+  },
+  {
+   "debt_id": "qalam-d0261",
+   "date": "2026-09-03T06:25:15",
+   "amount_fils": 12950
+  },
+  {
+   "debt_id": "qalam-d0494",
+   "date": "2026-11-11T22:53:06",
+   "amount_fils": 7300
+  },
+  {
+   "debt_id": "qalam-d0368",
+   "date": "2026-10-29T22:43:58",
+   "amount_fils": 12150
+  },
+  {
+   "debt_id": "qalam-d0015",
+   "date": "2026-06-12T15:40:04",
+   "amount_fils": 2000
+  },
+  {
+   "debt_id": "qalam-d0417",
+   "date": "2026-11-23T00:39:50",
+   "amount_fils": 10300
+  },
+  {
+   "debt_id": "qalam-d0018",
+   "date": "2026-06-20T16:32:13",
+   "amount_fils": 19000
+  },
+  {
+   "debt_id": "qalam-d0094",
+   "date": "2026-07-05T19:59:41",
+   "amount_fils": 20000
+  },
+  {
+   "debt_id": "qalam-d0154",
+   "date": "2026-07-24T21:58:34",
+   "amount_fils": 10700
+  },
+  {
+   "debt_id": "qalam-d0346",
+   "date": "2026-10-25T20:17:16",
+   "amount_fils": 14000
+  },
+  {
+   "debt_id": "qalam-d0415",
+   "date": "2026-10-23T18:45:01",
+   "amount_fils": 19000
+  },
+  {
+   "debt_id": "qalam-d0020",
+   "date": "2026-06-26T19:57:43",
+   "amount_fils": 15950
+  },
+  {
+   "debt_id": "qalam-d0024",
+   "date": "2026-06-29T03:16:39",
+   "amount_fils": 9250
+  },
+  {
+   "debt_id": "qalam-d0131",
+   "date": "2026-07-22T19:29:06",
+   "amount_fils": 1050
+  },
+  {
+   "debt_id": "qalam-d0113",
+   "date": "2026-07-12T13:54:43",
+   "amount_fils": 8400
+  },
+  {
+   "debt_id": "qalam-d0308",
+   "date": "2026-09-29T21:15:41",
+   "amount_fils": 6500
+  },
+  {
+   "debt_id": "qalam-d0027",
+   "date": "2026-06-25T23:57:37",
+   "amount_fils": 1900
+  },
+  {
+   "debt_id": "qalam-d0133",
+   "date": "2026-07-29T23:33:32",
+   "amount_fils": 16050
+  },
+  {
+   "debt_id": "qalam-d0311",
+   "date": "2026-09-19T07:00:44",
+   "amount_fils": 7950
+  },
+  {
+   "debt_id": "qalam-d0208",
+   "date": "2026-08-08T00:36:57",
+   "amount_fils": 25350
+  },
+  {
+   "debt_id": "qalam-d0152",
+   "date": "2026-07-29T13:13:08",
+   "amount_fils": 25750
+  },
+  {
+   "debt_id": "qalam-d0314",
+   "date": "2026-09-12T01:37:02",
+   "amount_fils": 20550
+  },
+  {
+   "debt_id": "qalam-d0377",
+   "date": "2026-10-23T22:13:39",
+   "amount_fils": 15200
+  },
+  {
+   "debt_id": "qalam-d0073",
+   "date": "2026-07-01T23:07:08",
+   "amount_fils": 21750
+  },
+  {
+   "debt_id": "qalam-d0465",
+   "date": "2026-11-05T23:01:35",
+   "amount_fils": 33350
+  },
+  {
+   "debt_id": "qalam-d0338",
+   "date": "2026-10-21T16:18:44",
+   "amount_fils": 2200
+  },
+  {
+   "debt_id": "qalam-d0474",
+   "date": "2026-11-28T12:10:15",
+   "amount_fils": 7200
+  },
+  {
+   "debt_id": "qalam-d0373",
+   "date": "2026-10-13T21:02:00",
+   "amount_fils": 4000
+  },
+  {
+   "debt_id": "qalam-d0535",
+   "date": "2026-11-21T03:24:30",
+   "amount_fils": 24600
+  },
+  {
+   "debt_id": "qalam-d0108",
+   "date": "2026-08-10T21:14:31",
+   "amount_fils": 10500
+  },
+  {
+   "debt_id": "qalam-d0132",
+   "date": "2026-07-14T05:11:00",
+   "amount_fils": 16000
+  },
+  {
+   "debt_id": "qalam-d0383",
+   "date": "2026-10-07T22:54:22",
+   "amount_fils": 5250
+  },
+  {
+   "debt_id": "qalam-d0267",
+   "date": "2026-09-01T09:18:45",
+   "amount_fils": 34000
+  },
+  {
+   "debt_id": "qalam-d0493",
+   "date": "2026-11-08T19:55:09",
+   "amount_fils": 23350
+  },
+  {
+   "debt_id": "qalam-d0339",
+   "date": "2026-10-01T04:44:02",
+   "amount_fils": 4850
+  },
+  {
+   "debt_id": "qalam-d0343",
+   "date": "2026-10-07T16:03:14",
+   "amount_fils": 7350
+  },
+  {
+   "debt_id": "qalam-d0344",
+   "date": "2026-09-17T23:42:04",
+   "amount_fils": 5000
+  },
+  {
+   "debt_id": "qalam-d0511",
+   "date": "2026-11-30T22:04:49",
+   "amount_fils": 8200
+  },
+  {
+   "debt_id": "qalam-d0436",
+   "date": "2026-11-16T22:58:54",
+   "amount_fils": 8500
+  },
+  {
+   "debt_id": "qalam-d0296",
+   "date": "2026-10-14T18:57:18",
+   "amount_fils": 12250
+  },
+  {
+   "debt_id": "qalam-d0048",
+   "date": "2026-06-18T22:05:18",
+   "amount_fils": 17150
+  },
+  {
+   "debt_id": "qalam-d0320",
+   "date": "2026-10-13T14:14:50",
+   "amount_fils": 19000
+  },
+  {
+   "debt_id": "qalam-d0498",
+   "date": "2026-11-18T21:24:52",
+   "amount_fils": 11700
+  },
+  {
+   "debt_id": "qalam-d0064",
+   "date": "2026-06-29T15:40:06",
+   "amount_fils": 5450
+  },
+  {
+   "debt_id": "qalam-d0263",
+   "date": "2026-09-14T22:38:25",
+   "amount_fils": 11850
+  },
+  {
+   "debt_id": "qalam-d0375",
+   "date": "2026-09-30T14:10:26",
+   "amount_fils": 22650
+  },
+  {
+   "debt_id": "qalam-d0123",
+   "date": "2026-07-15T18:04:48",
+   "amount_fils": 27100
+  },
+  {
+   "debt_id": "qalam-d0211",
+   "date": "2026-08-07T11:38:07",
+   "amount_fils": 22850
+  },
+  {
+   "debt_id": "qalam-d0491",
+   "date": "2026-11-05T17:53:02",
+   "amount_fils": 25150
+  },
+  {
+   "debt_id": "qalam-d0272",
+   "date": "2026-09-14T05:29:25",
+   "amount_fils": 21350
+  },
+  {
+   "debt_id": "qalam-d0136",
+   "date": "2026-08-09T20:58:42",
+   "amount_fils": 8500
+  },
+  {
+   "debt_id": "qalam-d0085",
+   "date": "2026-07-29T00:38:15",
+   "amount_fils": 6500
+  },
+  {
+   "debt_id": "qalam-d0232",
+   "date": "2026-08-27T15:04:49",
+   "amount_fils": 34600
+  },
+  {
+   "debt_id": "qalam-d0260",
+   "date": "2026-08-27T21:02:50",
+   "amount_fils": 29700
+  },
+  {
+   "debt_id": "qalam-d0402",
+   "date": "2026-10-29T17:20:58",
+   "amount_fils": 9800
+  },
+  {
+   "debt_id": "qalam-d0068",
+   "date": "2026-07-14T20:59:24",
+   "amount_fils": 32650
+  },
+  {
+   "debt_id": "qalam-d0104",
+   "date": "2026-07-26T05:03:55",
+   "amount_fils": 4050
+  },
+  {
+   "debt_id": "qalam-d0076",
+   "date": "2026-07-09T01:23:01",
+   "amount_fils": 4000
+  },
+  {
+   "debt_id": "qalam-d0337",
+   "date": "2026-09-25T12:54:54",
+   "amount_fils": 7350
+  },
+  {
+   "debt_id": "qalam-d0077",
+   "date": "2026-07-11T01:18:31",
+   "amount_fils": 9100
+  },
+  {
+   "debt_id": "qalam-d0289",
+   "date": "2026-10-07T22:09:54",
+   "amount_fils": 8500
+  },
+  {
+   "debt_id": "qalam-d0353",
+   "date": "2026-10-28T20:27:44",
+   "amount_fils": 10200
+  },
+  {
+   "debt_id": "qalam-d0545",
+   "date": "2026-11-29T21:22:05",
+   "amount_fils": 14100
+  },
+  {
+   "debt_id": "qalam-d0274",
+   "date": "2026-09-15T05:42:48",
+   "amount_fils": 6750
+  },
+  {
+   "debt_id": "qalam-d0466",
+   "date": "2026-11-08T16:23:00",
+   "amount_fils": 8300
+  },
+  {
+   "debt_id": "qalam-d0410",
+   "date": "2026-11-01T16:09:59",
+   "amount_fils": 26750
+  },
+  {
+   "debt_id": "qalam-d0437",
+   "date": "2026-10-18T16:37:45",
+   "amount_fils": 17000
+  },
+  {
+   "debt_id": "qalam-d0197",
+   "date": "2026-08-21T23:38:45",
+   "amount_fils": 9900
+  },
+  {
+   "debt_id": "qalam-d0277",
+   "date": "2026-08-25T21:32:21",
+   "amount_fils": 34150
+  },
+  {
+   "debt_id": "qalam-d0390",
+   "date": "2026-10-15T16:16:48",
+   "amount_fils": 1550
+  },
+  {
+   "debt_id": "qalam-d0128",
+   "date": "2026-08-02T01:17:56",
+   "amount_fils": 25000
+  },
+  {
+   "debt_id": "qalam-d0286",
+   "date": "2026-09-17T23:00:20",
+   "amount_fils": 25000
+  },
+  {
+   "debt_id": "qalam-d0482",
+   "date": "2026-11-10T18:30:35",
+   "amount_fils": 27050
+  },
+  {
+   "debt_id": "qalam-d0501",
+   "date": "2026-11-22T05:34:54",
+   "amount_fils": 21500
+  },
+  {
+   "debt_id": "qalam-d0240",
+   "date": "2026-09-04T21:57:53",
+   "amount_fils": 2100
+  },
+  {
+   "debt_id": "qalam-d0332",
+   "date": "2026-10-04T13:31:30",
+   "amount_fils": 28600
+  },
+  {
+   "debt_id": "qalam-d0372",
+   "date": "2026-10-21T01:47:01",
+   "amount_fils": 25600
+  },
+  {
+   "debt_id": "qalam-d0407",
+   "date": "2026-10-23T00:59:42",
+   "amount_fils": 26450
+  },
+  {
+   "debt_id": "qalam-d0099",
+   "date": "2026-07-15T02:46:32",
+   "amount_fils": 24000
+  },
+  {
+   "debt_id": "qalam-d0324",
+   "date": "2026-09-23T14:41:36",
+   "amount_fils": 24000
+  },
+  {
+   "debt_id": "qalam-d0163",
+   "date": "2026-08-09T20:29:50",
+   "amount_fils": 9400
+  },
+  {
+   "debt_id": "qalam-d0348",
+   "date": "2026-10-07T22:14:48",
+   "amount_fils": 15800
+  },
+  {
+   "debt_id": "qalam-d0485",
+   "date": "2026-11-15T19:00:34",
+   "amount_fils": 33600
+  },
+  {
+   "debt_id": "qalam-d0351",
+   "date": "2026-09-26T23:57:07",
+   "amount_fils": 33000
+  },
+  {
+   "debt_id": "qalam-d0432",
+   "date": "2026-10-25T04:13:54",
+   "amount_fils": 2050
+  },
+  {
+   "debt_id": "qalam-d0161",
+   "date": "2026-07-28T01:50:40",
+   "amount_fils": 10100
+  },
+  {
+   "debt_id": "qalam-d0173",
+   "date": "2026-07-27T19:54:20",
+   "amount_fils": 20400
+  },
+  {
+   "debt_id": "qalam-d0118",
+   "date": "2026-07-28T03:41:17",
+   "amount_fils": 12800
+  },
+  {
+   "debt_id": "qalam-d0479",
+   "date": "2026-11-16T18:27:57",
+   "amount_fils": 1250
+  },
+  {
+   "debt_id": "qalam-d0247",
+   "date": "2026-08-23T00:51:27",
+   "amount_fils": 11000
+  },
+  {
+   "debt_id": "qalam-d0444",
+   "date": "2026-11-12T10:09:35",
+   "amount_fils": 600
+  },
+  {
+   "debt_id": "qalam-d0468",
+   "date": "2026-11-05T18:19:20",
+   "amount_fils": 14950
+  },
+  {
+   "debt_id": "qalam-d0439",
+   "date": "2026-10-24T04:59:41",
+   "amount_fils": 19750
+  },
+  {
+   "debt_id": "qalam-d0190",
+   "date": "2026-08-09T14:45:15",
+   "amount_fils": 4050
+  },
+  {
+   "debt_id": "qalam-d0265",
+   "date": "2026-09-10T02:56:46",
+   "amount_fils": 33000
+  },
+  {
+   "debt_id": "qalam-d0425",
+   "date": "2026-11-19T00:47:51",
+   "amount_fils": 5300
+  },
+  {
+   "debt_id": "qalam-d0357",
+   "date": "2026-09-23T17:51:47",
+   "amount_fils": 17000
+  }
+ ]
+}

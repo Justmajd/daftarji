@@ -1,0 +1,11 @@
+.venv/
+.env
+__pycache__/
+.pytest_cache/
+data/daftarji.db
+data/reports/
+data/uploads/
+secrets/
+*.pem
+.DS_Store
+data/*.db-journal

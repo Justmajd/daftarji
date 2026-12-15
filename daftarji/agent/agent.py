@@ -1,0 +1,433 @@
+"""Daftarji: takes a goal from the shop owner (Jordanian dialect), plans the steps itself,
+calls the tools, and stops at the owner's approval before anything changes.
+
+Planner: DeepSeek V4.1 Flash with function calling when DEEPSEEK_API_KEY is set; otherwise
+(or if the API fails) an offline rule-based planner that calls the very same tools."""
+from __future__ import annotations
+
+import json
+import re
+
+from daftarji import config
+from daftarji.agent.tools import Tools, norm_ar, resolve_month
+from daftarji.channels.base import Channel
+from daftarji.ledger.store import Ledger
+from daftarji.money import KNOWN, _clean_token, fmt
+
+STEP_NAMES = {
+    "close_month": "قراءة كشف {month} ومطابقته مع الدفتر",
+    "list_overdue": "استعلام الديون الأقدم من {days} يوم",
+    "customer_balance": "حساب رصيد «{name}»",
+    "check_transfers_from": "البحث عن تحويلات من «{name}»",
+    "propose_add_debt": "تجهيز قيد دين على «{name}» للموافقة",
+    "propose_link_payment": "البحث عن تحويل «{name}» وتجهيزه للموافقة",
+    "propose_reminders": "صياغة تذكيرات للمتأخرين أكثر من {days} يوم للموافقة",
+    "parse_money": "فهم المبلغ «{phrase}»",
+    "monthly_report": "تجهيز تقرير {month} PDF",
+    "list_transfers": "عدّ حوالات CliQ الواردة {period}",
+}
+NAME_STOP = {"عالكليك", "الكليك", "كليك", "على", "عال", "هل", "اليوم", "امبارح", "مبارح", "من", "عن", "يا", "دفترجي"}
+
+SYSTEM_PROMPT = """أنت «دفترجي»، وكيل ذكي لصاحب محل صغير في الأردن. تتكلم باللهجة الأردنية باختصار ولطف.
+مهمتك: مطابقة تحويلات CliQ مع دفتر الدَّين، وإخبار صاحب المحل بمن عليه دين، وتجهيز تذكيرات مهذبة.
+
+قواعد لا تُكسر:
+- لا تنفذ أي حركة مالية أبدًا (لا تحويل، لا طلب دفع، لا استرداد). لا توجد عندك أداة لذلك.
+- لا تقرر من يستحق البيع بالدين ولا تقيّم الزبائن. اعرض الحقائق فقط.
+- أي تعديل على الدفتر أو رسالة لزبون تتم عبر أدوات propose_* فقط، وهي تنتظر موافقة صاحب المحل. لا تقل إن شيئًا «تم» قبل موافقته.
+- لا تحسب المبالغ بنفسك: مرّر عبارة المبلغ كما قالها صاحب المحل (مثل «ليرتين وبريزة») والأدوات تحسبها. ليرة = دينار، بريزة = 10 قروش، شلن = 5 قروش.
+- قسّم الهدف إلى خطوات واستدعِ الأدوات بالترتيب اللازم، ثم اكتب ردًا قصيرًا يلخّص ما وجدته وما ينتظر موافقته.
+- ردّك يُقرأ على واتساب: نص عادي وأسطر قصيرة تبدأ بـ •. ممنوع الجداول والعناوين (#) و**. للتأكيد استعمل *كلمة* بنجمة وحدة.
+- الأرقام بالأرقام العادية (12.500) والتواريخ يوم/شهر.
+- إذا ما لقيت الزبون بالاسم، لا تخمّن: اسأل صاحب المحل عن الاسم مثل ما هو مكتوب بالدفتر.
+
+- «تشرين» لحاله أو «الشهر الماضي» = آخر شهر مكتمل ({last_month}). لا تسأل عنه، نفّذ.
+- إذا طلب عددًا معيّنًا من الزبائن (مثل أكبر خمسة)، جهّز التذكيرات لهم هم فقط عبر names.
+
+اليوم: {today}. الأشهر المتوفرة في الكشوفات: {months}. صيغة الشهر للأدوات: YYYY-MM."""
+
+TOOL_SCHEMAS = [
+    {"name": "close_month", "description": "Read the bank statement of a month, store it, match transfers to debts and send approval cards.",
+     "parameters": {"type": "object", "properties": {"month": {"type": "string", "description": "YYYY-MM"}}, "required": ["month"]}},
+    {"name": "list_overdue", "description": "Customers with open debts older than N days, largest first.",
+     "parameters": {"type": "object", "properties": {"days": {"type": "integer"}}, "required": ["days"]}},
+    {"name": "customer_balance", "description": "Open balance and debts of one customer (name as written in the notebook).",
+     "parameters": {"type": "object", "properties": {"name": {"type": "string"}}, "required": ["name"]}},
+    {"name": "check_transfers_from", "description": "Did this customer send any CliQ transfer in the last N days?",
+     "parameters": {"type": "object", "properties": {"name": {"type": "string"}, "days": {"type": "integer"}}, "required": ["name"]}},
+    {"name": "propose_add_debt", "description": "Prepare a new debt entry; the owner must approve it.",
+     "parameters": {"type": "object", "properties": {"name": {"type": "string"}, "amount_phrase": {"type": "string", "description": "the amount exactly as the owner said it"},
+                                                     "note": {"type": "string"}}, "required": ["name", "amount_phrase"]}},
+    {"name": "propose_link_payment", "description": "Find a recent transfer the owner says a customer sent, and prepare it for approval as payment of that customer's debts.",
+     "parameters": {"type": "object", "properties": {"name": {"type": "string"}, "amount_phrase": {"type": "string"}, "days": {"type": "integer"}}, "required": ["name"]}},
+    {"name": "propose_reminders", "description": "Draft polite reminders for customers overdue more than N days, largest first; each waits for the owner's approval. Pass `names` to draft only for specific customers (e.g. the top 5 you just listed), or `limit` for the top N.",
+     "parameters": {"type": "object", "properties": {"days": {"type": "integer"}, "limit": {"type": "integer"},
+                                                     "names": {"type": "array", "items": {"type": "string"}}},
+                    "required": ["days"]}},
+    {"name": "monthly_report", "description": "Build the monthly PDF report and send it to the owner.",
+     "parameters": {"type": "object", "properties": {"month": {"type": "string", "description": "YYYY-MM"}}, "required": ["month"]}},
+    {"name": "list_transfers", "description": "Count and total the incoming CliQ transfers in the last N days or in a month (YYYY-MM), with how many are matched to debts, still open, or not debts.",
+     "parameters": {"type": "object", "properties": {"days": {"type": "integer"}, "month": {"type": "string", "description": "YYYY-MM"}}}},
+    {"name": "parse_money", "description": "Convert a Jordanian dialect amount phrase to dinars.",
+     "parameters": {"type": "object", "properties": {"phrase": {"type": "string"}}, "required": ["phrase"]}},
+]
+
+
+def _num(i: int) -> str:
+    circled = "①②③④⑤⑥⑦⑧⑨⑩"
+    return circled[i] if i < len(circled) else f"{i + 1}."
+
+
+def whatsapp_text(text: str) -> str:
+    """Models sometimes answer in Markdown; WhatsApp shows it raw. Keep it readable there."""
+    out = []
+    for line in text.strip().splitlines():
+        s = line.strip()
+        if re.fullmatch(r"\|?\s*:?-{2,}.*", s):          # table separator row
+            continue
+        if s.startswith("|"):                             # table row -> bullet
+            cells = [c.strip() for c in s.strip("|").split("|") if c.strip()]
+            s = "• " + " — ".join(cells)
+        s = re.sub(r"^#{1,6}\s*", "", s)                 # headings
+        s = re.sub(r"\*\*(.+?)\*\*", r"*\1*", s)          # **bold** -> *bold*
+        s = re.sub(r"^[-*]\s+", "• ", s)                 # markdown bullets
+        out.append(s)
+    return re.sub(r"\n{3,}", "\n\n", "\n".join(out)).strip()
+
+
+def _days_from(text: str, default: int = config.OVERDUE_DAYS) -> int:
+    t = norm_ar(text)
+    m = re.search(r"(\d+)\s*(يوم|ايام)", t)
+    if m:
+        return int(m.group(1))
+    if "شهرين" in t:
+        return 60
+    if "اسبوعين" in t or "جمعتين" in t:
+        return 14
+    if "اسبوع" in t or "جمعه" in t:
+        return 7
+    return default
+
+
+def _is_money(tok: str) -> bool:
+    tok = _clean_token(norm_ar(tok)) if not tok.isdigit() else tok
+    return tok in {norm_ar(k) for k in KNOWN} or bool(re.fullmatch(r"[\d٠-٩.٫]+", tok))
+
+
+def _name_after(text: str, marker_re: str) -> tuple[str, str]:
+    """Name = words after the marker until an amount word; returns (name, rest)."""
+    m = re.search(marker_re, text)
+    if not m:
+        return "", text
+    words, rest = text[m.end():].split(), []
+    name = []
+    for i, w in enumerate(words):
+        clean = w.strip("،,.؟?!")
+        if _is_money(clean) or clean in ("ونص", "نص"):
+            rest = words[i:]
+            break
+        if norm_ar(clean) in {norm_ar(s) for s in NAME_STOP}:
+            continue
+        name.append(clean)
+        if w.endswith(("،", ",", "؟", "?")):
+            rest = words[i + 1:]
+            break
+    return " ".join(name), " ".join(rest)
+
+
+class Agent:
+    def __init__(self, ledger: Ledger, channel: Channel, use_llm: bool | None = None):
+        self.L, self.ch = ledger, channel
+        self.tools = Tools(ledger, channel)
+        self.use_llm = bool(config.DEEPSEEK_API_KEY) if use_llm is None else use_llm
+        ledger.on_send_reminder = channel.send_to_customer
+        self.sheets = None  # SheetsMirror when Google Sheets is configured
+
+    def attach_sheets(self, mirror) -> None:
+        self.sheets = mirror
+        self.L.on_change = mirror.record
+
+    def after_step(self, shop: str) -> None:
+        """Push this step's approved changes to Google Sheets and tell the owner where to see them."""
+        if not self.sheets:
+            return
+        try:
+            r = self.sheets.flush()
+        except Exception as e:  # noqa: BLE001
+            self.ch.send_text(shop, f"⚠ الدفتر تحدّث، بس ما قدرت أكتب على جوجل شيت ({type(e).__name__}). "
+                                    f"بعيد المحاولة مع الخطوة الجاية.")
+            return
+        if r["rows"]:
+            self.ch.send_text(shop, f"📊 سجّلت {r['rows']} حركة على جوجل شيت وحدّثت الأرصدة:\n"
+                                    f"{self.sheets.client.cfg.url}")
+
+    # ------------------------------------------------------------ entry points
+    def handle_text(self, shop: str, text: str) -> None:
+        state = self.L.get_state(shop)
+        if state.get("awaiting") == "customer_for":
+            self.L.set_state(shop, {})
+            r = self.tools.propose_link_payment(shop, text, ref=state["ref"])
+            if not r.get("ok"):
+                self.ch.send_text(shop, f"ما لقيت «{text}» بالدفتر. اكتب الاسم مثل ما هو مكتوب عندك.")
+            return
+        if self.use_llm:
+            try:
+                return self._llm(shop, text)
+            except Exception as e:  # network / quota: never leave the owner without an answer
+                self.ch.send_text(shop, f"(النموذج ما رد: {type(e).__name__}. بشتغل بالوضع المحلي.)")
+        self._fallback(shop, text)
+
+    def handle_upload(self, shop: str, path) -> None:
+        """The owner sent a bank statement file: read it, store the transfers, propose matches."""
+        from daftarji.ingest.uploads import display_name
+        self.ch.send_text(shop, f"📥 وصلني «{display_name(path)}». بقرأه وبطابقه مع الدفتر…")
+        self.tools.ingest_upload(shop, path)
+
+    def weekly_review(self, shop: str) -> None:
+        """Runs on a schedule with no chat at all — proves the agent works without a chat window."""
+        self.ch.send_text(shop, "🗓 مراجعة الأسبوع التلقائية: بطابق التحويلات الجديدة وبراجع الديون المتأخرة.")
+        self.tools.match_pending(shop)
+        od = self.tools.list_overdue(shop)
+        self.ch.send_text(shop, f"📊 في {od['count']} زبون عليهم ديون أقدم من {od['days']} يوم، المجموع {od['total']} د.أ. "
+                                f"إذا بدك أجهزلهم تذكيرات احكيلي «ذكّرهم».")
+
+    def handle_button(self, shop: str, payload: str) -> None:
+        kind, _, rest = payload.partition(":")
+        if hasattr(self.ch, "mark_answered"):
+            self.ch.mark_answered(shop, payload.rsplit(":", 1)[0] + ":" if kind in "ab" else payload, payload)
+        if kind == "a":
+            aid_s, decision = rest.split(":")
+            self._decide_one(shop, int(aid_s), decision)
+        elif kind == "b":
+            bid, decision = rest.rsplit(":", 1)
+            ids = self.L.batch(int(bid))
+            if decision == "review":
+                for i in ids:
+                    self.tools.send_payment_card(shop, i)
+                return
+            ok = fail = 0
+            for i in ids:
+                if decision == "approve":
+                    r = self.L.decide(i, True)
+                    ok, fail = ok + r["ok"], fail + (not r["ok"])
+                else:
+                    self._reject_payment(shop, i)
+            if decision == "approve":
+                self.ch.send_text(shop, f"✅ اعتمدت {ok} مطابقة وحدّثت الدفتر." + (f" ({fail} ما زبطت)" if fail else ""))
+            else:
+                self.ch.send_text(shop, "تمام، ما اعتمدت إشي منها.")
+        elif kind == "r":
+            self.tools.monthly_report(shop, rest)
+        elif kind == "u":
+            r = self.L.undo(int(rest))
+            self.ch.send_text(shop, "↩ رجّعت التعديل." if r["ok"] else f"ما بقدر أرجّعه: {r['error']}")
+        elif kind == "pick":
+            st = self.L.get_state(shop)
+            self.L.set_state(shop, {})
+            if st.get("awaiting") == "pick":
+                name = self.L.customers(shop)[rest]["ledger_name"]
+                intent = st["intent"]
+                getattr(self.tools, intent["tool"])(shop, **{**intent["args"], "name": name})
+
+    # ------------------------------------------------------------ approvals
+    def _decide_one(self, shop: str, aid: int, decision: str):
+        a = self.L.action(aid)
+        if decision == "approve":
+            r = self.L.decide(aid, True)
+            if not r["ok"]:
+                self.ch.send_text(shop, f"⚠ ما نفذت: {r['error']}")
+                return
+            if a["kind"] == "apply_payment":
+                bal, _ = self.L.balance(shop, a["payload"]["customer_id"])
+                name = self.L.customers(shop)[a["payload"]["customer_id"]]["ledger_name"]
+                paid = sum(x for _, x in a["payload"]["allocations"])
+                msg = f"✅ خصمت {fmt(paid)} من دين «{name}». رصيده هلأ {fmt(bal)} د.أ."
+            elif a["kind"] == "add_debt":
+                msg = f"✅ سجّلت: {a['summary']}."
+            elif a["kind"] == "send_reminder":
+                msg = f"✅ أرسلت التذكير لـ «{r['result']['sent_to']}»."
+            else:
+                msg = "✅ تم."
+            buttons = [] if a["kind"] == "send_reminder" else [(f"u:{aid}", "↩ تراجع")]
+            self.ch.send_card(shop, msg, buttons) if buttons else self.ch.send_text(shop, msg)
+        elif decision == "other":
+            self._reject_payment(shop, aid)
+            self.L.set_state(shop, {"awaiting": "customer_for", "ref": a["payload"]["ref"]})
+            self.ch.send_text(shop, "مين الزبون؟ اكتب اسمه مثل ما هو بالدفتر.")
+        else:
+            if a["kind"] == "apply_payment":
+                self._reject_payment(shop, aid)
+            else:
+                self.L.decide(aid, False)
+            self.ch.send_text(shop, "تمام، تركتها.")
+
+    def _reject_payment(self, shop: str, aid: int):
+        a = self.L.action(aid)
+        self.L.decide(aid, False)
+        if a["kind"] == "apply_payment":  # don't suggest the same transfer again
+            self.L.db.execute("UPDATE transfers SET status='reviewed' WHERE shop_id=? AND ref=? AND status='new'",
+                              (shop, a["payload"]["ref"]))
+            self.L.db.commit()
+
+    # ------------------------------------------------------------ planners
+    @staticmethod
+    def _step_name(tool: str, args: dict) -> str:
+        period = f"لشهر {args['month']}" if args.get("month") else f"آخر {args.get('days') or 7} يوم"
+        return STEP_NAMES.get(tool, tool).format(**{"month": "", "days": "", "name": "", "phrase": "", "period": period,
+                                                     **args})
+
+    def _run(self, shop: str, tool: str, args: dict, steps: list[str]) -> dict:
+        steps.append(self._step_name(tool, args))
+        result = getattr(self.tools, tool)(shop, **args)
+        if isinstance(result, dict) and result.get("ambiguous"):
+            cands = self.tools.find_customers(shop, args.get("name", ""))
+            self.L.set_state(shop, {"awaiting": "pick", "intent": {"tool": tool, "args": args}})
+            self.ch.send_card(shop, f"في أكثر من زبون بهالاسم. قصدك مين؟",
+                              [(f"pick:{c['id']}", c["ledger_name"][:20]) for c, _ in cands[:3]])
+        return result
+
+    def _plan_message(self, shop: str, steps: list[str]):
+        if steps:
+            self.ch.send_text(shop, "🧭 خطتي:\n" + "\n".join(f"{_num(i)} {s}" for i, s in enumerate(steps)))
+
+    def _announce(self, shop: str, tool_calls, done: int):
+        names = []
+        for tc in tool_calls:
+            try:
+                names.append(self._step_name(tc.function.name, json.loads(tc.function.arguments or "{}")))
+            except Exception:  # noqa: BLE001 — a malformed call is reported back to the model, not here
+                continue
+        if names:
+            head = "🧭 خطتي:" if done == 0 else "↪ الخطوة التالية:"
+            self.ch.send_text(shop, head + "\n" + "\n".join(f"{_num(done + i)} {n}" for i, n in enumerate(names)))
+
+    def _fallback(self, shop: str, text: str):
+        t = norm_ar(text)
+        steps: list[str] = []
+        calls: list[tuple[str, dict]] = []
+        if re.search(r"(تقرير|كشف حساب|ملخص)", t):
+            calls.append(("monthly_report", {"month": resolve_month(text) or resolve_month("الشهر الماضي")}))
+        elif re.search(r"(سكر|اقفل|قفل)", t) or "حساب الشهر" in t:
+            month = resolve_month(text) or resolve_month("الشهر الماضي")
+            calls.append(("close_month", {"month": month}))
+            if re.search(r"ذكر|تذكير", t):
+                calls.append(("propose_reminders", {"days": _days_from(text)}))
+        elif re.search(r"ذكر|تذكير", t):
+            calls.append(("propose_reminders", {"days": _days_from(text)}))
+        elif re.search(r"(كم|قديش|شو)\s+(حواله|حوالات|تحويل|تحويلات)", t):
+            month = resolve_month(text) if re.search(r"(شهر|تشرين|\d{4}-\d{2})", t) else None
+            calls.append(("list_transfers", {"month": month} if month else {"days": _days_from(text, 7)}))
+        elif re.search(r"(سجل|حط|اكتب|قيد|زيد)", t) and re.search(r"(^|\s)(علي|عل)\s", t):
+            name, rest = _name_after(text, r"(^|\s)(على|علي|عل)\s")
+            calls.append(("propose_add_debt", {"name": name, "amount_phrase": rest}))
+        elif re.search(r"(شيل|اشطب|اخصم|خصم|نزل)", t) and "حول" in t:
+            before = text[:t.find("حول")].strip() if t.find("حول") > 0 else ""
+            name = " ".join(w for w in before.split() if norm_ar(w) not in {norm_ar(s) for s in NAME_STOP})
+            rest = text[t.find("حول"):]
+            if not name:
+                name, rest = _name_after(text, r"حو[ّ]?ل\S*\s")
+            calls.append(("propose_link_payment", {"name": name, "amount_phrase": rest}))
+        elif "حول" in t and ("؟" in text or "?" in text or "هل" in t):
+            name, _ = _name_after(text, r"حو[ّ]?ل\S*\s")
+            calls.append(("check_transfers_from", {"name": name.strip("؟?"), "days": _days_from(text, 14)}))
+        elif re.search(r"(قديش|شقد|كم)", t) and re.search(r"(علي|عليه)", t):
+            name, _ = _name_after(text, r"(^|\s)(على|علي)\s")
+            calls.append(("customer_balance", {"name": name.strip("؟?")}))
+        elif re.search(r"(مين|شو).*(عليه|لسا|متاخر)|المتاخرين|الديون|مين لسا", t):
+            calls.append(("list_overdue", {"days": _days_from(text)}))
+        else:
+            self.ch.send_text(shop, "ما فهمت عليك تمامًا 🙏 جرّب مثلًا:\n• سكّرلي حساب تشرين\n• مين لسّا عليه من الشهر الماضي؟\n"
+                                    "• سجّل على أبو سامي ليرتين وبريزة\n• أم خالد حوّلتلي عالكليك عشرة، شيلهم عنها\n"
+                                    "• ذكّر اللي صارلهم أكثر من شهر")
+            return
+        if len(calls) > 1 or calls[0][0] == "close_month":
+            planned = [STEP_NAMES[c].format(**{"month": "", "days": "", "name": "", "phrase": "", **a}) for c, a in calls]
+            planned.insert(1 if calls[0][0] == "close_month" else 0, "عرض كل اقتراح عليك مع سببه للموافقة")
+            self._plan_message(shop, planned)
+        results = [(c, self._run(shop, c, a, steps)) for c, a in calls]
+        for c, r in results:
+            self._say_result(shop, c, r)
+
+    def _say_result(self, shop: str, tool: str, r: dict):
+        if tool == "list_overdue":
+            if not r["count"]:
+                self.ch.send_text(shop, "ما في حدا عليه دين متأخر 👌")
+                return
+            lines = [f"• {c['name']}: {c['overdue']} (من {c['oldest'][8:10]}/{c['oldest'][5:7]})" for c in r["customers"][:10]]
+            more = f"\n… و{r['count'] - 10} غيرهم" if r["count"] > 10 else ""
+            self.ch.send_text(shop, f"📋 {r['count']} زبون عليهم ديون أقدم من {r['days']} يوم (المجموع {r['total']} د.أ):\n"
+                                    + "\n".join(lines) + more)
+        elif tool == "customer_balance" and r.get("found"):
+            ds = "، ".join(f"{d['remaining']} من {d['date'][8:10]}/{d['date'][5:7]}" for d in r["open_debts"][:5])
+            self.ch.send_text(shop, f"«{r['name']}» عليه {r['balance']} د.أ" + (f": {ds}" if ds else "."))
+        elif tool == "list_transfers":
+            when = f"بشهر {r['month']}" if r.get("month") else f"من {r['from'][8:10]}/{r['from'][5:7]} لـ {r['to'][8:10]}/{r['to'][5:7]}"
+            if not r["count"]:
+                self.ch.send_text(shop, f"ما عندي حوالات {when}. إذا عندك كشف البنك ابعته بزر 📎.")
+            else:
+                big = "\n".join(f"• {x['date'][8:10]}/{x['date'][5:7]}: {x['amount']} من {x['sender']}" for x in r["biggest"][:3])
+                self.ch.send_text(shop, f"وصلك {r['count']} حوالة CliQ {when}، مجموعها {r['total']} د.أ.\n"
+                                        f"• مربوطة بديون: {r['matched_to_debts']}\n• مش ديون: {r['not_debts']}\n"
+                                        f"• لسّا مفتوحة: {r['still_open']}\nأكبرها:\n{big}")
+        elif tool == "check_transfers_from" and r.get("found"):
+            if not r["transfers"]:
+                self.ch.send_text(shop, f"ما وصل إشي من «{r['name']}» آخر {r['days']} يوم.")
+            else:
+                ts = "\n".join(f"• {x['date']}: {x['amount']} من {x['sender']}" for x in r["transfers"][-5:])
+                self.ch.send_text(shop, f"آه، وصل من «{r['name']}»:\n{ts}")
+        elif tool in ("customer_balance", "check_transfers_from") and not r.get("found") and not r.get("candidates"):
+            self.ch.send_text(shop, "ما لقيت هالاسم بالدفتر.")
+        elif tool.startswith("propose_") and not r.get("ok", True) and r.get("error"):
+            self.ch.send_text(shop, f"⚠ {r['error']}")
+        elif tool == "propose_reminders":
+            if r["drafts"] == 0:
+                self.ch.send_text(shop, "ما في تذكيرات جديدة لازم تنبعت" +
+                                  (f" ({r['skipped_recently_reminded']} تذكّروا هالأسبوع)." if r["skipped_recently_reminded"] else "."))
+
+    def _llm(self, shop: str, text: str):
+        from openai import OpenAI
+
+        client = OpenAI(api_key=config.DEEPSEEK_API_KEY, base_url=config.DEEPSEEK_BASE_URL, timeout=60)
+        months = sorted({p.stem for p in (config.DATA_DIR / "shops" / shop / "statements").glob("*.*")})
+        messages = [{"role": "system", "content": SYSTEM_PROMPT.format(today=config.TODAY, months=", ".join(months),
+                                                                               last_month=resolve_month("الشهر الماضي"))},
+                    {"role": "user", "content": text}]
+        tools = [{"type": "function", "function": s} for s in TOOL_SCHEMAS]
+        steps: list[str] = []
+        done_calls: dict[str, object] = {}  # the model sometimes repeats a step; never run the same one twice
+
+        def key(tc) -> str:
+            try:
+                return tc.function.name + json.dumps(json.loads(tc.function.arguments or "{}"), sort_keys=True)
+            except ValueError:
+                return tc.function.name + (tc.function.arguments or "")
+
+        for _ in range(6):
+            resp = client.chat.completions.create(model=config.DEEPSEEK_MODEL, messages=messages, tools=tools,
+                                                  tool_choice="auto")
+            msg = resp.choices[0].message
+            if not msg.tool_calls:
+                if msg.content:
+                    self.ch.send_text(shop, whatsapp_text(msg.content))
+                return
+            messages.append({"role": "assistant", "content": msg.content or "",
+                             "tool_calls": [tc.model_dump() for tc in msg.tool_calls]})
+            self._announce(shop, [tc for tc in msg.tool_calls if key(tc) not in done_calls], len(steps))
+            for tc in msg.tool_calls:
+                name = tc.function.name
+                if key(tc) in done_calls:
+                    messages.append({"role": "tool", "tool_call_id": tc.id, "content": json.dumps(
+                        {"ok": True, "note": "already done earlier in this request; not repeated",
+                         "earlier_result": done_calls[key(tc)]}, ensure_ascii=False, default=str)[:6000]})
+                    continue
+                try:
+                    args = json.loads(tc.function.arguments or "{}")
+                    if name not in STEP_NAMES:
+                        raise ValueError(f"unknown tool {name}")
+                    result = self._run(shop, name, args, steps)
+                except Exception as e:  # report tool errors back to the model
+                    result = {"ok": False, "error": str(e)}
+                done_calls[key(tc)] = result
+                messages.append({"role": "tool", "tool_call_id": tc.id,
+                                 "content": json.dumps(result, ensure_ascii=False, default=str)[:6000]})
+        self.ch.send_text(shop, "خلصت الخطوات. شوف البطاقات فوق للموافقة.")

@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>دفترجي – الوصف التقني – RoboCraft 2.0.0</title>
+<link rel="stylesheet" href="fonts/plex-local.css">
+<style>
+  @page { size: A4; margin: 12mm 14mm 13mm 14mm;
+    @bottom-center { content: counter(page) " / " counter(pages); font-family: "IBM Plex Sans Arabic"; font-size: 8pt; color: #6b7280; }
+    @bottom-right { content: "دفترجي · المسار الثالث: المالية والتمويل الأصغر"; font-family: "IBM Plex Sans Arabic"; font-size: 7.5pt; color: #9ca3af; } }
+  :root { --ink:#1f2937; --muted:#4b5563; --navy:#1f3a5f; --teal:#0f766e; --teal-bg:#e6f4f1; --line:#d1d5db; --soft:#f3f6fa; --gate:#b45309; --gate-bg:#fef3c7; }
+  * { box-sizing: border-box; }
+  body { font-family: "IBM Plex Sans Arabic", "Geeza Pro", sans-serif; font-size: 9.3pt; line-height: 1.5; color: var(--ink); margin: 0; }
+  .ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+  code { direction: ltr; unicode-bidi: isolate; font-family: "SF Mono", Menlo, monospace; font-size: 8pt; background: var(--soft); padding: 0 3px; border-radius: 3px; }
+  b { font-weight: 600; }
+  h1, h2 { color: var(--navy); margin: 0; line-height: 1.3; }
+  .title { border-bottom: 3px solid var(--navy); padding-bottom: 5px; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: flex-end; }
+  .title h1 { font-size: 18pt; } .title h1 .en { font-size: 10pt; color: var(--teal); margin-inline-start: 6px; }
+  .title .k { font-size: 8.3pt; color: var(--muted); }
+  section { margin-top: 7px; }
+  h2 { font-size: 11pt; border-inline-start: 4px solid var(--teal); padding-inline-start: 7px; margin-bottom: 4px; break-after: avoid; }
+  p { margin: 0 0 4px; }
+  ul { margin: 0 0 4px; padding-inline-start: 16px; } li { margin-bottom: 1px; }
+  table { width: 100%; border-collapse: collapse; font-size: 8.6pt; margin: 3px 0 4px; break-inside: avoid; }
+  th, td { border: 1px solid var(--line); padding: 3px 5px; vertical-align: top; text-align: right; }
+  th { background: var(--soft); color: var(--navy); font-weight: 600; }
+  .flow { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; font-size: 8.4pt; margin: 4px 0; }
+  .flow .n { border: 1px solid var(--teal); background: var(--teal-bg); border-radius: 5px; padding: 2px 6px; }
+  .flow .g { border-color: var(--gate); background: var(--gate-bg); font-weight: 600; }
+  .flow .a { color: var(--muted); }
+  .gate { border: 1.5px solid var(--gate); background: var(--gate-bg); border-radius: 6px; padding: 5px 8px; break-inside: avoid; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .ok { color: var(--teal); font-weight: 600; } .no { color: #b91c1c; font-weight: 600; }
+</style>
+</head>
+<body>
+
+<div class="title">
+  <div>
+    <div class="k">RoboCraft 2.0.0 · المرحلة الثانية · المسار الثالث: المالية والتمويل الأصغر</div>
+    <h1>دفترجي: الوصف التقني <span class="en ltr">Daftarji</span></h1>
+  </div>
+  <div class="k">كل البيانات اصطناعية 100%</div>
+</div>
+
+<section>
+  <h2>1. ماذا يفعل الوكيل</h2>
+  <p>صاحب محل صغير يبيع «على الدفتر» ويستلم الدفعات عبر <span class="ltr">CliQ</span>. يرسل لدفترجي هدفًا بالعامية، مثل «سكّرلي حساب تشرين وذكّر اللي صارلهم أكثر من شهر». الوكيل يقسّم الهدف إلى خطوات بنفسه: يقرأ كشف البنك، ويطابق كل تحويل مع دين في الدفتر ويكتب سبب المطابقة، ويجهّز تذكيرات مهذبة. <b>لا يُكتب شيء ولا يُرسل شيء قبل أن يضغط صاحب المحل «اعتمد»، والوكيل لا يحرّك أي مال.</b></p>
+</section>
+
+<section>
+  <h2>2. المعمارية</h2>
+  <div class="flow">
+    <span class="n">هدف من صاحب المحل<br>(محاكي واتساب أو <span class="ltr">WhatsApp Cloud API</span>)</span><span class="a">←</span>
+    <span class="n">المخطِّط: <span class="ltr">DeepSeek</span> مع <span class="ltr">function calling</span><br>(أو مخطِّط محلي احتياطي)</span><span class="a">←</span>
+    <span class="n">الأدوات (10)<br>قراءة · مطابقة · استعلام · اقتراح</span><span class="a">←</span>
+    <span class="n g">بوابة الموافقة<br>اعتمد / رفض / تراجع</span><span class="a">←</span>
+    <span class="n">التنفيذ: دفتر <span class="ltr">SQLite</span> + سجل تدقيق<br>← <span class="ltr">Google Sheets</span> · رسالة الزبون · تقرير <span class="ltr">PDF</span></span>
+  </div>
+  <table>
+    <tr><th style="width:21%">الطبقة</th><th>ما تفعله</th></tr>
+    <tr><td>القنوات <code>channels/</code></td><td>محاكي واتساب في المتصفح، ومحوّل <span class="ltr">WhatsApp Cloud API</span> (أزرار موافقة، رفع كشف كملف، إرسال تقرير <span class="ltr">PDF</span>)، ومرآة <span class="ltr">Google Sheets</span>.</td></tr>
+    <tr><td>الوكيل <code>agent/</code></td><td>حلقة تخطيط: النموذج يختار الأداة التالية بناءً على النتائج السابقة، ويعلن خطته قبل التنفيذ («🧭 خطتي:»). حد أقصى للجولات، وأخطاء الأدوات تعود للنموذج ليصحّح.</td></tr>
+    <tr><td>القراءة <code>ingest/</code></td><td>يقرأ <span class="ltr">CSV / XLSX / PDF</span>، ويكتشف الأعمدة وصيغ التاريخ والأرقام الهندية، ويحذف التكرار، ويكشف الصفوف الناقصة من الرصيد الجاري.</td></tr>
+    <tr><td>المطابقة <code>matching/</code></td><td>درجة ثقة من 100: المبلغ 40، الاسم 25، سجل الأسماء المستعارة 20، التوقيت 7، التفرّد 8. ≥85 عالية، ≥60 متوسطة تُسأل واحدة واحدة، والباقي «غير معروف». كل درجة معها أسبابها مكتوبة.</td></tr>
+    <tr><td>الدفتر <code>ledger/</code></td><td><span class="ltr">SQLite</span>، المبالغ بالفلس كأعداد صحيحة. كل تعديل يمر عبر <code>propose → decide → undo</code> مع سجل تدقيق (من، متى، ماذا).</td></tr>
+    <tr><td>التقارير <code>reports/</code></td><td>تقرير شهري عربي من اليمين لليسار (<span class="ltr">fpdf2 + HarfBuzz</span>): الرصيد، التحصيل، الديون الجديدة، أكبر المتأخرين.</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>3. الأدوات الخارجية (استدعاءات حقيقية)</h2>
+  <table>
+    <tr><th style="width:21%">الأداة</th><th>الاستخدام</th><th style="width:27%">الأثر الذي يمكن التحقق منه</th></tr>
+    <tr><td><span class="ltr">DeepSeek API</span></td><td>تخطيط الخطوات واستدعاء الأدوات عبر <span class="ltr">function calling</span> (واجهة متوافقة مع <span class="ltr">OpenAI</span>).</td><td>الخطة المعلنة في المحادثة وسجل الاستدعاءات.</td></tr>
+    <tr><td><span class="ltr">Google Sheets API v4</span></td><td>بعد كل موافقة يُضاف صف في ورقة «السجل»، وتُعاد كتابة ورقة «أرصدة - المحل». الدخول بحساب خدمة وتوقيع <span class="ltr">JWT (RS256)</span> مكتوب في الكود.</td><td>جدول جوجل حقيقي يتغيّر خارج المحادثة، ورابطه ظاهر في رأس المحاكي.</td></tr>
+    <tr><td><span class="ltr">WhatsApp Cloud API</span></td><td>محادثة صاحب المحل من هاتفه: أزرار الموافقة، واستلام ملف الكشف وتنزيله (من خوادم <span class="ltr">Meta</span> فقط)، وإرسال التقرير، وتذكير الزبون بقالب.</td><td>رسائل تصل لهاتف حقيقي. رسائل الزبائن تذهب إلى رقم الاختبار فقط.</td></tr>
+  </table>
+  <p>أدوات الوكيل الداخلية: <code>close_month</code>، <code>list_overdue</code>، <code>customer_balance</code>، <code>check_transfers_from</code>، <code>list_transfers</code>، <code>parse_money</code>، <code>monthly_report</code>، و3 أدوات اقتراح <code>propose_*</code> هي الوحيدة التي تغيّر شيئًا، وكلها تنتظر الموافقة.</p>
+</section>
+
+<section>
+  <h2>4. النموذج ولماذا</h2>
+  <p><b><span class="ltr">DeepSeek V4.1 Flash</span></b> (<code>deepseek-flash</code>). اخترناه لأنه: يدعم <span class="ltr">function calling</span> بثبات؛ ويفهم العامية الأردنية جيدًا؛ ورخيص بما يكفي لمحل صغير (أقل من نصف دينار شهريًا للمحل)؛ وسريع (سؤال الرصيد ≈ 4.6 ثانية في اختبارنا). <b>النموذج لا يحسب أي مبلغ:</b> عبارات مثل «ليرتين وبريزة» تحوّلها دالة عادية إلى فلوس، والمطابقة والأرصدة كلها كود محدد يمكن اختباره. إذا لم يتوفر المفتاح أو انقطع الاتصال، يعمل مخطِّط محلي يغطي الأهداف الأساسية، فالعرض لا يتوقف.</p>
+</section>
+
+<section class="gate">
+  <h2 style="border-color:var(--gate)">5. نقطة الموافقة البشرية</h2>
+  <ul>
+    <li>كل تعديل على الدفتر (ربط دفعة بدين، «هذا مش دين»، تسجيل دين جديد) وكل رسالة لزبون تُنشأ كـ<b>طلب معلّق</b> عبر <code>Ledger.propose</code>، ويظهر لصاحب المحل كبطاقة فيها المبلغ والسبب ودرجة الثقة وأزرار «✅ اعتمد / ✖ رفض».</li>
+    <li>التنفيذ يحدث فقط داخل <code>Ledger.decide</code> بعد ضغط صاحب المحل. المطابقات العالية تُعرض كدفعة واحدة، والمتوسطة واحدة واحدة. كل تنفيذ يمكن التراجع عنه، ويُكتب في سجل التدقيق وفي <span class="ltr">Google Sheets</span>.</li>
+    <li>لا توجد في الكود أي أداة أو منفّذ يحرّك المال أو يقيّم الزبون ائتمانيًا. لو طلب صاحب المحل «حوّل 50 دينار» يرفض الوكيل ويشرح السبب (مختبَر مع <span class="ltr">DeepSeek</span> الحقيقي).</li>
+  </ul>
+</section>
+
+<section>
+  <h2>6. ما أُنجز وما لم يُنجز</h2>
+  <div class="cols">
+    <div>
+      <p class="ok">✔ أُنجز ويعمل</p>
+      <ul>
+        <li>قراءة كشوف <span class="ltr">CSV / XLSX / PDF</span>، ورفعها من المحادثة، بدون تكرار عند رفع الملف مرتين.</li>
+        <li>المطابقة مع الأسباب: دقة المطابقات العالية 99–100% على البيانات الاصطناعية (الهدف ≥95%)، والمتوسطة ≈79% وتُسأل للمالك.</li>
+        <li>بوابة الموافقة مع التراجع وسجل التدقيق.</li>
+        <li>تخطيط <span class="ltr">DeepSeek</span> مع مخطِّط احتياطي محلي، وفهم مبالغ العامية.</li>
+        <li>مرآة <span class="ltr">Google Sheets</span>، ومحوّل <span class="ltr">WhatsApp Cloud API</span>، وتقرير <span class="ltr">PDF</span> عربي.</li>
+        <li>مراجعة أسبوعية تلقائية تعمل بدون محادثة.</li>
+        <li>46 اختبارًا آليًا (<code>pytest</code>) وأمر تقييم للدقة شهريًا.</li>
+      </ul>
+    </div>
+    <div>
+      <p class="no">✖ لم يُنجز بعد</p>
+      <ul>
+        <li>لا ربط مباشر مع البنك: التحويلات تأتي من ملف الكشف الذي يرسله صاحب المحل، لأن الوصول المصرفي المفتوح غير متاح للمحلات الصغيرة بعد.</li>
+        <li>قالب تذكير الزبائن على واتساب يحتاج موافقة <span class="ltr">Meta</span>، وحتى ذلك الحين يذهب إلى رقم الاختبار فقط.</li>
+        <li>الرسائل الصوتية غير مدعومة بعد (نص فقط).</li>
+        <li>لم يُجرَّب مع محل حقيقي؛ كل الاختبارات على بيانات اصطناعية.</li>
+        <li>لا تسجيل ذاتي للمحلات: ربط كل محل برقم صاحبه يتم يدويًا في ملف الإعدادات.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>7. التكلفة الشهرية التقديرية (لمحل واحد)</h2>
+  <table>
+    <tr><th>البند</th><th style="width:22%">شهريًا</th></tr>
+    <tr><td><span class="ltr">DeepSeek V4.1 Flash</span>: 0.30$ لكل مليون <span class="ltr">token</span> إدخال و1.20$ للإخراج. نحو 1.5 مليون إدخال و0.13 مليون إخراج للمحل شهريًا.</td><td>≈ 0.6$ (≈ 0.43 د.أ)</td></tr>
+    <tr><td><span class="ltr">WhatsApp Cloud API</span>: رسائل صاحب المحل وردود الوكيل ضمن نافذة الخدمة مجانية؛ المدفوع نحو 34 تذكيرًا بقالب، بحد أعلى 0.02$ للرسالة.</td><td>≈ 0.7$ (≈ 0.5 د.أ)</td></tr>
+    <tr><td><span class="ltr">Google Sheets API</span> (ضمن الحصة المجانية)</td><td>مجاني</td></tr>
+    <tr><td>الاستضافة: خادم صغير مشترك يخدم عشرات المحلات (مثال: 5$ شهريًا لـ 50 محلًا)</td><td>≈ 0.1$ (≈ 0.07 د.أ)</td></tr>
+    <tr><td><b>المجموع</b></td><td><b>≈ 1 د.أ للمحل</b></td></tr>
+  </table>
+</section>
+
+</body>
+</html>

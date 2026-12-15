@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../docs/fonts/plex-local.css">
+<style>
+  :root { --teal:#0f766e; --teal2:#14b8a6; --navy:#0b2540; --ink:#e8f3f1; --gold:#f5b942; }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; }
+  body { font-family: "IBM Plex Sans Arabic", sans-serif; color: var(--ink);
+         background: radial-gradient(1200px 700px at 70% 20%, #11685f 0%, #0b3d45 45%, #071d2b 100%); }
+  body.cap { background: transparent; }
+  .scene { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; flex-direction: column; }
+  .scene.on { display: flex; }
+  .grid { position: absolute; inset: 0; opacity: .08;
+          background-image: linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px);
+          background-size: 80px 80px; animation: drift 10s linear both; }
+  @keyframes drift { from { background-position: 0 0; } to { background-position: -160px 80px; } }
+  @keyframes rise { from { opacity: 0; transform: translateY(40px); filter: blur(8px); } to { opacity: 1; transform: none; filter: none; } }
+  @keyframes pop { 0% { opacity: 0; transform: scale(.6); } 70% { opacity: 1; transform: scale(1.06); } 100% { opacity: 1; transform: scale(1); } }
+  @keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @keyframes fadeout { to { opacity: 0; } }
+  .r { opacity: 0; animation: rise .8s cubic-bezier(.2,.8,.2,1) both; }
+  .p { opacity: 0; animation: pop .7s cubic-bezier(.2,.8,.2,1) both; }
+
+  .logo { font-size: 190px; font-weight: 700; letter-spacing: -2px; line-height: 1.35; padding-bottom: 18px;
+          background: linear-gradient(90deg, #fff, #9ff3e6); -webkit-background-clip: text; color: transparent; }
+  .en { font-size: 46px; color: var(--teal2); font-weight: 600; letter-spacing: 6px; direction: ltr; }
+  .tag { font-size: 52px; font-weight: 500; margin-top: 30px; text-align: center; line-height: 1.5; }
+  .bar { height: 6px; width: 520px; background: linear-gradient(90deg, var(--teal2), var(--gold)); border-radius: 3px;
+         margin: 34px 0; transform-origin: right; animation: grow 1s cubic-bezier(.2,.8,.2,1) both; }
+  .meta { font-size: 30px; color: #a9c9c4; }
+  h2 { font-size: 78px; font-weight: 700; margin-bottom: 50px; }
+  .lines { display: flex; flex-direction: column; gap: 30px; width: 1640px; }
+  .line { white-space: nowrap; font-size: 48px; background: rgba(255,255,255,.07); border-inline-start: 8px solid var(--teal2);
+          padding: 22px 34px; border-radius: 14px; }
+  .line b { color: var(--gold); font-weight: 600; }
+  .flow { display: flex; align-items: center; gap: 16px; }
+  .box { width: 262px; height: 250px; border-radius: 26px; background: rgba(255,255,255,.08); border: 2px solid rgba(255,255,255,.18);
+         display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 16px; }
+  .box .i { font-size: 80px; line-height: 1.2; }
+  .box .t { font-size: 33px; font-weight: 600; margin-top: 10px; line-height: 1.3; }
+  .box.gate { border-color: var(--gold); background: rgba(245,185,66,.16); }
+  .arrow { font-size: 48px; color: var(--teal2); }
+  .checks { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 40px; width: 1560px; }
+  .chk { font-size: 42px; background: rgba(255,255,255,.07); border-radius: 18px; padding: 26px 30px; display: flex; gap: 22px; align-items: center; }
+  .chk .tick { flex: none; width: 64px; height: 64px; border-radius: 50%; background: var(--teal2); color: #062; font-size: 42px;
+               display: flex; align-items: center; justify-content: center; color: #06302b; font-weight: 700; }
+  .chk small { display: block; font-size: 29px; color: #a9c9c4; margin-top: 4px; }
+  .seal { margin-top: 46px; font-size: 44px; font-weight: 600; color: var(--gold); }
+
+  /* caption bar over the real footage */
+  #cap.on { justify-content: flex-start; padding-top: 18px; }
+  .capbox { max-width: 1800px;
+            background: rgba(7, 29, 43, .92); border: 2px solid var(--teal2); border-radius: 22px;
+            padding: 12px 40px; display: flex; align-items: center; gap: 26px; box-shadow: 0 18px 50px rgba(0,0,0,.35); white-space: nowrap; }
+  .capbox .num { flex: none; width: 64px; height: 64px; border-radius: 50%; background: var(--teal2); color: #06302b;
+                 font-size: 40px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+  .capbox .txt { font-size: 40px; line-height: 1.35; font-weight: 600; color: #fff; }
+  .capbox .sub { font-size: 27px; line-height: 1.35; color: #a9e6dc; font-weight: 500; }
+</style>
+</head>
+<body>
+
+<section class="scene" id="intro">
+  <div class="grid"></div>
+  <div class="logo p" style="animation-delay:.2s">دفترجي</div>
+  <div class="en r" style="animation-delay:.7s">DAFTARJI</div>
+  <div class="bar" style="animation-delay:1s"></div>
+  <div class="tag r" style="animation-delay:1.3s">وكيل ذكي يطابق تحويلات <span dir="ltr">CliQ</span> مع دفتر الدَّين<br>ويستنّى موافقتك قبل أي خطوة</div>
+  <div class="meta r" style="animation-delay:2.1s;margin-top:40px">RoboCraft 2.0.0 · مسار المالية والتمويل الأصغر</div>
+</section>
+
+<section class="scene" id="problem">
+  <div class="grid"></div>
+  <h2 class="r">المشكلة</h2>
+  <div class="lines">
+    <div class="line r" style="animation-delay:.5s">📒 المحل بيبيع <b>على الدفتر</b>… والزبون بيدفع بـ <span dir="ltr">CliQ</span></div>
+    <div class="line r" style="animation-delay:1.4s">🔤 التحويل بيوصل <b>باسم إنجليزي أو اسم مستعار</b>، والدفتر فيه «أبو أحمد»</div>
+    <div class="line r" style="animation-delay:2.3s">⏳ <b>ساعات</b> مطابقة كل شهر… <b>وديون بتنتسى</b></div>
+  </div>
+</section>
+
+<section class="scene" id="how">
+  <div class="grid"></div>
+  <h2 class="r">كيف بيشتغل دفترجي؟</h2>
+  <div class="flow">
+    <div class="box p" style="animation-delay:.4s"><div class="i">💬</div><div class="t">هدف بالعامية</div></div>
+    <div class="arrow r" style="animation-delay:.8s">←</div>
+    <div class="box p" style="animation-delay:1.0s"><div class="i">🧭</div><div class="t">خطة بالذكاء الاصطناعي<br><span style="font-size:26px;color:#a9e6dc">DeepSeek</span></div></div>
+    <div class="arrow r" style="animation-delay:1.4s">←</div>
+    <div class="box p" style="animation-delay:1.6s"><div class="i">🔗</div><div class="t">مطابقة مع السبب ودرجة الثقة</div></div>
+    <div class="arrow r" style="animation-delay:2.0s">←</div>
+    <div class="box gate p" style="animation-delay:2.2s"><div class="i">✋</div><div class="t">موافقتك</div></div>
+    <div class="arrow r" style="animation-delay:2.6s">←</div>
+    <div class="box p" style="animation-delay:2.8s"><div class="i">✅</div><div class="t">دفتر محدّث وتذكير وتقرير</div></div>
+  </div>
+</section>
+
+<section class="scene" id="outro">
+  <div class="grid"></div>
+  <h2 class="r">شو شفنا؟</h2>
+  <div class="checks">
+    <div class="chk r" style="animation-delay:.4s"><span class="tick">✓</span><div>بياخد هدف ويقسّمه لخطوات بنفسه<small>«سكّرلي حساب تشرين وذكّر المتأخرين»</small></div></div>
+    <div class="chk r" style="animation-delay:.9s"><span class="tick">✓</span><div>أدوات خارجية حقيقية<small>DeepSeek · Google Sheets</small></div></div>
+    <div class="chk r" style="animation-delay:1.4s"><span class="tick">✓</span><div>أثر حقيقي خارج المحادثة<small>دفتر محدّث · رسالة للزبون · تقرير PDF</small></div></div>
+    <div class="chk r" style="animation-delay:1.9s"><span class="tick">✓</span><div>بيوقف عند موافقتك<small>«اعتمد» قبل أي تعديل أو رسالة</small></div></div>
+  </div>
+  <div class="seal r" style="animation-delay:2.6s">🔒 ما بيحرّك مصاري أبدًا · كل البيانات اصطناعية 100%</div>
+</section>
+
+<section class="scene" id="end">
+  <div class="grid"></div>
+  <div class="logo p" style="animation-delay:.2s;font-size:150px">دفترجي</div>
+  <div class="bar" style="animation-delay:.6s"></div>
+  <div class="tag r" style="animation-delay:.9s">دفترك مرتّب… ومصاريك ما بتضيع</div>
+  <div class="meta r" style="animation-delay:1.5s;margin-top:40px">RoboCraft 2.0.0 · مسار المالية والتمويل الأصغر</div>
+</section>
+
+<section class="scene" id="cap">
+  <div class="capbox r" style="animation-duration:.5s"><div class="num" id="capnum"></div><div><div class="txt" id="captxt"></div><div class="sub" id="capsub"></div></div></div>
+</section>
+
+<script>
+  const q = new URLSearchParams(location.search);
+  const s = q.get("scene");
+  document.getElementById(s).classList.add("on");
+  if (s === "cap") {
+    document.body.classList.add("cap");
+    document.getElementById("capnum").textContent = q.get("n") || "";
+    if (!q.get("n")) document.getElementById("capnum").remove();
+    document.getElementById("captxt").textContent = q.get("t") || "";
+    document.getElementById("capsub").textContent = q.get("sub") || "";
+  }
+  // frame-exact rendering: the recorder sets the time of every animation
+  window.seek = (ms) => document.getAnimations().forEach(a => { a.pause(); a.currentTime = ms; });
+  window.seek(0);
+</script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+fastapi
+uvicorn
+pandas
+openpyxl
+pdfplumber
+fpdf2
+rapidfuzz
+openai
+python-dotenv
+httpx
+pytest
+uharfbuzz
+pypdfium2

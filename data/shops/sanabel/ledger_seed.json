@@ -1,0 +1,5203 @@
+{
+ "shop": {
+  "id": "sanabel",
+  "name_ar": "ميني ماركت السنابل",
+  "format": "xlsx"
+ },
+ "customers": [
+  {
+   "id": "sanabel-c001",
+   "ledger_name": "رامي القضاة",
+   "phone": "0700034051"
+  },
+  {
+   "id": "sanabel-c002",
+   "ledger_name": "إبراهيم الجراح",
+   "phone": "0700093838"
+  },
+  {
+   "id": "sanabel-c003",
+   "ledger_name": "أبو محمود المومني",
+   "phone": "0700065743"
+  },
+  {
+   "id": "sanabel-c004",
+   "ledger_name": "أبو رامي الحوراني",
+   "phone": "0700031497"
+  },
+  {
+   "id": "sanabel-c005",
+   "ledger_name": "أم أنس",
+   "phone": "0700026302"
+  },
+  {
+   "id": "sanabel-c006",
+   "ledger_name": "أبو أحمد البطاينة",
+   "phone": "0700045846"
+  },
+  {
+   "id": "sanabel-c007",
+   "ledger_name": "أم عبدالله",
+   "phone": "0700045763"
+  },
+  {
+   "id": "sanabel-c008",
+   "ledger_name": "أبو مصطفى الخطيب",
+   "phone": "0700040125"
+  },
+  {
+   "id": "sanabel-c009",
+   "ledger_name": "سليمان الشرع",
+   "phone": "0700080508"
+  },
+  {
+   "id": "sanabel-c010",
+   "ledger_name": "رامي الكايد",
+   "phone": "0700013717"
+  },
+  {
+   "id": "sanabel-c011",
+   "ledger_name": "إبراهيم الطراونة",
+   "phone": "0700070623"
+  },
+  {
+   "id": "sanabel-c012",
+   "ledger_name": "مالك الشياب",
+   "phone": "0700013323"
+  },
+  {
+   "id": "sanabel-c013",
+   "ledger_name": "أبو قيس العزام",
+   "phone": "0700096584"
+  },
+  {
+   "id": "sanabel-c014",
+   "ledger_name": "أبو إبراهيم الشرع",
+   "phone": "0700068191"
+  },
+  {
+   "id": "sanabel-c015",
+   "ledger_name": "أبو حمزة النعيمات",
+   "phone": "0700041681"
+  },
+  {
+   "id": "sanabel-c016",
+   "ledger_name": "أم إياد",
+   "phone": "0700035872"
+  },
+  {
+   "id": "sanabel-c017",
+   "ledger_name": "أبو عمر الكايد",
+   "phone": "0700043778"
+  },
+  {
+   "id": "sanabel-c018",
+   "ledger_name": "محمود الحياري",
+   "phone": "0700035213"
+  },
+  {
+   "id": "sanabel-c019",
+   "ledger_name": "أبو محمود الشرع",
+   "phone": "0700028245"
+  },
+  {
+   "id": "sanabel-c020",
+   "ledger_name": "عبدالله الدويري",
+   "phone": "0700062300"
+  },
+  {
+   "id": "sanabel-c021",
+   "ledger_name": "لينا الخطيب",
+   "phone": "0700060602"
+  },
+  {
+   "id": "sanabel-c022",
+   "ledger_name": "أبو علي الطراونة",
+   "phone": "0700095990"
+  },
+  {
+   "id": "sanabel-c023",
+   "ledger_name": "أم يزن",
+   "phone": "0700016147"
+  },
+  {
+   "id": "sanabel-c024",
+   "ledger_name": "رشا الحياري",
+   "phone": "0700047381"
+  },
+  {
+   "id": "sanabel-c025",
+   "ledger_name": "خالد القضاة",
+   "phone": "0700034179"
+  },
+  {
+   "id": "sanabel-c026",
+   "ledger_name": "أبو فادي النعيمات",
+   "phone": "0700075875"
+  },
+  {
+   "id": "sanabel-c027",
+   "ledger_name": "أبو يوسف العمري",
+   "phone": "0700022229"
+  },
+  {
+   "id": "sanabel-c028",
+   "ledger_name": "فادي الحياري",
+   "phone": "0700037346"
+  },
+  {
+   "id": "sanabel-c029",
+   "ledger_name": "أبو عمر القضاة",
+   "phone": "0700016599"
+  },
+  {
+   "id": "sanabel-c030",
+   "ledger_name": "أبو عمر الشياب",
+   "phone": "0700043437"
+  },
+  {
+   "id": "sanabel-c031",
+   "ledger_name": "ليث النعيمات",
+   "phone": "0700027727"
+  },
+  {
+   "id": "sanabel-c032",
+   "ledger_name": "محمد الدويري",
+   "phone": "0700093950"
+  },
+  {
+   "id": "sanabel-c033",
+   "ledger_name": "أبو سامي الخوالدة",
+   "phone": "0700094190"
+  },
+  {
+   "id": "sanabel-c034",
+   "ledger_name": "أبو علي العتوم",
+   "phone": "0700034032"
+  },
+  {
+   "id": "sanabel-c035",
+   "ledger_name": "أبو زيد الدويري",
+   "phone": "0700070149"
+  },
+  {
+   "id": "sanabel-c036",
+   "ledger_name": "أبو رامي القضاة",
+   "phone": "0700036726"
+  },
+  {
+   "id": "sanabel-c037",
+   "ledger_name": "أم ليث",
+   "phone": "0700069385"
+  },
+  {
+   "id": "sanabel-c038",
+   "ledger_name": "قيس الجراح",
+   "phone": "0700026303"
+  },
+  {
+   "id": "sanabel-c039",
+   "ledger_name": "علي القضاة",
+   "phone": "0700098410"
+  },
+  {
+   "id": "sanabel-c040",
+   "ledger_name": "لينا الخطيب الجار",
+   "phone": "0700050073"
+  },
+  {
+   "id": "sanabel-c041",
+   "ledger_name": "باسل الشياب",
+   "phone": "0700061851"
+  },
+  {
+   "id": "sanabel-c042",
+   "ledger_name": "أم محمود",
+   "phone": "0700075273"
+  },
+  {
+   "id": "sanabel-c043",
+   "ledger_name": "آية الحياري",
+   "phone": "0700075600"
+  },
+  {
+   "id": "sanabel-c044",
+   "ledger_name": "أبو سامي النعيمات",
+   "phone": "0700033094"
+  },
+  {
+   "id": "sanabel-c045",
+   "ledger_name": "أبو إياد الربابعة",
+   "phone": "0700057933"
+  },
+  {
+   "id": "sanabel-c046",
+   "ledger_name": "أبو حمزة الشياب",
+   "phone": "0700067347"
+  },
+  {
+   "id": "sanabel-c047",
+   "ledger_name": "رشا النعيمات",
+   "phone": "0700082209"
+  },
+  {
+   "id": "sanabel-c048",
+   "ledger_name": "أبو سامي عبيدات",
+   "phone": "0700070353"
+  },
+  {
+   "id": "sanabel-c049",
+   "ledger_name": "أبو فادي الدويري",
+   "phone": "0700063063"
+  },
+  {
+   "id": "sanabel-c050",
+   "ledger_name": "محمد الربابعة",
+   "phone": "0700031228"
+  },
+  {
+   "id": "sanabel-c051",
+   "ledger_name": "أبو أنس الخوالدة",
+   "phone": "0700062535"
+  },
+  {
+   "id": "sanabel-c052",
+   "ledger_name": "أم مالك",
+   "phone": "0700060283"
+  },
+  {
+   "id": "sanabel-c053",
+   "ledger_name": "مالك العتوم",
+   "phone": "0700035907"
+  },
+  {
+   "id": "sanabel-c054",
+   "ledger_name": "أبو يزن الخوالدة",
+   "phone": "0700047514"
+  },
+  {
+   "id": "sanabel-c055",
+   "ledger_name": "أبو سليمان الطراونة",
+   "phone": "0700083586"
+  },
+  {
+   "id": "sanabel-c056",
+   "ledger_name": "إبراهيم الجراح الجار",
+   "phone": "0700057781"
+  },
+  {
+   "id": "sanabel-c057",
+   "ledger_name": "إياد الخوالدة",
+   "phone": "0700096519"
+  },
+  {
+   "id": "sanabel-c058",
+   "ledger_name": "أبو إياد عبيدات",
+   "phone": "0700012488"
+  },
+  {
+   "id": "sanabel-c059",
+   "ledger_name": "أبو زيد الكايد",
+   "phone": "0700032930"
+  },
+  {
+   "id": "sanabel-c060",
+   "ledger_name": "حسن النعيمات",
+   "phone": "0700088364"
+  },
+  {
+   "id": "sanabel-c061",
+   "ledger_name": "مصطفى العمري",
+   "phone": "0700025858"
+  },
+  {
+   "id": "sanabel-c062",
+   "ledger_name": "رشا الخطيب",
+   "phone": "0700061320"
+  },
+  {
+   "id": "sanabel-c063",
+   "ledger_name": "طارق الطراونة",
+   "phone": "0700015261"
+  },
+  {
+   "id": "sanabel-c064",
+   "ledger_name": "أم مالك الجار",
+   "phone": "0700087780"
+  },
+  {
+   "id": "sanabel-c065",
+   "ledger_name": "منى العزام",
+   "phone": "0700022512"
+  },
+  {
+   "id": "sanabel-c066",
+   "ledger_name": "خالد العتوم",
+   "phone": "0700087598"
+  },
+  {
+   "id": "sanabel-c067",
+   "ledger_name": "أبو حسن الربابعة",
+   "phone": "0700018672"
+  },
+  {
+   "id": "sanabel-c068",
+   "ledger_name": "منى البطاينة",
+   "phone": "0700077285"
+  },
+  {
+   "id": "sanabel-c069",
+   "ledger_name": "سناء عبيدات",
+   "phone": "0700052993"
+  },
+  {
+   "id": "sanabel-c070",
+   "ledger_name": "مالك العتوم الثاني",
+   "phone": "0700042554"
+  },
+  {
+   "id": "sanabel-c071",
+   "ledger_name": "أبو رامي الدويري",
+   "phone": "0700063505"
+  },
+  {
+   "id": "sanabel-c072",
+   "ledger_name": "حمزة البطاينة",
+   "phone": "0700087787"
+  },
+  {
+   "id": "sanabel-c073",
+   "ledger_name": "أم فادي",
+   "phone": "0700053964"
+  },
+  {
+   "id": "sanabel-c074",
+   "ledger_name": "زيد المومني",
+   "phone": "0700028534"
+  },
+  {
+   "id": "sanabel-c075",
+   "ledger_name": "أبو حسن الخوالدة",
+   "phone": "0700048172"
+  },
+  {
+   "id": "sanabel-c076",
+   "ledger_name": "باسل العتوم",
+   "phone": "0700050975"
+  },
+  {
+   "id": "sanabel-c077",
+   "ledger_name": "أبو باسل الربابعة",
+   "phone": "0700063270"
+  },
+  {
+   "id": "sanabel-c078",
+   "ledger_name": "أبو مالك الكايد",
+   "phone": "0700041039"
+  },
+  {
+   "id": "sanabel-c079",
+   "ledger_name": "إياد العمري",
+   "phone": "0700098790"
+  },
+  {
+   "id": "sanabel-c080",
+   "ledger_name": "إياد النعيمات",
+   "phone": "0700083949"
+  },
+  {
+   "id": "sanabel-c081",
+   "ledger_name": "سناء العمري",
+   "phone": "0700063182"
+  },
+  {
+   "id": "sanabel-c082",
+   "ledger_name": "خالد العزام",
+   "phone": "0700096965"
+  },
+  {
+   "id": "sanabel-c083",
+   "ledger_name": "أبو عبدالله الرواشدة",
+   "phone": "0700044213"
+  },
+  {
+   "id": "sanabel-c084",
+   "ledger_name": "سارة الحوراني",
+   "phone": "0700039516"
+  },
+  {
+   "id": "sanabel-c085",
+   "ledger_name": "أبو زيد الجراح",
+   "phone": "0700030897"
+  },
+  {
+   "id": "sanabel-c086",
+   "ledger_name": "أبو يزن الشياب",
+   "phone": "0700020365"
+  },
+  {
+   "id": "sanabel-c087",
+   "ledger_name": "أبو سامي الشياب",
+   "phone": "0700082118"
+  },
+  {
+   "id": "sanabel-c088",
+   "ledger_name": "أبو عبدالله الجراح",
+   "phone": "0700041525"
+  },
+  {
+   "id": "sanabel-c089",
+   "ledger_name": "يزن الشرع",
+   "phone": "0700050011"
+  },
+  {
+   "id": "sanabel-c090",
+   "ledger_name": "زيد الصمادي",
+   "phone": "0700055078"
+  },
+  {
+   "id": "sanabel-c091",
+   "ledger_name": "أبو يوسف الحوراني",
+   "phone": "0700080765"
+  },
+  {
+   "id": "sanabel-c092",
+   "ledger_name": "إبراهيم الخطيب",
+   "phone": "0700077202"
+  },
+  {
+   "id": "sanabel-c093",
+   "ledger_name": "أبو باسل العزام",
+   "phone": "0700045227"
+  },
+  {
+   "id": "sanabel-c094",
+   "ledger_name": "أبو علي الحياري",
+   "phone": "0700040916"
+  },
+  {
+   "id": "sanabel-c095",
+   "ledger_name": "أم حمزة",
+   "phone": "0700050034"
+  },
+  {
+   "id": "sanabel-c096",
+   "ledger_name": "حمزة الجراح",
+   "phone": "0700017853"
+  },
+  {
+   "id": "sanabel-c097",
+   "ledger_name": "أبو سامي الصمادي",
+   "phone": "0700038693"
+  },
+  {
+   "id": "sanabel-c098",
+   "ledger_name": "هبة الخوالدة",
+   "phone": "0700047115"
+  },
+  {
+   "id": "sanabel-c099",
+   "ledger_name": "أم يوسف",
+   "phone": "0700057711"
+  },
+  {
+   "id": "sanabel-c100",
+   "ledger_name": "أبو أنس العزام",
+   "phone": "0700063903"
+  },
+  {
+   "id": "sanabel-c101",
+   "ledger_name": "أبو باسل البطاينة",
+   "phone": "0700097894"
+  },
+  {
+   "id": "sanabel-c102",
+   "ledger_name": "سليمان بني هاني",
+   "phone": "0700047183"
+  },
+  {
+   "id": "sanabel-c103",
+   "ledger_name": "أبو سليمان الشرع",
+   "phone": "0700047627"
+  },
+  {
+   "id": "sanabel-c104",
+   "ledger_name": "محمود الخوالدة",
+   "phone": "0700023028"
+  },
+  {
+   "id": "sanabel-c105",
+   "ledger_name": "مالك القضاة",
+   "phone": "0700037461"
+  },
+  {
+   "id": "sanabel-c106",
+   "ledger_name": "قيس الطراونة",
+   "phone": "0700070524"
+  },
+  {
+   "id": "sanabel-c107",
+   "ledger_name": "إبراهيم العتوم",
+   "phone": "0700085278"
+  },
+  {
+   "id": "sanabel-c108",
+   "ledger_name": "فادي الزعبي",
+   "phone": "0700015248"
+  },
+  {
+   "id": "sanabel-c109",
+   "ledger_name": "أبو إياد البطاينة",
+   "phone": "0700069510"
+  },
+  {
+   "id": "sanabel-c110",
+   "ledger_name": "أبو فادي الشرع",
+   "phone": "0700015080"
+  },
+  {
+   "id": "sanabel-c111",
+   "ledger_name": "سليمان الشياب",
+   "phone": "0700099081"
+  },
+  {
+   "id": "sanabel-c112",
+   "ledger_name": "قيس النعيمات",
+   "phone": "0700086430"
+  },
+  {
+   "id": "sanabel-c113",
+   "ledger_name": "علي النعيمات",
+   "phone": "0700019041"
+  },
+  {
+   "id": "sanabel-c114",
+   "ledger_name": "قيس الحياري",
+   "phone": "0700041228"
+  },
+  {
+   "id": "sanabel-c115",
+   "ledger_name": "سليمان الرواشدة",
+   "phone": "0700064181"
+  },
+  {
+   "id": "sanabel-c116",
+   "ledger_name": "قيس الطراونة الثاني",
+   "phone": "0700077595"
+  },
+  {
+   "id": "sanabel-c117",
+   "ledger_name": "أبو يزن الخوالدة الجار",
+   "phone": "0700077721"
+  },
+  {
+   "id": "sanabel-c118",
+   "ledger_name": "أبو إبراهيم العزام",
+   "phone": "0700031086"
+  },
+  {
+   "id": "sanabel-c119",
+   "ledger_name": "علي النعيمات الصغير",
+   "phone": "0700092664"
+  },
+  {
+   "id": "sanabel-c120",
+   "ledger_name": "أبو أحمد الطراونة",
+   "phone": "0700082785"
+  }
+ ],
+ "debts": [
+  {
+   "id": "sanabel-d0001",
+   "customer_id": "sanabel-c062",
+   "date": "2026-06-01T09:45:00",
+   "amount_fils": 4450,
+   "note": "منظفات"
+  },
+  {
+   "id": "sanabel-d0002",
+   "customer_id": "sanabel-c115",
+   "date": "2026-06-01T19:03:38",
+   "amount_fils": 5250,
+   "note": "حاجات البيت"
+  },
+  {
+   "id": "sanabel-d0003",
+   "customer_id": "sanabel-c120",
+   "date": "2026-06-02T09:07:00",
+   "amount_fils": 6050,
+   "note": "خبز وحليب"
+  },
+  {
+   "id": "sanabel-d0004",
+   "customer_id": "sanabel-c115",
+   "date": "2026-06-02T12:36:42",
+   "amount_fils": 14650,
+   "note": "منظفات"
+  },
+  {
+   "id": "sanabel-d0005",
+   "customer_id": "sanabel-c030",
+   "date": "2026-06-02T13:10:52",
+   "amount_fils": 12350,
+   "note": "خضرة"
+  },
+  {
+   "id": "sanabel-d0006",
+   "customer_id": "sanabel-c105",
+   "date": "2026-06-02T14:36:28",
+   "amount_fils": 29950,
+   "note": "غاز"
+  },
+  {
+   "id": "sanabel-d0007",
+   "customer_id": "sanabel-c020",
+   "date": "2026-06-02T15:25:42",
+   "amount_fils": 17350,
+   "note": "سكر ورز"
+  },
+  {
+   "id": "sanabel-d0008",
+   "customer_id": "sanabel-c092",
+   "date": "2026-06-02T20:42:54",
+   "amount_fils": 18200,
+   "note": "منظفات"
+  },
+  {
+   "id": "sanabel-d0009",
+   "customer_id": "sanabel-c016",
+   "date": "2026-06-02T22:18:57",
+   "amount_fils": 14050,
+   "note": "معلبات"
+  },
+  {
+   "id": "sanabel-d0010",
+   "customer_id": "sanabel-c075",
+   "date": "2026-06-03T09:26:16",
+   "amount_fils": 31650,
+   "note": "سكر ورز"
+  },
+  {
+   "id": "sanabel-d0011",
+   "customer_id": "sanabel-c077",
+   "date": "2026-06-04T12:53:58",
+   "amount_fils": 11950,
+   "note": "غاز"
+  },
+  {
+   "id": "sanabel-d0012",
+   "customer_id": "sanabel-c041",
+   "date": "2026-06-05T15:07:41",
+   "amount_fils": 2000,
+   "note": "سكر ورز"
+  },
+  {
+   "id": "sanabel-d0013",
+   "customer_id": "sanabel-c058",
+   "date": "2026-06-05T16:01:54",
+   "amount_fils": 11550,
+   "note": "حاجات البيت"
+  },
+  {
+   "id": "sanabel-d0014",
+   "customer_id": "sanabel-c050",
+   "date": "2026-06-05T21:50:23",
+   "amount_fils": 35000,
+   "note": "غاز"
+  },
+  {
+   "id": "sanabel-d0015",
+   "customer_id": "sanabel-c120",
+   "date": "2026-06-06T21:57:05",
+   "amount_fils": 8950,
+   "note": "حاجات البيت"
+  },
+  {
+   "id": "sanabel-d0016",
+   "customer_id": "sanabel-c051",
+   "date": "2026-06-07T11:51:42",
+   "amount_fils": 7600,
+   "note": "حاجات البيت"
+  },
+  {
+   "id": "sanabel-d0017",
+   "customer_id": "sanabel-c105",
+   "date": "2026-06-07T13:27:17",
+   "amount_fils": 19550,
+   "note": "منظفات"
+  },
+  {
+   "id": "sanabel-d0018",
+   "customer_id": "sanabel-c051",
+   "date": "2026-06-08T12:03:41",
+   "amount_fils": 3250,
+   "note": "خضرة"
+  },
+  {
+   "id": "sanabel-d0019",
+   "customer_id": "sanabel-c075",
+   "date": "2026-06-08T15:36:01",
+   "amount_fils": 8000,
+   "note": "غاز"
+  },
+  {
+   "id": "sanabel-d0020",
+   "customer_id": "sanabel-c039",
+   "date": "2026-06-08T17:59:02",
+   "amount_fils": 31700,
+   "note": "سكر ورز"
+  },
+  {
+   "id": "sanabel-d0021",
+   "customer_id": "sanabel-c108",
+   "date": "2026-06-08T19:46:04",
+   "amount_fils": 5000,
+   "note": "سكر ورز"
+  },
+  {
+   "id": "sanabel-d0022",
+   "customer_id": "sanabel-c067",
+   "date": "2026-06-09T10:22:56",
+   "amount_fils": 10400,
+   "note": "منظفات"
+  },
+  {
+   "id": "sanabel-d0023",
+   "customer_id": "sanabel-c062",
+   "date": "2026-06-09T19:20:03",
+   "amount_fils": 18150,
+   "note": "خبز وحليب"
+  },
+  {
+   "id": "sanabel-d0024",
+   "customer_id": "sanabel-c115",
+   "date": "2026-06-10T13:25:53",
+   "amount_fils": 30300,
+   "note": "سكر ورز"
+  },
+  {
+   "id": "sanabel-d0025",
+   "customer_id": "sanabel-c020",
+   "date": "2026-06-10T15:49:21",
+   "amount_fils": 19100,
+   "note": "أغراض"
+  },
+  {
+   "id": "sanabel-d0026",
+   "customer_id": "sanabel-c073",
+   "date": "2026-06-10T16:29:34",
+   "amount_fils": 10000,
+   "note": "معلبات"
+  },
+  {
+   "id": "sanabel-d0027",
+   "customer_id": "sanabel-c036",
+   "date": "2026-06-10T17:45:39",
+   "amount_fils": 7150,
+   "note": "معلبات"
+  },
+  {
+   "id": "sanabel-d0028",
+   "customer_id": "sanabel-c075",
+   "date": "2026-06-10T18:49:29",
+   "amount_fils": 9050,
+   "note": "أغراض"
+  },
+  {
+   "id": "sanabel-d0029",
+   "customer_id": "sanabel-c114",
+   "date": "2026-06-10T18:56:03",
+   "amount_fils": 21000,
+   "note": "خبز وحليب"
+  },
+  {
+   "id": "sanabel-d0030",
+   "customer_id": "sanabel-c029",
+   "date": "2026-06-11T09:37:05",
+   "amount_fils": 7750,
+   "note": "سكر ورز"
+  },
+  {
+   "id": "sanabel-d0031",
+   "customer_id": "sanabel-c060",
+   "date": "2026-06-11T11:42:05",
+   "amount_fils": 21000,
+   "note": "معلبات"
+  },
+  {
+   "id": "sanabel-d0032",
+   "customer_id": "sanabel-c037",
+   "date": "2026-06-11T20:30:17",
+   "amount_fils": 25600,
+   "note": "خضرة"
+  },
+  {
+   "id": "sanabel-d0033",
+   "customer_id": "sanabel-c034",
+   "date": "2026-06-11T21:45:10",
+   "amount_fils": 33900,
+   "note": "غاز"
+  },
+  {
+   "id": "sanabel-d0034",
+   "customer_id": "sanabel-c087",
+   "date": "2026-06-12T08:51:27",
+   "amount_fils": 31900,
+   "note": "خبز وحليب"
+  },
+  {
+   "id": "sanabel-d0035",
+   "customer_id": "sanabel-c005",
+   "date": "2026-06-12T16:10:53",
+   "amount_fils": 4800,
+   "note": "قرطاسية"
+  },
+  {
+   "id": "sanabel-d0036",
+   "customer_id": "sanabel-c046",
+   "date": "2026-06-13T16:24:46",
+   "amount_fils": 24650,
+   "note": "خبز وحليب"
+  },
+  {
+   "id": "sanabel-d0037",
+   "customer_id": "sanabel-c055",
+   "date": "2026-06-13T22:25:47",
+   "amount_fils": 32550,
+   "note": "قرطاسية"
+  },
+  {
+   "id": "sanabel-d0038",
+   "customer_id": "sanabel-c001",
+   "date": "2026-06-14T11:39:40",
+   "amount_fils": 22350,
+   "note": "معلبات"
+  },
+  {
+   "id": "sanabel-d0039",
+   "customer_id": "sanabel-c068",
+   "date": "2026-06-14T14:50:29",
+   "amount_fils": 18800,
+   "note": "دخان"
+  },
+  {
+   "id": "sanabel-d0040",
+   "customer_id": "sanabel-c114",
+   "date": "2026-06-14T21:01:35",
+   "amount_fils": 24800,
+   "note": "خضرة"
+  },
+  {
+   "id": "sanabel-d0041",
+   "customer_id": "sanabel-c120",
+   "date": "2026-06-14T21:21:56",
+   "amount_fils": 5000,
+   "note": "خضرة"
+  },
+  {
+   "id": "sanabel-d0042",
+   "customer_id": "sanabel-c117",
+   "date": "2026-06-14T22:03:35",
+   "amount_fils": 8600,
+   "note": "خضرة"
+  },
+  {
+   "id": "sanabel-d0043",
+   "customer_id": "sanabel-c028",
+   "date": "2026-06-14T22:09:13",
+   "amount_fils": 25300,
+   "note": "غاز"
+  },
+  {
+   "id": "sanabel-d0044",
+   "customer_id": "sanabel-c097",
+   "date": "2026-06-15T11:22:38",
+   "amount_fils": 15350,
+   "note": "منظفات"
+  },
+  {
+   "id": "sanabel-d0045",
+   "customer_id": "sanabel-c012",
+   "date": "2026-06-15T18:49:13",
+   "amount_fils": 27300,
+   "note": "معلبات"
+  },
+  {
+   "id": "sanabel-d0046",
+   "customer_id": "sanabel-c008",
+   "date": "2026-06-15T19:01:48",
+   "amount_fils": 22400,
+   "note": "منظفات"
+  },
+  {
+   "id": "sanabel-d0047",
+   "customer_id": "sanabel-c029",
+   "date": "2026-06-16T08:33:52",
+   "amount_fils": 32000,
+   "note": "أغراض"
+  },
+  {
+   "id": "sanabel-d0048",
+   "customer_id": "sanabel-c009",
+   "date": "2026-06-16T11:27:15",
+   "amount_fils": 30000,
+   "note": "خبز وحليب"
+  },
+  {
+   "id": "sanabel-d0049",
+   "customer_id": "sanabel-c017",
+   "date": "2026-06-16T22:50:30",
+   "amount_fils": 27450,
+   "note": "خضرة"
+  },
+  {
+   "id": "sanabel-d0050",
+   "customer_id": "sanabel-c087",
+   "date": "2026-06-17T16:10:09",
+   "amount_fils": 16400,
+   "note": "أغراض"
+  },
+  {
+   "id": "sanabel-d0051",
+   "customer_id": "sanabel-c021",
+   "date": "2026-06-17T19:18:10",
+   "amount_fils": 32150,
+   "note": "سكر ورز"
+  },
+  {
+   "id": "sanabel-d0052",
+   "customer_id": "sanabel-c023",
+   "date": "2026-06-18T09:33:19",
+   "amount_fils": 2000,
+   "note": "خبز وحليب"
+  },
+  {
+   "id": "sanabel-d0053",
+   "customer_id": "sanabel-c073",
+   "date": "2026-06-18T11:19:38",
+   "amount_fils": 19350,
+   "note": "أغراض"
+  },
+  {
+   "id": "sanabel-d0054",
+   "customer_id": "sanabel-c012",
+   "date": "2026-06-18T14:58:24",
+   "amount_fils": 8950,
+   "note": "سكر ورز"
+  },
+  {
+   "id": "sanabel-d0055",
+   "customer_id": "sanabel-c060",
+   "date": "2026-06-18T20:14:05",
+   "amount_fils": 5750,
+   "note": "غاز"
+  },
+  {
+   "id": "sanabel-d0056",
+   "customer_id": "sanabel-c098",
+   "date": "2026-06-19T22:52:49",
+   "amount_fils": 2000,
+   "note": "منظفات"
+  },
+  {
+   "id": "sanabel-d0057",
+   "customer_id": "sanabel-c064",
+   "date": "2026-06-20T16:00:52",
+   "amount_fils": 5200,
+   "note": "خبز وحليب"
+  },
+  {
+   "id": "sanabel-d0058",
+   "customer_id": "sanabel-c058",
+   "date": "2026-06-21T10:18:21",
+   "amount_fils": 9700,
+   "note": "خبز وحليب"
+  },
+  {
+   "id": "sanabel-d0059",
+   "customer_id": "sanabel-c088",
+   "date": "2026-06-21T12:13:14",
+   "amount_fils": 11000,
+   "note": "سكر ورز"
+  },
+  {
+   "id": "sanabel-d0060",
+   "customer_id": "sanabel-c008",
+   "date": "2026-06-21T12:51:45",
+   "amount_fils": 4450,
+   "note": "خبز وحليب"
+  },
+  {
+   "id": "sanabel-d0061",
+   "customer_id": "sanabel-c051",
+   "date": "2026-06-21T19:54:13",
+   "amount_fils": 30600,
+   "note": "دخان"
+  },
+  {
+   "id": "sanabel-d0062",
+   "customer_id": "sanabel-c102",
+   "date": "2026-06-21T21:35:03",
+   "amount_fils": 14100,
+   "note": "خبز وحليب"
+  },
+  {
+   "id": "sanabel-d0063",
+   "customer_id": "sanabel-c015",
+   "date": "2026-06-21T22:00:59",
+   "amount_fils": 33400,
+   "note": "خضرة"
+  },
+  {
+   "id": "sanabel-d0064",
+   "customer_id": "sanabel-c036",
+   "date": "2026-06-22T10:23:22",
+   "amount_fils": 6250,
+   "note": "دخان"
+  },
+  {
+   "id": "sanabel-d0065",
+   "customer_id": "sanabel-c022",
+   "date": "2026-06-22T13:35:57",
+   "amount_fils": 5000,
+   "note": "خبز وحليب"
+  },
+  {
+   "id": "sanabel-d0066",
+   "customer_id": "sanabel-c061",
+   "date": "2026-06-22T16:27:15",
+   "amount_fils": 10050,
+   "note": "أغراض"
+  },
+  {
+   "id": "sanabel-d0067",
+   "customer_id": "sanabel-c008",
+   "date": "2026-06-22T20:15:29",
+   "amount_fils": 29000,
+   "note": "منظفات"
+  },
+  {
+   "id": "sanabel-d0068",
+   "customer_id": "sanabel-c012",
+   "date": "2026-06-23T10:41:26",
+   "amount_fils": 8000,
+   "note": "معلبات"
+  },
+  {
+   "id": "sanabel-d0069",
+   "customer_id": "sanabel-c108",
+   "date": "2026-06-23T12:26:15",
+   "amount_fils": 8500,
+   "note": "معلبات"
+  },
+  {
+   "id": "sanabel-d0070",
+   "customer_id": "sanabel-c020",
+   "date": "2026-06-23T18:34:33",
+   "amount_fils": 33000,
+   "note": "سكر ورز"
+  },
+  {
+   "id": "sanabel-d0071",
+   "customer_id": "sanabel-c012",
+   "date": "2026-06-24T11:11:57",
+   "amount_fils": 19000,
+   "note": "أغراض"
+  },
+  {
+   "id": "sanabel-d0072",
+   "customer_id": "sanabel-c104",
+   "date": "2026-06-24T11:34:21",
+   "amount_fils": 29550,
+   "note": "منظفات"
+  },
+  {
+   "id": "sanabel-d0073",
+   "customer_id": "sanabel-c092",
+   "date": "2026-06-24T12:13:40",
+   "amount_fils": 11000,
+   "note": "قرطاسية"
+  },
+  {
+   "id": "sanabel-d0074",
+   "customer_id": "sanabel-c092",
+   "date": "2026-06-24T15:04:32",
+   "amount_fils": 6550,
+   "note": "معلبات"
+  },
+  {
+   "id": "sanabel-d0075",
+   "customer_id": "sanabel-c095",
+   "date": "2026-06-24T21:44:09",
+   "amount_fils": 8000,
+   "note": "قرطاسية"
+  },
+  {
+   "id": "sanabel-d0076",
+   "customer_id": "sanabel-c009",
+   "date": "2026-06-25T16:17:44",
+   "amount_fils": 7000,
+   "note": "منظفات"
+  },
+  {
+   "id": "sanabel-d0077",
+   "customer_id": "sanabel-c106",
+   "date": "2026-06-25T21:23:58",
+   "amount_fils": 15450,
+   "note": "قرطاسية"
+  },
+  {
+   "id": "sanabel-d0078",
+   "customer_id": "sanabel-c024",
+   "date": "2026-06-26T08:47:30",
+   "amount_fils": 11400,
+   "note": "سكر ورز"
+  },
+  {
+   "id": "sanabel-d0079",
+   "customer_id": "sanabel-c073",
+   "date": "2026-06-26T09:24:35",
+   "amount_fils": 4450,
+   "note": "سكر ورز"
+  },
+  {
+   "id": "sanabel-d0080",
+   "customer_id": "sanabel-c083",
+   "date": "2026-06-26T18:45:23",
+   "amount_fils": 12650,
+   "note": "دخان"
+  },
+  {
+   "id": "sanabel-d0081",
+   "customer_id": "sanabel-c047",
+   "date": "2026-06-26T20:10:01",
+   "amount_fils": 500,
+   "note": "منظفات"
+  },
+  {
+   "id": "sanabel-d0082",
+   "customer_id": "sanabel-c092",
+   "date": "2026-06-27T12:51:25",
+   "amount_fils": 12850,
+   "note": "حاجات البيت"
+  },
+  {
+   "id": "sanabel-d0083",
+   "customer_id": "sanabel-c103",
+   "date": "2026-06-27T17:33:20",
+   "amount_fils": 30000,
+   "note": "أغراض"
+  },
+  {
+   "id": "sanabel-d0084",
+   "customer_id": "sanabel-c074",
+   "date": "2026-06-28T12:44:08",
+   "amount_fils": 12000,
+   "note": "أغراض"
+  },
+  {
+   "id": "sanabel-d0085",
+   "customer_id": "sanabel-c069",
+   "date": "2026-06-29T08:50:07",
+   "amount_fils": 19950,
+   "note": "خضرة"
+  },
+  {
+   "id": "sanabel-d0086",
+   "customer_id": "sanabel-c037",
+   "date": "2026-06-29T09:02:07",
+   "amount_fils": 25000,
+   "note": "خبز وحليب"
+  },
+  {
+   "id": "sanabel-d0087",
+   "customer_id": "sanabel-c076",
+   "date": "2026-06-29T13:29:14",
+   "amount_fils": 6200,
+   "note": "خبز وحليب"
+  },
+  {
+   "id": "sanabel-d0088",
+   "customer_id": "sanabel-c084",
+   "date": "2026-06-29T21:51:09",
+   "amount_fils": 20050,
+   "note": "قرطاسية"
+  },
+  {
+   "id": "sanabel-d0089",
+   "customer_id": "sanabel-c041",
+   "date": "2026-06-30T13:04:02",
+   "amount_fils": 10600,
+   "note": "خبز وحليب"
+  },
+  {
+   "id": "sanabel-d0090",
+   "customer_id": "sanabel-c063",
+   "date": "2026-06-30T14:33:20",
+   "amount_fils": 25550,
+   "note": "خبز وحليب"
+  },
+  {
+   "id": "sanabel-d0091",
+   "customer_id": "sanabel-c006",
+   "date": "2026-06-30T18:59:59",
+   "amount_fils": 30200,
+   "note": "خبز وحليب"
+  },
+  {
+   "id": "sanabel-d0092",
+   "customer_id": "sanabel-c120",
+   "date": "2026-06-30T19:29:44",
+   "amount_fils": 14700,
+   "note": "غاز"
+  },
+  {
+   "id": "sanabel-d0093",
+   "customer_id": "sanabel-c076",
+   "date": "2026-06-30T20:05:50",
+   "amount_fils": 17450,
+   "note": "دخان"
+  },
+  {
+   "id": "sanabel-d0094",
+   "customer_id": "sanabel-c078",
+   "date": "2026-06-30T21:56:37",
+   "amount_fils": 13200,
+   "note": "دخان"
+  },
+  {
+   "id": "sanabel-d0095",
+   "customer_id": "sanabel-c024",
+   "date": "2026-06-30T22:24:58",
+   "amount_fils": 26250,
+   "note": "معلبات"
+  },
+  {
+   "id": "sanabel-d0096",
+   "customer_id": "sanabel-c032",
+   "date": "2026-07-01T12:40:19",
+   "amount_fils": 31000,
+   "note": "خبز وحليب"
+  },
+  {
+   "id": "sanabel-d0097",
+   "customer_id": "sanabel-c040",
+   "date": "2026-07-01T17:19:11",
+   "amount_fils": 27000,
+   "note": "منظفات"
+  },
+  {
+   "id": "sanabel-d0098",
+   "customer_id": "sanabel-c001",
+   "date": "2026-07-01T21:38:35",
+   "amount_fils": 20000,
+   "note": "منظفات"
+  },
+  {
+   "id": "sanabel-d0099",
+   "customer_id": "sanabel-c077",
+   "date": "2026-07-02T13:37:48",
+   "amount_fils": 8000,
+   "note": "غاز"
+  },
+  {
+   "id": "sanabel-d0100",
+   "customer_id": "sanabel-c034",
+   "date": "2026-07-02T13:43:16",
+   "amount_fils": 11700,
+   "note": "خبز وحليب"
+  },
+  {
+   "id": "sanabel-d0101",
+   "customer_id": "sanabel-c120",
+   "date": "2026-07-02T15:01:58",
+   "amount_fils": 3450,
+   "note": "معلبات"
+  },
+  {
+   "id": "sanabel-d0102",
+   "customer_id": "sanabel-c012",
+   "date": "2026-07-02T18:55:44",
+   "amount_fils": 11850,
+   "note": "حاجات البيت"
+  },
+  {
+   "id": "sanabel-d0103",
+   "customer_id": "sanabel-c012",
+   "date": "2026-07-02T20:23:40",
+   "amount_fils": 26300,
+   "note": "غاز"
+  },
+  {
+   "id": "sanabel-d0104",
+   "customer_id": "sanabel-c063",
+   "date": "2026-07-03T16:35:39",
+   "amount_fils": 21750,
+   "note": "حاجات البيت"
+  },
+  {
+   "id": "sanabel-d0105",
+   "customer_id": "sanabel-c083",
+   "date": "2026-07-03T16:58:29",
+   "amount_fils": 9950,
+   "note": "حاجات البيت"
+  },
+  {
+   "id": "sanabel-d0106",
+   "customer_id": "sanabel-c037",
+   "date": "2026-07-03T17:06:22",
+   "amount_fils": 21000,
+   "note": "غاز"
+  },
+  {
+   "id": "sanabel-d0107",
+   "customer_id": "sanabel-c046",
+   "date": "2026-07-03T22:07:15",
+   "amount_fils": 22000,
+   "note": "خضرة"
+  },
+  {
+   "id": "sanabel-d0108",
+   "customer_id": "sanabel-c064",
+   "date": "2026-07-04T09:03:37",
+   "amount_fils": 29000,
+   "note": "أغراض"
+  },
+  {
+   "id": "sanabel-d0109",
+   "customer_id": "sanabel-c092",
+   "date": "2026-07-04T12:54:12",
+   "amount_fils": 16800,
+   "note": "خبز وحليب"
+  },
+  {
+   "id": "sanabel-d0110",
+   "customer_id": "sanabel-c043",
+   "date": "2026-07-05T10:21:29",
+   "amount_fils": 15900,
+   "note": "غاز"
+  },
+  {
+   "id": "sanabel-d0111",
+   "customer_id": "sanabel-c063",
+   "date": "2026-07-06T13:43:21",
+   "amount_fils": 25950,
+   "note": "أغراض"
+  },
+  {
+   "id": "sanabel-d0112",
+   "customer_id": "sanabel-c064",
+   "date": "2026-07-06T14:06:32",
+   "amount_fils": 19000,
+   "note": "دخان"
+  },
+  {
+   "id": "sanabel-d0113",
+   "customer_id": "sanabel-c040",
+   "date": "2026-07-06T16:17:10",
+   "amount_fils": 17150,
+   "note": "خبز وحليب"
+  },
+  {
+   "id": "sanabel-d0114",
+   "customer_id": "sanabel-c077",
+   "date": "2026-07-06T18:52:57",
+   "amount_fils": 2000,
+   "note": "حاجات البيت"
+  },
+  {
+   "id": "sanabel-d0115",
+   "customer_id": "sanabel-c036",
+   "date": "2026-07-06T19:20:47",
+   "amount_fils": 11000,
+   "note": "خبز وحليب"
+  },
+  {
+   "id": "sanabel-d0116",
+   "customer_id": "sanabel-c045",
+   "date": "2026-07-06T22:05:00",
+   "amount_fils": 20000,
+   "note": "خضرة"
+  },
+  {
+   "id": "sanabel-d0117",
+   "customer_id": "sanabel-c043",
+   "date": "2026-07-07T13:19:57",
+   "amount_fils": 22500,
+   "note": "دخان"
+  },
+  {
+   "id": "sanabel-d0118",
+   "customer_id": "sanabel-c072",
+   "date": "2026-07-07T13:49:29",
+   "amount_fils": 32000,
+   "note": "أغراض"
+  },
+  {
+   "id": "sanabel-d0119",
+   "customer_id": "sanabel-c019",
+   "date": "2026-07-07T17:00:57",
+   "amount_fils": 2400,
+   "note": "غاز"
+  },
+  {
+   "id": "sanabel-d0120",
+   "customer_id": "sanabel-c117",
+   "date": "2026-07-07T17:31:56",
+   "amount_fils": 12800,
+   "note": "خضرة"
+  },
+  {
+   "id": "sanabel-d0121",
+   "customer_id": "sanabel-c027",
+   "date": "2026-07-08T08:03:25",
+   "amount_fils": 20000,
+   "note": "معلبات"
+  },
+  {
+   "id": "sanabel-d0122",
+   "customer_id": "sanabel-c070",
+   "date": "2026-07-08T08:28:53",
+   "amount_fils": 18000,
+   "note": "منظفات"
+  },
+  {
+   "id": "sanabel-d0123",
+   "customer_id": "sanabel-c001",
+   "date": "2026-07-08T22:04:24",
+   "amount_fils": 24150,
+   "note": "خبز وحليب"
+  },
+  {
+   "id": "sanabel-d0124",
+   "customer_id": "sanabel-c068",
+   "date": "2026-07-09T12:20:26",
+   "amount_fils": 22350,
+   "note": "خبز وحليب"
+  },
+  {
+   "id": "sanabel-d0125",
+   "customer_id": "sanabel-c019",
+   "date": "2026-07-09T16:49:40",
+   "amount_fils": 31550,
+   "note": "دخان"
+  },
+  {
+   "id": "sanabel-d0126",
+   "customer_id": "sanabel-c022",
+   "date": "2026-07-10T09:01:39",
+   "amount_fils": 12300,
+   "note": "معلبات"
+  },
+  {
+   "id": "sanabel-d0127",
+   "customer_id": "sanabel-c023",
+   "date": "2026-07-10T10:45:38",
+   "amount_fils": 22950,
+   "note": "سكر ورز"
+  },
+  {
+   "id": "sanabel-d0128",
+   "customer_id": "sanabel-c055",
+   "date": "2026-07-10T12:22:40",
+   "amount_fils": 1850,
+   "note": "غاز"
+  },
+  {
+   "id": "sanabel-d0129",
+   "customer_id": "sanabel-c011",
+   "date": "2026-07-11T10:47:01",
+   "amount_fils": 4300,
+   "note": "أغراض"
+  },
+  {
+   "id": "sanabel-d0130",
+   "customer_id": "sanabel-c067",
+   "date": "2026-07-11T13:02:09",
+   "amount_fils": 33650,
+   "note": "حاجات البيت"
+  },
+  {
+   "id": "sanabel-d0131",
+   "customer_id": "sanabel-c056",
+   "date": "2026-07-11T16:18:59",
+   "amount_fils": 16850,
+   "note": "دخان"
+  },
+  {
+   "id": "sanabel-d0132",
+   "customer_id": "sanabel-c071",
+   "date": "2026-07-11T17:02:32",
+   "amount_fils": 8000,
+   "note": "أغراض"
+  },
+  {
+   "id": "sanabel-d0133",
+   "customer_id": "sanabel-c022",
+   "date": "2026-07-11T18:06:24",
+   "amount_fils": 7600,
+   "note": "حاجات البيت"
+  },
+  {
+   "id": "sanabel-d0134",
+   "customer_id": "sanabel-c005",
+   "date": "2026-07-12T10:34:58",
+   "amount_fils": 2000,
+   "note": "قرطاسية"
+  },
+  {
+   "id": "sanabel-d0135",
+   "customer_id": "sanabel-c056",
+   "date": "2026-07-12T14:07:16",
+   "amount_fils": 5850,
+   "note": "خضرة"
+  },
+  {
+   "id": "sanabel-d0136",
+   "customer_id": "sanabel-c046",
+   "date": "2026-07-12T21:40:28",
+   "amount_fils": 2450,
+   "note": "حاجات البيت"
+  },
+  {
+   "id": "sanabel-d0137",
+   "customer_id": "sanabel-c094",
+   "date": "2026-07-13T10:39:09",
+   "amount_fils": 7750,
+   "note": "منظفات"
+  },
+  {
+   "id": "sanabel-d0138",
+   "customer_id": "sanabel-c015",
+   "date": "2026-07-13T11:15:50",
+   "amount_fils": 1350,
+   "note": "حاجات البيت"
+  },
+  {
+   "id": "sanabel-d0139",
+   "customer_id": "sanabel-c064",
+   "date": "2026-07-13T16:10:59",
+   "amount_fils": 18000,
+   "note": "خبز وحليب"
+  },
+  {
+   "id": "sanabel-d0140",
+   "customer_id": "sanabel-c047",
+   "date": "2026-07-13T16:11:32",
+   "amount_fils": 34050,
+   "note": "غاز"
+  },
+  {
+   "id": "sanabel-d0141",
+   "customer_id": "sanabel-c068",
+   "date": "2026-07-13T16:24:42",
+   "amount_fils": 9800,
+   "note": "معلبات"
+  },
+  {
+   "id": "sanabel-d0142",
+   "customer_id": "sanabel-c039",
+   "date": "2026-07-14T08:33:38",
+   "amount_fils": 26550,
+   "note": "قرطاسية"
+  },
+  {
+   "id": "sanabel-d0143",
+   "customer_id": "sanabel-c020",
+   "date": "2026-07-14T10:18:02",
+   "amount_fils": 27950,
+   "note": "خبز وحليب"
+  },
+  {
+   "id": "sanabel-d0144",
+   "customer_id": "sanabel-c065",
+   "date": "2026-07-14T12:51:02",
+   "amount_fils": 18000,
+   "note": "خضرة"
+  },
+  {
+   "id": "sanabel-d0145",
+   "customer_id": "sanabel-c037",
+   "date": "2026-07-14T13:49:50",
+   "amount_fils": 22000,
+   "note": "منظفات"
+  },
+  {
+   "id": "sanabel-d0146",
+   "customer_id": "sanabel-c120",
+   "date": "2026-07-15T09:39:12",
+   "amount_fils": 2000,
+   "note": "دخان"
+  },
+  {
+   "id": "sanabel-d0147",
+   "customer_id": "sanabel-c036",
+   "date": "2026-07-15T13:22:55",
+   "amount_fils": 26000,
+   "note": "خضرة"
+  },
+  {
+   "id": "sanabel-d0148",
+   "customer_id": "sanabel-c079",
+   "date": "2026-07-15T13:48:08",
+   "amount_fils": 27700,
+   "note": "أغراض"
+  },
+  {
+   "id": "sanabel-d0149",
+   "customer_id": "sanabel-c011",
+   "date": "2026-07-15T16:08:32",
+   "amount_fils": 4700,
+   "note": "سكر ورز"
+  },
+  {
+   "id": "sanabel-d0150",
+   "customer_id": "sanabel-c088",
+   "date": "2026-07-15T22:13:47",
+   "amount_fils": 6000,
+   "note": "قرطاسية"
+  },
+  {
+   "id": "sanabel-d0151",
+   "customer_id": "sanabel-c061",
+   "date": "2026-07-16T12:15:00",
+   "amount_fils": 34350,
+   "note": "سكر ورز"
+  },
+  {
+   "id": "sanabel-d0152",
+   "customer_id": "sanabel-c079",
+   "date": "2026-07-16T16:19:54",
+   "amount_fils": 25450,
+   "note": "خبز وحليب"
+  },
+  {
+   "id": "sanabel-d0153",
+   "customer_id": "sanabel-c098",
+   "date": "2026-07-16T21:24:47",
+   "amount_fils": 27000,
+   "note": "قرطاسية"
+  },
+  {
+   "id": "sanabel-d0154",
+   "customer_id": "sanabel-c090",
+   "date": "2026-07-19T09:34:19",
+   "amount_fils": 2650,
+   "note": "سكر ورز"
+  },
+  {
+   "id": "sanabel-d0155",
+   "customer_id": "sanabel-c004",
+   "date": "2026-07-19T09:40:12",
+   "amount_fils": 19600,
+   "note": "دخان"
+  },
+  {
+   "id": "sanabel-d0156",
+   "customer_id": "sanabel-c055",
+   "date": "2026-07-19T12:14:19",
+   "amount_fils": 5200,
+   "note": "دخان"
+  },
+  {
+   "id": "sanabel-d0157",
+   "customer_id": "sanabel-c084",
+   "date": "2026-07-19T18:26:55",
+   "amount_fils": 21000,
+   "note": "أغراض"
+  },
+  {
+   "id": "sanabel-d0158",
+   "customer_id": "sanabel-c060",
+   "date": "2026-07-19T19:36:52",
+   "amount_fils": 10000,
+   "note": "حاجات البيت"
+  },
+  {
+   "id": "sanabel-d0159",
+   "customer_id": "sanabel-c106",
+   "date": "2026-07-19T20:16:53",
+   "amount_fils": 6950,
+   "note": "خبز وحليب"
+  },
+  {
+   "id": "sanabel-d0160",
+   "customer_id": "sanabel-c050",
+   "date": "2026-07-20T18:10:34",
+   "amount_fils": 25200,
+   "note": "حاجات البيت"
+  },
+  {
+   "id": "sanabel-d0161",
+   "customer_id": "sanabel-c084",
+   "date": "2026-07-21T13:03:50",
+   "amount_fils": 16500,
+   "note": "قرطاسية"
+  },
+  {
+   "id": "sanabel-d0162",
+   "customer_id": "sanabel-c070",
+   "date": "2026-07-21T16:54:38",
+   "amount_fils": 6200,
+   "note": "أغراض"
+  },
+  {
+   "id": "sanabel-d0163",
+   "customer_id": "sanabel-c083",
+   "date": "2026-07-21T19:51:13",
+   "amount_fils": 28000,
+   "note": "دخان"
+  },
+  {
+   "id": "sanabel-d0164",
+   "customer_id": "sanabel-c067",
+   "date": "2026-07-21T20:07:53",
+   "amount_fils": 20600,
+   "note": "غاز"
+  },
+  {
+   "id": "sanabel-d0165",
+   "customer_id": "sanabel-c047",
+   "date": "2026-07-21T20:10:29",
+   "amount_fils": 31000,
+   "note": "خضرة"
+  },
+  {
+   "id": "sanabel-d0166",
+   "customer_id": "sanabel-c090",
+   "date": "2026-07-21T22:39:35",
+   "amount_fils": 10350,
+   "note": "خضرة"
+  },
+  {
+   "id": "sanabel-d0167",
+   "customer_id": "sanabel-c028",
+   "date": "2026-07-22T11:38:01",
+   "amount_fils": 22100,
+   "note": "خبز وحليب"
+  },
+  {
+   "id": "sanabel-d0168",
+   "customer_id": "sanabel-c062",
+   "date": "2026-07-22T20:09:48",
+   "amount_fils": 20450,
+   "note": "غاز"
+  },
+  {
+   "id": "sanabel-d0169",
+   "customer_id": "sanabel-c022",
+   "date": "2026-07-22T20:53:06",
+   "amount_fils": 31750,
+   "note": "غاز"
+  },
+  {
+   "id": "sanabel-d0170",
+   "customer_id": "sanabel-c060",
+   "date": "2026-07-22T21:20:47",
+   "amount_fils": 12000,
+   "note": "خبز وحليب"
+  },
+  {
+   "id": "sanabel-d0171",
+   "customer_id": "sanabel-c069",
+   "date": "2026-07-23T10:55:15",
+   "amount_fils": 31300,
+   "note": "سكر ورز"
+  },
+  {
+   "id": "sanabel-d0172",
+   "customer_id": "sanabel-c045",
+   "date": "2026-07-23T11:38:50",
+   "amount_fils": 1000,
+   "note": "معلبات"
+  },
+  {
+   "id": "sanabel-d0173",
+   "customer_id": "sanabel-c097",
+   "date": "2026-07-23T11:45:05",
+   "amount_fils": 2350,
+   "note": "خضرة"
+  },
+  {
+   "id": "sanabel-d0174",
+   "customer_id": "sanabel-c037",
+   "date": "2026-07-23T16:37:40",
+   "amount_fils": 20150,
+   "note": "غاز"
+  },
+  {
+   "id": "sanabel-d0175",
+   "customer_id": "sanabel-c108",
+   "date": "2026-07-23T18:50:03",
+   "amount_fils": 19000,
+   "note": "قرطاسية"
+  },
+  {
+   "id": "sanabel-d0176",
+   "customer_id": "sanabel-c015",
+   "date": "2026-07-24T11:02:13",
+   "amount_fils": 16000,
+   "note": "دخان"
+  },
+  {
+   "id": "sanabel-d0177",
+   "customer_id": "sanabel-c077",
+   "date": "2026-07-24T14:09:06",
+   "amount_fils": 30050,
+   "note": "قرطاسية"
+  },
+  {
+   "id": "sanabel-d0178",
+   "customer_id": "sanabel-c077",
+   "date": "2026-07-24T16:01:19",
+   "amount_fils": 24000,
+   "note": "حاجات البيت"
+  },
+  {
+   "id": "sanabel-d0179",
+   "customer_id": "sanabel-c068",
+   "date": "2026-07-24T18:59:09",
+   "amount_fils": 17150,
+   "note": "خضرة"
+  },
+  {
+   "id": "sanabel-d0180",
+   "customer_id": "sanabel-c078",
+   "date": "2026-07-24T19:38:52",
+   "amount_fils": 32050,
+   "note": "سكر ورز"
+  },
+  {
+   "id": "sanabel-d0181",
+   "customer_id": "sanabel-c041",
+   "date": "2026-07-25T08:24:00",
+   "amount_fils": 34000,
+   "note": "غاز"
+  },
+  {
+   "id": "sanabel-d0182",
+   "customer_id": "sanabel-c067",
+   "date": "2026-07-26T13:25:18",
+   "amount_fils": 7750,
+   "note": "خضرة"
+  },
+  {
+   "id": "sanabel-d0183",
+   "customer_id": "sanabel-c024",
+   "date": "2026-07-26T14:58:48",
+   "amount_fils": 22300,
+   "note": "قرطاسية"
+  },
+  {
+   "id": "sanabel-d0184",
+   "customer_id": "sanabel-c045",
+   "date": "2026-07-26T19:50:22",
+   "amount_fils": 27000,
+   "note": "حاجات البيت"
+  },
+  {
+   "id": "sanabel-d0185",
+   "customer_id": "sanabel-c004",
+   "date": "2026-07-26T20:02:15",
+   "amount_fils": 28200,
+   "note": "خبز وحليب"
+  },
+  {
+   "id": "sanabel-d0186",
+   "customer_id": "sanabel-c021",
+   "date": "2026-07-26T20:31:40",
+   "amount_fils": 19150,
+   "note": "سكر ورز"
+  },
+  {
+   "id": "sanabel-d0187",
+   "customer_id": "sanabel-c021",
+   "date": "2026-07-26T21:46:30",
+   "amount_fils": 16000,
+   "note": "دخان"
+  },
+  {
+   "id": "sanabel-d0188",
+   "customer_id": "sanabel-c084",
+   "date": "2026-07-28T09:38:00",
+   "amount_fils": 26700,
+   "note": "قرطاسية"
+  },
+  {
+   "id": "sanabel-d0189",
+   "customer_id": "sanabel-c039",
+   "date": "2026-07-28T13:10:25",
+   "amount_fils": 20000,
+   "note": "قرطاسية"
+  },
+  {
+   "id": "sanabel-d0190",
+   "customer_id": "sanabel-c020",
+   "date": "2026-07-28T13:32:24",
+   "amount_fils": 32000,
+   "note": "حاجات البيت"
+  },
+  {
+   "id": "sanabel-d0191",
+   "customer_id": "sanabel-c087",
+   "date": "2026-07-28T22:18:02",
+   "amount_fils": 24850,
+   "note": "حاجات البيت"
+  },
+  {
+   "id": "sanabel-d0192",
+   "customer_id": "sanabel-c087",
+   "date": "2026-07-29T09:53:27",
+   "amount_fils": 28000,
+   "note": "سكر ورز"
+  },
+  {
+   "id": "sanabel-d0193",
+   "customer_id": "sanabel-c012",
+   "date": "2026-07-29T10:12:33",
+   "amount_fils": 10050,
+   "note": "منظفات"
+  },
+  {
+   "id": "sanabel-d0194",
+   "customer_id": "sanabel-c055",
+   "date": "2026-07-29T10:50:12",
+   "amount_fils": 8650,
+   "note": "دخان"
+  },
+  {
+   "id": "sanabel-d0195",
+   "customer_id": "sanabel-c017",
+   "date": "2026-07-29T14:40:00",
+   "amount_fils": 15000,
+   "note": "قرطاسية"
+  },
+  {
+   "id": "sanabel-d0196",
+   "customer_id": "sanabel-c050",
+   "date": "2026-07-29T16:50:45",
+   "amount_fils": 33550,
+   "note": "دخان"
+  },
+  {
+   "id": "sanabel-d0197",
+   "customer_id": "sanabel-c022",
+   "date": "2026-07-29T17:30:06",
+   "amount_fils": 16900,
+   "note": "خضرة"
+  },
+  {
+   "id": "sanabel-d0198",
+   "customer_id": "sanabel-c090",
+   "date": "2026-07-29T20:33:39",
+   "amount_fils": 19600,
+   "note": "خبز وحليب"
+  },
+  {
+   "id": "sanabel-d0199",
+   "customer_id": "sanabel-c046",
+   "date": "2026-07-30T10:11:52",
+   "amount_fils": 9250,
+   "note": "قرطاسية"
+  },
+  {
+   "id": "sanabel-d0200",
+   "customer_id": "sanabel-c076",
+   "date": "2026-07-30T14:07:32",
+   "amount_fils": 28250,
+   "note": "خبز وحليب"
+  },
+  {
+   "id": "sanabel-d0201",
+   "customer_id": "sanabel-c015",
+   "date": "2026-07-30T18:50:20",
+   "amount_fils": 6650,
+   "note": "حاجات البيت"
+  },
+  {
+   "id": "sanabel-d0202",
+   "customer_id": "sanabel-c103",
+   "date": "2026-07-30T19:35:26",
+   "amount_fils": 32650,
+   "note": "خبز وحليب"
+  },
+  {
+   "id": "sanabel-d0203",
+   "customer_id": "sanabel-c024",
+   "date": "2026-07-31T13:40:57",
+   "amount_fils": 23250,
+   "note": "أغراض"
+  },
+  {
+   "id": "sanabel-d0204",
+   "customer_id": "sanabel-c011",
+   "date": "2026-07-31T16:35:05",
+   "amount_fils": 32000,
+   "note": "غاز"
+  },
+  {
+   "id": "sanabel-d0205",
+   "customer_id": "sanabel-c068",
+   "date": "2026-07-31T19:04:54",
+   "amount_fils": 15550,
+   "note": "معلبات"
+  },
+  {
+   "id": "sanabel-d0206",
+   "customer_id": "sanabel-c040",
+   "date": "2026-07-31T19:58:12",
+   "amount_fils": 11000,
+   "note": "حاجات البيت"
+  },
+  {
+   "id": "sanabel-d0207",
+   "customer_id": "sanabel-c072",
+   "date": "2026-07-31T21:00:06",
+   "amount_fils": 24750,
+   "note": "غاز"
+  },
+  {
+   "id": "sanabel-d0208",
+   "customer_id": "sanabel-c041",
+   "date": "2026-08-01T10:23:36",
+   "amount_fils": 30700,
+   "note": "أغراض"
+  },
+  {
+   "id": "sanabel-d0209",
+   "customer_id": "sanabel-c090",
+   "date": "2026-08-01T11:30:51",
+   "amount_fils": 30950,
+   "note": "حاجات البيت"
+  },
+  {
+   "id": "sanabel-d0210",
+   "customer_id": "sanabel-c103",
+   "date": "2026-08-01T12:12:40",
+   "amount_fils": 4000,
+   "note": "منظفات"
+  },
+  {
+   "id": "sanabel-d0211",
+   "customer_id": "sanabel-c023",
+   "date": "2026-08-01T19:03:54",
+   "amount_fils": 30000,
+   "note": "منظفات"
+  },
+  {
+   "id": "sanabel-d0212",
+   "customer_id": "sanabel-c004",
+   "date": "2026-08-02T09:04:42",
+   "amount_fils": 33800,
+   "note": "معلبات"
+  },
+  {
+   "id": "sanabel-d0213",
+   "customer_id": "sanabel-c067",
+   "date": "2026-08-02T20:01:40",
+   "amount_fils": 4000,
+   "note": "حاجات البيت"
+  },
+  {
+   "id": "sanabel-d0214",
+   "customer_id": "sanabel-c023",
+   "date": "2026-08-02T22:56:03",
+   "amount_fils": 30700,
+   "note": "سكر ورز"
+  },
+  {
+   "id": "sanabel-d0215",
+   "customer_id": "sanabel-c074",
+   "date": "2026-08-03T10:30:09",
+   "amount_fils": 16850,
+   "note": "سكر ورز"
+  },
+  {
+   "id": "sanabel-d0216",
+   "customer_id": "sanabel-c100",
+   "date": "2026-08-03T11:57:12",
+   "amount_fils": 27450,
+   "note": "منظفات"
+  },
+  {
+   "id": "sanabel-d0217",
+   "customer_id": "sanabel-c020",
+   "date": "2026-08-03T12:46:38",
+   "amount_fils": 27000,
+   "note": "خضرة"
+  },
+  {
+   "id": "sanabel-d0218",
+   "customer_id": "sanabel-c079",
+   "date": "2026-08-04T09:21:05",
+   "amount_fils": 29000,
+   "note": "قرطاسية"
+  },
+  {
+   "id": "sanabel-d0219",
+   "customer_id": "sanabel-c078",
+   "date": "2026-08-04T17:19:06",
+   "amount_fils": 11000,
+   "note": "خبز وحليب"
+  },
+  {
+   "id": "sanabel-d0220",
+   "customer_id": "sanabel-c106",
+   "date": "2026-08-04T18:58:27",
+   "amount_fils": 19100,
+   "note": "دخان"
+  },
+  {
+   "id": "sanabel-d0221",
+   "customer_id": "sanabel-c030",
+   "date": "2026-08-05T11:17:05",
+   "amount_fils": 9550,
+   "note": "سكر ورز"
+  },
+  {
+   "id": "sanabel-d0222",
+   "customer_id": "sanabel-c115",
+   "date": "2026-08-05T11:32:35",
+   "amount_fils": 27000,
+   "note": "حاجات البيت"
+  },
+  {
+   "id": "sanabel-d0223",
+   "customer_id": "sanabel-c011",
+   "date": "2026-08-05T22:14:21",
+   "amount_fils": 30150,
+   "note": "خضرة"
+  },
+  {
+   "id": "sanabel-d0224",
+   "customer_id": "sanabel-c005",
+   "date": "2026-08-06T08:07:33",
+   "amount_fils": 24000,
+   "note": "غاز"
+  },
+  {
+   "id": "sanabel-d0225",
+   "customer_id": "sanabel-c120",
+   "date": "2026-08-06T09:29:02",
+   "amount_fils": 34650,
+   "note": "خضرة"
+  },
+  {
+   "id": "sanabel-d0226",
+   "customer_id": "sanabel-c090",
+   "date": "2026-08-06T11:15:06",
+   "amount_fils": 18950,
+   "note": "قرطاسية"
+  },
+  {
+   "id": "sanabel-d0227",
+   "customer_id": "sanabel-c016",
+   "date": "2026-08-06T12:36:50",
+   "amount_fils": 31650,
+   "note": "خبز وحليب"
+  },
+  {
+   "id": "sanabel-d0228",
+   "customer_id": "sanabel-c022",
+   "date": "2026-08-06T12:51:28",
+   "amount_fils": 28850,
+   "note": "خضرة"
+  },
+  {
+   "id": "sanabel-d0229",
+   "customer_id": "sanabel-c064",
+   "date": "2026-08-06T20:57:15",
+   "amount_fils": 14800,
+   "note": "أغراض"
+  },
+  {
+   "id": "sanabel-d0230",
+   "customer_id": "sanabel-c079",
+   "date": "2026-08-07T17:25:04",
+   "amount_fils": 3750,
+   "note": "معلبات"
+  },
+  {
+   "id": "sanabel-d0231",
+   "customer_id": "sanabel-c034",
+   "date": "2026-08-08T15:17:29",
+   "amount_fils": 1000,
+   "note": "حاجات البيت"
+  },
+  {
+   "id": "sanabel-d0232",
+   "customer_id": "sanabel-c006",
+   "date": "2026-08-08T20:49:40",
+   "amount_fils": 28500,
+   "note": "أغراض"
+  },
+  {
+   "id": "sanabel-d0233",
+   "customer_id": "sanabel-c080",
+   "date": "2026-08-09T11:37:25",
+   "amount_fils": 22000,
+   "note": "معلبات"
+  },
+  {
+   "id": "sanabel-d0234",
+   "customer_id": "sanabel-c030",
+   "date": "2026-08-09T11:47:44",
+   "amount_fils": 16950,
+   "note": "خبز وحليب"
+  },
+  {
+   "id": "sanabel-d0235",
+   "customer_id": "sanabel-c052",
+   "date": "2026-08-09T15:18:05",
+   "amount_fils": 24400,
+   "note": "سكر ورز"
+  },
+  {
+   "id": "sanabel-d0236",
+   "customer_id": "sanabel-c036",
+   "date": "2026-08-09T16:40:57",
+   "amount_fils": 15100,
+   "note": "حاجات البيت"
+  },
+  {
+   "id": "sanabel-d0237",
+   "customer_id": "sanabel-c046",
+   "date": "2026-08-10T14:43:06",
+   "amount_fils": 8500,
+   "note": "سكر ورز"
+  },
+  {
+   "id": "sanabel-d0238",
+   "customer_id": "sanabel-c001",
+   "date": "2026-08-10T15:33:59",
+   "amount_fils": 26350,
+   "note": "خضرة"
+  },
+  {
+   "id": "sanabel-d0239",
+   "customer_id": "sanabel-c103",
+   "date": "2026-08-10T19:09:37",
+   "amount_fils": 25450,
+   "note": "خضرة"
+  },
+  {
+   "id": "sanabel-d0240",
+   "customer_id": "sanabel-c055",
+   "date": "2026-08-11T08:17:55",
+   "amount_fils": 3300,
+   "note": "سكر ورز"
+  },
+  {
+   "id": "sanabel-d0241",
+   "customer_id": "sanabel-c084",
+   "date": "2026-08-11T10:17:14",
+   "amount_fils": 25750,
+   "note": "قرطاسية"
+  },
+  {
+   "id": "sanabel-d0242",
+   "customer_id": "sanabel-c008",
+   "date": "2026-08-11T13:35:31",
+   "amount_fils": 3500,
+   "note": "دخان"
+  },
+  {
+   "id": "sanabel-d0243",
+   "customer_id": "sanabel-c033",
+   "date": "2026-08-11T15:56:28",
+   "amount_fils": 25000,
+   "note": "معلبات"
+  },
+  {
+   "id": "sanabel-d0244",
+   "customer_id": "sanabel-c074",
+   "date": "2026-08-11T19:33:20",
+   "amount_fils": 29000,
+   "note": "منظفات"
+  },
+  {
+   "id": "sanabel-d0245",
+   "customer_id": "sanabel-c053",
+   "date": "2026-08-11T19:54:33",
+   "amount_fils": 31450,
+   "note": "منظفات"
+  },
+  {
+   "id": "sanabel-d0246",
+   "customer_id": "sanabel-c075",
+   "date": "2026-08-11T20:24:13",
+   "amount_fils": 15000,
+   "note": "خضرة"
+  },
+  {
+   "id": "sanabel-d0247",
+   "customer_id": "sanabel-c036",
+   "date": "2026-08-11T22:42:11",
+   "amount_fils": 27800,
+   "note": "سكر ورز"
+  },
+  {
+   "id": "sanabel-d0248",
+   "customer_id": "sanabel-c114",
+   "date": "2026-08-12T10:05:36",
+   "amount_fils": 17000,
+   "note": "منظفات"
+  },
+  {
+   "id": "sanabel-d0249",
+   "customer_id": "sanabel-c120",
+   "date": "2026-08-12T15:00:36",
+   "amount_fils": 7000,
+   "note": "قرطاسية"
+  },
+  {
+   "id": "sanabel-d0250",
+   "customer_id": "sanabel-c105",
+   "date": "2026-08-12T16:06:16",
+   "amount_fils": 25500,
+   "note": "خبز وحليب"
+  },
+  {
+   "id": "sanabel-d0251",
+   "customer_id": "sanabel-c079",
+   "date": "2026-08-12T18:35:18",
+   "amount_fils": 18750,
+   "note": "حاجات البيت"
+  },
+  {
+   "id": "sanabel-d0252",
+   "customer_id": "sanabel-c041",
+   "date": "2026-08-13T14:38:10",
+   "amount_fils": 30500,
+   "note": "قرطاسية"
+  },
+  {
+   "id": "sanabel-d0253",
+   "customer_id": "sanabel-c079",
+   "date": "2026-08-13T21:31:19",
+   "amount_fils": 29050,
+   "note": "منظفات"
+  },
+  {
+   "id": "sanabel-d0254",
+   "customer_id": "sanabel-c045",
+   "date": "2026-08-13T22:31:10",
+   "amount_fils": 10850,
+   "note": "خبز وحليب"
+  },
+  {
+   "id": "sanabel-d0255",
+   "customer_id": "sanabel-c105",
+   "date": "2026-08-14T10:46:47",
+   "amount_fils": 18750,
+   "note": "سكر ورز"
+  },
+  {
+   "id": "sanabel-d0256",
+   "customer_id": "sanabel-c114",
+   "date": "2026-08-15T08:10:45",
+   "amount_fils": 16200,
+   "note": "خبز وحليب"
+  },
+  {
+   "id": "sanabel-d0257",
+   "customer_id": "sanabel-c069",
+   "date": "2026-08-15T15:50:08",
+   "amount_fils": 6700,
+   "note": "قرطاسية"
+  },
+  {
+   "id": "sanabel-d0258",
+   "customer_id": "sanabel-c092",
+   "date": "2026-08-15T15:56:17",
+   "amount_fils": 27350,
+   "note": "سكر ورز"
+  },
+  {
+   "id": "sanabel-d0259",
+   "customer_id": "sanabel-c076",
+   "date": "2026-08-16T09:42:42",
+   "amount_fils": 8050,
+   "note": "دخان"
+  },
+  {
+   "id": "sanabel-d0260",
+   "customer_id": "sanabel-c024",
+   "date": "2026-08-16T11:14:59",
+   "amount_fils": 34000,
+   "note": "دخان"
+  },
+  {
+   "id": "sanabel-d0261",
+   "customer_id": "sanabel-c051",
+   "date": "2026-08-16T16:09:48",
+   "amount_fils": 29050,
+   "note": "قرطاسية"
+  },
+  {
+   "id": "sanabel-d0262",
+   "customer_id": "sanabel-c009",
+   "date": "2026-08-16T22:19:46",
+   "amount_fils": 6250,
+   "note": "منظفات"
+  },
+  {
+   "id": "sanabel-d0263",
+   "customer_id": "sanabel-c019",
+   "date": "2026-08-17T22:41:56",
+   "amount_fils": 34950,
+   "note": "معلبات"
+  },
+  {
+   "id": "sanabel-d0264",
+   "customer_id": "sanabel-c075",
+   "date": "2026-08-18T09:19:43",
+   "amount_fils": 29000,
+   "note": "معلبات"
+  },
+  {
+   "id": "sanabel-d0265",
+   "customer_id": "sanabel-c039",
+   "date": "2026-08-18T12:24:15",
+   "amount_fils": 32000,
+   "note": "خبز وحليب"
+  },
+  {
+   "id": "sanabel-d0266",
+   "customer_id": "sanabel-c009",
+   "date": "2026-08-18T13:02:50",
+   "amount_fils": 7750,
+   "note": "أغراض"
+  },
+  {
+   "id": "sanabel-d0267",
+   "customer_id": "sanabel-c027",
+   "date": "2026-08-18T17:42:37",
+   "amount_fils": 29150,
+   "note": "حاجات البيت"
+  },
+  {
+   "id": "sanabel-d0268",
+   "customer_id": "sanabel-c077",
+   "date": "2026-08-19T17:08:28",
+   "amount_fils": 30000,
+   "note": "معلبات"
+  },
+  {
+   "id": "sanabel-d0269",
+   "customer_id": "sanabel-c021",
+   "date": "2026-08-20T08:03:43",
+   "amount_fils": 3500,
+   "note": "قرطاسية"
+  },
+  {
+   "id": "sanabel-d0270",
+   "customer_id": "sanabel-c043",
+   "date": "2026-08-20T10:10:39",
+   "amount_fils": 3750,
+   "note": "سكر ورز"
+  },
+  {
+   "id": "sanabel-d0271",
+   "customer_id": "sanabel-c072",
+   "date": "2026-08-20T22:16:40",
+   "amount_fils": 29300,
+   "note": "أغراض"
+  },
+  {
+   "id": "sanabel-d0272",
+   "customer_id": "sanabel-c029",
+   "date": "2026-08-21T14:48:36",
+   "amount_fils": 35000,
+   "note": "منظفات"
+  },
+  {
+   "id": "sanabel-d0273",
+   "customer_id": "sanabel-c008",
+   "date": "2026-08-21T16:54:44",
+   "amount_fils": 5000,
+   "note": "خبز وحليب"
+  },
+  {
+   "id": "sanabel-d0274",
+   "customer_id": "sanabel-c034",
+   "date": "2026-08-21T21:21:17",
+   "amount_fils": 5750,
+   "note": "خضرة"
+  },
+  {
+   "id": "sanabel-d0275",
+   "customer_id": "sanabel-c050",
+   "date": "2026-08-22T08:12:52",
+   "amount_fils": 33250,
+   "note": "معلبات"
+  },
+  {
+   "id": "sanabel-d0276",
+   "customer_id": "sanabel-c020",
+   "date": "2026-08-23T10:01:14",
+   "amount_fils": 32300,
+   "note": "خضرة"
+  },
+  {
+   "id": "sanabel-d0277",
+   "customer_id": "sanabel-c115",
+   "date": "2026-08-23T12:25:18",
+   "amount_fils": 4300,
+   "note": "معلبات"
+  },
+  {
+   "id": "sanabel-d0278",
+   "customer_id": "sanabel-c108",
+   "date": "2026-08-23T14:32:41",
+   "amount_fils": 1000,
+   "note": "حاجات البيت"
+  },
+  {
+   "id": "sanabel-d0279",
+   "customer_id": "sanabel-c016",
+   "date": "2026-08-23T18:40:08",
+   "amount_fils": 13450,
+   "note": "قرطاسية"
+  },
+  {
+   "id": "sanabel-d0280",
+   "customer_id": "sanabel-c022",
+   "date": "2026-08-23T19:07:57",
+   "amount_fils": 33900,
+   "note": "دخان"
+  },
+  {
+   "id": "sanabel-d0281",
+   "customer_id": "sanabel-c114",
+   "date": "2026-08-24T10:23:34",
+   "amount_fils": 15850,
+   "note": "غاز"
+  },
+  {
+   "id": "sanabel-d0282",
+   "customer_id": "sanabel-c010",
+   "date": "2026-08-24T11:00:42",
+   "amount_fils": 22400,
+   "note": "خضرة"
+  },
+  {
+   "id": "sanabel-d0283",
+   "customer_id": "sanabel-c050",
+   "date": "2026-08-24T20:37:43",
+   "amount_fils": 28000,
+   "note": "حاجات البيت"
+  },
+  {
+   "id": "sanabel-d0284",
+   "customer_id": "sanabel-c074",
+   "date": "2026-08-24T21:43:44",
+   "amount_fils": 13650,
+   "note": "سكر ورز"
+  },
+  {
+   "id": "sanabel-d0285",
+   "customer_id": "sanabel-c053",
+   "date": "2026-08-24T22:13:49",
+   "amount_fils": 9400,
+   "note": "معلبات"
+  },
+  {
+   "id": "sanabel-d0286",
+   "customer_id": "sanabel-c052",
+   "date": "2026-08-25T10:02:44",
+   "amount_fils": 16600,
+   "note": "غاز"
+  },
+  {
+   "id": "sanabel-d0287",
+   "customer_id": "sanabel-c010",
+   "date": "2026-08-25T13:44:49",
+   "amount_fils": 14400,
+   "note": "قرطاسية"
+  },
+  {
+   "id": "sanabel-d0288",
+   "customer_id": "sanabel-c001",
+   "date": "2026-08-25T16:05:35",
+   "amount_fils": 29550,
+   "note": "أغراض"
+  },
+  {
+   "id": "sanabel-d0289",
+   "customer_id": "sanabel-c046",
+   "date": "2026-08-25T21:41:25",
+   "amount_fils": 13400,
+   "note": "خبز وحليب"
+  },
+  {
+   "id": "sanabel-d0290",
+   "customer_id": "sanabel-c117",
+   "date": "2026-08-27T19:03:46",
+   "amount_fils": 33850,
+   "note": "غاز"
+  },
+  {
+   "id": "sanabel-d0291",
+   "customer_id": "sanabel-c092",
+   "date": "2026-08-27T20:43:47",
+   "amount_fils": 22150,
+   "note": "دخان"
+  },
+  {
+   "id": "sanabel-d0292",
+   "customer_id": "sanabel-c009",
+   "date": "2026-08-27T21:14:49",
+   "amount_fils": 25000,
+   "note": "دخان"
+  },
+  {
+   "id": "sanabel-d0293",
+   "customer_id": "sanabel-c060",
+   "date": "2026-08-28T11:03:56",
+   "amount_fils": 3800,
+   "note": "معلبات"
+  },
+  {
+   "id": "sanabel-d0294",
+   "customer_id": "sanabel-c056",
+   "date": "2026-08-28T11:53:14",
+   "amount_fils": 31200,
+   "note": "معلبات"
+  },
+  {
+   "id": "sanabel-d0295",
+   "customer_id": "sanabel-c065",
+   "date": "2026-08-28T13:55:19",
+   "amount_fils": 21500,
+   "note": "سكر ورز"
+  },
+  {
+   "id": "sanabel-d0296",
+   "customer_id": "sanabel-c015",
+   "date": "2026-08-28T16:57:12",
+   "amount_fils": 34700,
+   "note": "سكر ورز"
+  },
+  {
+   "id": "sanabel-d0297",
+   "customer_id": "sanabel-c029",
+   "date": "2026-08-28T19:55:26",
+   "amount_fils": 3550,
+   "note": "غاز"
+  },
+  {
+   "id": "sanabel-d0298",
+   "customer_id": "sanabel-c001",
+   "date": "2026-08-29T08:02:16",
+   "amount_fils": 31900,
+   "note": "أغراض"
+  },
+  {
+   "id": "sanabel-d0299",
+   "customer_id": "sanabel-c030",
+   "date": "2026-08-30T09:33:27",
+   "amount_fils": 32750,
+   "note": "معلبات"
+  },
+  {
+   "id": "sanabel-d0300",
+   "customer_id": "sanabel-c032",
+   "date": "2026-08-30T11:07:33",
+   "amount_fils": 17750,
+   "note": "قرطاسية"
+  },
+  {
+   "id": "sanabel-d0301",
+   "customer_id": "sanabel-c030",
+   "date": "2026-08-30T11:38:01",
+   "amount_fils": 23000,
+   "note": "قرطاسية"
+  },
+  {
+   "id": "sanabel-d0302",
+   "customer_id": "sanabel-c095",
+   "date": "2026-08-30T18:01:30",
+   "amount_fils": 33400,
+   "note": "خضرة"
+  },
+  {
+   "id": "sanabel-d0303",
+   "customer_id": "sanabel-c019",
+   "date": "2026-08-31T12:35:48",
+   "amount_fils": 25200,
+   "note": "منظفات"
+  },
+  {
+   "id": "sanabel-d0304",
+   "customer_id": "sanabel-c004",
+   "date": "2026-08-31T12:55:35",
+   "amount_fils": 13500,
+   "note": "قرطاسية"
+  },
+  {
+   "id": "sanabel-d0305",
+   "customer_id": "sanabel-c040",
+   "date": "2026-08-31T19:40:09",
+   "amount_fils": 21600,
+   "note": "دخان"
+  },
+  {
+   "id": "sanabel-d0306",
+   "customer_id": "sanabel-c105",
+   "date": "2026-09-01T08:19:48",
+   "amount_fils": 3100,
+   "note": "خبز وحليب"
+  },
+  {
+   "id": "sanabel-d0307",
+   "customer_id": "sanabel-c106",
+   "date": "2026-09-01T13:19:11",
+   "amount_fils": 22150,
+   "note": "معلبات"
+  },
+  {
+   "id": "sanabel-d0308",
+   "customer_id": "sanabel-c075",
+   "date": "2026-09-02T09:25:09",
+   "amount_fils": 7050,
+   "note": "غاز"
+  },
+  {
+   "id": "sanabel-d0309",
+   "customer_id": "sanabel-c067",
+   "date": "2026-09-02T10:38:34",
+   "amount_fils": 33000,
+   "note": "حاجات البيت"
+  },
+  {
+   "id": "sanabel-d0310",
+   "customer_id": "sanabel-c047",
+   "date": "2026-09-02T12:06:39",
+   "amount_fils": 1850,
+   "note": "قرطاسية"
+  },
+  {
+   "id": "sanabel-d0311",
+   "customer_id": "sanabel-c088",
+   "date": "2026-09-03T08:20:10",
+   "amount_fils": 3750,
+   "note": "حاجات البيت"
+  },
+  {
+   "id": "sanabel-d0312",
+   "customer_id": "sanabel-c105",
+   "date": "2026-09-03T17:15:38",
+   "amount_fils": 20550,
+   "note": "سكر ورز"
+  },
+  {
+   "id": "sanabel-d0313",
+   "customer_id": "sanabel-c034",
+   "date": "2026-09-03T22:35:01",
+   "amount_fils": 25300,
+   "note": "دخان"
+  },
+  {
+   "id": "sanabel-d0314",
+   "customer_id": "sanabel-c090",
+   "date": "2026-09-05T08:16:09",
+   "amount_fils": 4900,
+   "note": "أغراض"
+  },
+  {
+   "id": "sanabel-d0315",
+   "customer_id": "sanabel-c077",
+   "date": "2026-09-05T11:38:31",
+   "amount_fils": 11000,
+   "note": "دخان"
+  },
+  {
+   "id": "sanabel-d0316",
+   "customer_id": "sanabel-c108",
+   "date": "2026-09-05T15:39:44",
+   "amount_fils": 3900,
+   "note": "منظفات"
+  },
+  {
+   "id": "sanabel-d0317",
+   "customer_id": "sanabel-c028",
+   "date": "2026-09-05T20:45:15",
+   "amount_fils": 18000,
+   "note": "أغراض"
+  },
+  {
+   "id": "sanabel-d0318",
+   "customer_id": "sanabel-c023",
+   "date": "2026-09-06T12:26:37",
+   "amount_fils": 28800,
+   "note": "أغراض"
+  },
+  {
+   "id": "sanabel-d0319",
+   "customer_id": "sanabel-c023",
+   "date": "2026-09-06T13:37:30",
+   "amount_fils": 24000,
+   "note": "أغراض"
+  },
+  {
+   "id": "sanabel-d0320",
+   "customer_id": "sanabel-c102",
+   "date": "2026-09-07T10:24:53",
+   "amount_fils": 32450,
+   "note": "دخان"
+  },
+  {
+   "id": "sanabel-d0321",
+   "customer_id": "sanabel-c004",
+   "date": "2026-09-07T11:08:05",
+   "amount_fils": 23350,
+   "note": "سكر ورز"
+  },
+  {
+   "id": "sanabel-d0322",
+   "customer_id": "sanabel-c092",
+   "date": "2026-09-07T11:12:02",
+   "amount_fils": 2300,
+   "note": "معلبات"
+  },
+  {
+   "id": "sanabel-d0323",
+   "customer_id": "sanabel-c041",
+   "date": "2026-09-08T09:17:02",
+   "amount_fils": 19000,
+   "note": "قرطاسية"
+  },
+  {
+   "id": "sanabel-d0324",
+   "customer_id": "sanabel-c011",
+   "date": "2026-09-08T18:19:45",
+   "amount_fils": 4350,
+   "note": "منظفات"
+  },
+  {
+   "id": "sanabel-d0325",
+   "customer_id": "sanabel-c074",
+   "date": "2026-09-08T18:50:06",
+   "amount_fils": 1400,
+   "note": "خضرة"
+  },
+  {
+   "id": "sanabel-d0326",
+   "customer_id": "sanabel-c103",
+   "date": "2026-09-08T19:06:38",
+   "amount_fils": 27550,
+   "note": "دخان"
+  },
+  {
+   "id": "sanabel-d0327",
+   "customer_id": "sanabel-c079",
+   "date": "2026-09-08T19:16:32",
+   "amount_fils": 3900,
+   "note": "خضرة"
+  },
+  {
+   "id": "sanabel-d0328",
+   "customer_id": "sanabel-c002",
+   "date": "2026-09-08T19:51:49",
+   "amount_fils": 15750,
+   "note": "قرطاسية"
+  },
+  {
+   "id": "sanabel-d0329",
+   "customer_id": "sanabel-c061",
+   "date": "2026-09-09T18:55:16",
+   "amount_fils": 7800,
+   "note": "منظفات"
+  },
+  {
+   "id": "sanabel-d0330",
+   "customer_id": "sanabel-c033",
+   "date": "2026-09-09T19:56:31",
+   "amount_fils": 8000,
+   "note": "أغراض"
+  },
+  {
+   "id": "sanabel-d0331",
+   "customer_id": "sanabel-c094",
+   "date": "2026-09-10T14:53:16",
+   "amount_fils": 28950,
+   "note": "قرطاسية"
+  },
+  {
+   "id": "sanabel-d0332",
+   "customer_id": "sanabel-c009",
+   "date": "2026-09-10T17:33:54",
+   "amount_fils": 24500,
+   "note": "غاز"
+  },
+  {
+   "id": "sanabel-d0333",
+   "customer_id": "sanabel-c077",
+   "date": "2026-09-12T11:51:38",
+   "amount_fils": 28000,
+   "note": "أغراض"
+  },
+  {
+   "id": "sanabel-d0334",
+   "customer_id": "sanabel-c098",
+   "date": "2026-09-12T22:13:19",
+   "amount_fils": 34250,
+   "note": "حاجات البيت"
+  },
+  {
+   "id": "sanabel-d0335",
+   "customer_id": "sanabel-c117",
+   "date": "2026-09-14T08:13:23",
+   "amount_fils": 35000,
+   "note": "غاز"
+  },
+  {
+   "id": "sanabel-d0336",
+   "customer_id": "sanabel-c097",
+   "date": "2026-09-14T15:26:29",
+   "amount_fils": 26150,
+   "note": "منظفات"
+  },
+  {
+   "id": "sanabel-d0337",
+   "customer_id": "sanabel-c075",
+   "date": "2026-09-14T15:29:49",
+   "amount_fils": 700,
+   "note": "غاز"
+  },
+  {
+   "id": "sanabel-d0338",
+   "customer_id": "sanabel-c028",
+   "date": "2026-09-14T21:16:42",
+   "amount_fils": 2700,
+   "note": "خضرة"
+  },
+  {
+   "id": "sanabel-d0339",
+   "customer_id": "sanabel-c075",
+   "date": "2026-09-16T10:09:40",
+   "amount_fils": 21550,
+   "note": "خبز وحليب"
+  },
+  {
+   "id": "sanabel-d0340",
+   "customer_id": "sanabel-c102",
+   "date": "2026-09-16T15:50:55",
+   "amount_fils": 16100,
+   "note": "منظفات"
+  },
+  {
+   "id": "sanabel-d0341",
+   "customer_id": "sanabel-c028",
+   "date": "2026-09-16T22:56:58",
+   "amount_fils": 30650,
+   "note": "دخان"
+  },
+  {
+   "id": "sanabel-d0342",
+   "customer_id": "sanabel-c078",
+   "date": "2026-09-17T12:36:27",
+   "amount_fils": 35000,
+   "note": "أغراض"
+  },
+  {
+   "id": "sanabel-d0343",
+   "customer_id": "sanabel-c073",
+   "date": "2026-09-17T14:02:19",
+   "amount_fils": 4200,
+   "note": "معلبات"
+  },
+  {
+   "id": "sanabel-d0344",
+   "customer_id": "sanabel-c023",
+   "date": "2026-09-17T15:34:42",
+   "amount_fils": 21000,
+   "note": "قرطاسية"
+  },
+  {
+   "id": "sanabel-d0345",
+   "customer_id": "sanabel-c078",
+   "date": "2026-09-17T15:52:04",
+   "amount_fils": 1350,
+   "note": "قرطاسية"
+  },
+  {
+   "id": "sanabel-d0346",
+   "customer_id": "sanabel-c060",
+   "date": "2026-09-17T16:42:23",
+   "amount_fils": 14000,
+   "note": "خبز وحليب"
+  },
+  {
+   "id": "sanabel-d0347",
+   "customer_id": "sanabel-c022",
+   "date": "2026-09-18T12:53:38",
+   "amount_fils": 21600,
+   "note": "أغراض"
+  },
+  {
+   "id": "sanabel-d0348",
+   "customer_id": "sanabel-c076",
+   "date": "2026-09-18T13:56:16",
+   "amount_fils": 35000,
+   "note": "حاجات البيت"
+  },
+  {
+   "id": "sanabel-d0349",
+   "customer_id": "sanabel-c034",
+   "date": "2026-09-19T12:32:38",
+   "amount_fils": 14000,
+   "note": "خضرة"
+  },
+  {
+   "id": "sanabel-d0350",
+   "customer_id": "sanabel-c029",
+   "date": "2026-09-19T16:06:13",
+   "amount_fils": 16600,
+   "note": "قرطاسية"
+  },
+  {
+   "id": "sanabel-d0351",
+   "customer_id": "sanabel-c016",
+   "date": "2026-09-19T18:27:04",
+   "amount_fils": 7000,
+   "note": "حاجات البيت"
+  },
+  {
+   "id": "sanabel-d0352",
+   "customer_id": "sanabel-c041",
+   "date": "2026-09-19T18:48:51",
+   "amount_fils": 29000,
+   "note": "أغراض"
+  },
+  {
+   "id": "sanabel-d0353",
+   "customer_id": "sanabel-c043",
+   "date": "2026-09-19T21:17:17",
+   "amount_fils": 10700,
+   "note": "أغراض"
+  },
+  {
+   "id": "sanabel-d0354",
+   "customer_id": "sanabel-c075",
+   "date": "2026-09-19T21:51:05",
+   "amount_fils": 8000,
+   "note": "غاز"
+  },
+  {
+   "id": "sanabel-d0355",
+   "customer_id": "sanabel-c006",
+   "date": "2026-09-20T19:32:30",
+   "amount_fils": 13800,
+   "note": "منظفات"
+  },
+  {
+   "id": "sanabel-d0356",
+   "customer_id": "sanabel-c024",
+   "date": "2026-09-21T15:28:59",
+   "amount_fils": 21550,
+   "note": "أغراض"
+  },
+  {
+   "id": "sanabel-d0357",
+   "customer_id": "sanabel-c028",
+   "date": "2026-09-21T19:40:50",
+   "amount_fils": 8450,
+   "note": "خضرة"
+  },
+  {
+   "id": "sanabel-d0358",
+   "customer_id": "sanabel-c056",
+   "date": "2026-09-22T10:09:34",
+   "amount_fils": 25000,
+   "note": "معلبات"
+  },
+  {
+   "id": "sanabel-d0359",
+   "customer_id": "sanabel-c065",
+   "date": "2026-09-23T10:19:56",
+   "amount_fils": 15300,
+   "note": "سكر ورز"
+  },
+  {
+   "id": "sanabel-d0360",
+   "customer_id": "sanabel-c098",
+   "date": "2026-09-23T10:52:59",
+   "amount_fils": 33800,
+   "note": "غاز"
+  },
+  {
+   "id": "sanabel-d0361",
+   "customer_id": "sanabel-c046",
+   "date": "2026-09-23T10:54:13",
+   "amount_fils": 8000,
+   "note": "خبز وحليب"
+  },
+  {
+   "id": "sanabel-d0362",
+   "customer_id": "sanabel-c114",
+   "date": "2026-09-23T16:30:32",
+   "amount_fils": 9000,
+   "note": "دخان"
+  },
+  {
+   "id": "sanabel-d0363",
+   "customer_id": "sanabel-c076",
+   "date": "2026-09-23T18:56:39",
+   "amount_fils": 4950,
+   "note": "سكر ورز"
+  },
+  {
+   "id": "sanabel-d0364",
+   "customer_id": "sanabel-c071",
+   "date": "2026-09-24T08:59:29",
+   "amount_fils": 14000,
+   "note": "حاجات البيت"
+  },
+  {
+   "id": "sanabel-d0365",
+   "customer_id": "sanabel-c005",
+   "date": "2026-09-24T18:26:28",
+   "amount_fils": 1050,
+   "note": "قرطاسية"
+  },
+  {
+   "id": "sanabel-d0366",
+   "customer_id": "sanabel-c040",
+   "date": "2026-09-25T22:11:27",
+   "amount_fils": 28950,
+   "note": "خضرة"
+  },
+  {
+   "id": "sanabel-d0367",
+   "customer_id": "sanabel-c083",
+   "date": "2026-09-26T13:57:48",
+   "amount_fils": 29700,
+   "note": "أغراض"
+  },
+  {
+   "id": "sanabel-d0368",
+   "customer_id": "sanabel-c114",
+   "date": "2026-09-26T18:20:34",
+   "amount_fils": 26050,
+   "note": "خضرة"
+  },
+  {
+   "id": "sanabel-d0369",
+   "customer_id": "sanabel-c071",
+   "date": "2026-09-26T21:04:31",
+   "amount_fils": 8000,
+   "note": "دخان"
+  },
+  {
+   "id": "sanabel-d0370",
+   "customer_id": "sanabel-c027",
+   "date": "2026-09-27T10:31:17",
+   "amount_fils": 20500,
+   "note": "دخان"
+  },
+  {
+   "id": "sanabel-d0371",
+   "customer_id": "sanabel-c098",
+   "date": "2026-09-27T10:46:55",
+   "amount_fils": 1400,
+   "note": "منظفات"
+  },
+  {
+   "id": "sanabel-d0372",
+   "customer_id": "sanabel-c058",
+   "date": "2026-09-27T12:58:09",
+   "amount_fils": 21550,
+   "note": "أغراض"
+  },
+  {
+   "id": "sanabel-d0373",
+   "customer_id": "sanabel-c072",
+   "date": "2026-09-27T13:48:36",
+   "amount_fils": 22000,
+   "note": "قرطاسية"
+  },
+  {
+   "id": "sanabel-d0374",
+   "customer_id": "sanabel-c090",
+   "date": "2026-09-27T14:06:36",
+   "amount_fils": 31350,
+   "note": "منظفات"
+  },
+  {
+   "id": "sanabel-d0375",
+   "customer_id": "sanabel-c115",
+   "date": "2026-09-27T18:53:49",
+   "amount_fils": 22000,
+   "note": "معلبات"
+  },
+  {
+   "id": "sanabel-d0376",
+   "customer_id": "sanabel-c021",
+   "date": "2026-09-27T22:14:11",
+   "amount_fils": 22050,
+   "note": "حاجات البيت"
+  },
+  {
+   "id": "sanabel-d0377",
+   "customer_id": "sanabel-c098",
+   "date": "2026-09-28T13:38:56",
+   "amount_fils": 9600,
+   "note": "قرطاسية"
+  },
+  {
+   "id": "sanabel-d0378",
+   "customer_id": "sanabel-c087",
+   "date": "2026-09-28T19:22:25",
+   "amount_fils": 23350,
+   "note": "أغراض"
+  },
+  {
+   "id": "sanabel-d0379",
+   "customer_id": "sanabel-c016",
+   "date": "2026-09-29T09:40:31",
+   "amount_fils": 35000,
+   "note": "معلبات"
+  },
+  {
+   "id": "sanabel-d0380",
+   "customer_id": "sanabel-c108",
+   "date": "2026-09-29T17:01:59",
+   "amount_fils": 2800,
+   "note": "خبز وحليب"
+  },
+  {
+   "id": "sanabel-d0381",
+   "customer_id": "sanabel-c074",
+   "date": "2026-09-29T21:41:56",
+   "amount_fils": 25450,
+   "note": "قرطاسية"
+  },
+  {
+   "id": "sanabel-d0382",
+   "customer_id": "sanabel-c103",
+   "date": "2026-09-30T11:38:41",
+   "amount_fils": 18800,
+   "note": "أغراض"
+  },
+  {
+   "id": "sanabel-d0383",
+   "customer_id": "sanabel-c060",
+   "date": "2026-09-30T15:54:29",
+   "amount_fils": 8600,
+   "note": "دخان"
+  },
+  {
+   "id": "sanabel-d0384",
+   "customer_id": "sanabel-c077",
+   "date": "2026-09-30T22:33:50",
+   "amount_fils": 21850,
+   "note": "دخان"
+  },
+  {
+   "id": "sanabel-d0385",
+   "customer_id": "sanabel-c012",
+   "date": "2026-10-01T15:49:12",
+   "amount_fils": 33950,
+   "note": "معلبات"
+  },
+  {
+   "id": "sanabel-d0386",
+   "customer_id": "sanabel-c098",
+   "date": "2026-10-01T16:14:23",
+   "amount_fils": 26850,
+   "note": "معلبات"
+  },
+  {
+   "id": "sanabel-d0387",
+   "customer_id": "sanabel-c060",
+   "date": "2026-10-02T12:55:22",
+   "amount_fils": 22350,
+   "note": "أغراض"
+  },
+  {
+   "id": "sanabel-d0388",
+   "customer_id": "sanabel-c034",
+   "date": "2026-10-02T21:26:03",
+   "amount_fils": 28800,
+   "note": "قرطاسية"
+  },
+  {
+   "id": "sanabel-d0389",
+   "customer_id": "sanabel-c114",
+   "date": "2026-10-03T08:57:50",
+   "amount_fils": 7950,
+   "note": "معلبات"
+  },
+  {
+   "id": "sanabel-d0390",
+   "customer_id": "sanabel-c100",
+   "date": "2026-10-03T18:17:17",
+   "amount_fils": 28100,
+   "note": "دخان"
+  },
+  {
+   "id": "sanabel-d0391",
+   "customer_id": "sanabel-c010",
+   "date": "2026-10-04T09:23:06",
+   "amount_fils": 13950,
+   "note": "خبز وحليب"
+  },
+  {
+   "id": "sanabel-d0392",
+   "customer_id": "sanabel-c064",
+   "date": "2026-10-04T21:52:16",
+   "amount_fils": 26250,
+   "note": "أغراض"
+  },
+  {
+   "id": "sanabel-d0393",
+   "customer_id": "sanabel-c094",
+   "date": "2026-10-05T08:13:52",
+   "amount_fils": 7300,
+   "note": "خبز وحليب"
+  },
+  {
+   "id": "sanabel-d0394",
+   "customer_id": "sanabel-c065",
+   "date": "2026-10-05T08:40:24",
+   "amount_fils": 19350,
+   "note": "أغراض"
+  },
+  {
+   "id": "sanabel-d0395",
+   "customer_id": "sanabel-c022",
+   "date": "2026-10-05T08:43:35",
+   "amount_fils": 21000,
+   "note": "منظفات"
+  },
+  {
+   "id": "sanabel-d0396",
+   "customer_id": "sanabel-c034",
+   "date": "2026-10-05T15:02:04",
+   "amount_fils": 18000,
+   "note": "قرطاسية"
+  },
+  {
+   "id": "sanabel-d0397",
+   "customer_id": "sanabel-c055",
+   "date": "2026-10-05T18:25:47",
+   "amount_fils": 12500,
+   "note": "خضرة"
+  },
+  {
+   "id": "sanabel-d0398",
+   "customer_id": "sanabel-c070",
+   "date": "2026-10-06T10:19:58",
+   "amount_fils": 32650,
+   "note": "قرطاسية"
+  },
+  {
+   "id": "sanabel-d0399",
+   "customer_id": "sanabel-c034",
+   "date": "2026-10-06T13:26:37",
+   "amount_fils": 21300,
+   "note": "منظفات"
+  },
+  {
+   "id": "sanabel-d0400",
+   "customer_id": "sanabel-c102",
+   "date": "2026-10-06T16:51:17",
+   "amount_fils": 33400,
+   "note": "أغراض"
+  },
+  {
+   "id": "sanabel-d0401",
+   "customer_id": "sanabel-c040",
+   "date": "2026-10-06T20:36:52",
+   "amount_fils": 22550,
+   "note": "غاز"
+  },
+  {
+   "id": "sanabel-d0402",
+   "customer_id": "sanabel-c056",
+   "date": "2026-10-06T20:54:22",
+   "amount_fils": 18750,
+   "note": "قرطاسية"
+  },
+  {
+   "id": "sanabel-d0403",
+   "customer_id": "sanabel-c052",
+   "date": "2026-10-07T11:21:55",
+   "amount_fils": 9550,
+   "note": "معلبات"
+  },
+  {
+   "id": "sanabel-d0404",
+   "customer_id": "sanabel-c074",
+   "date": "2026-10-09T15:47:53",
+   "amount_fils": 9000,
+   "note": "قرطاسية"
+  },
+  {
+   "id": "sanabel-d0405",
+   "customer_id": "sanabel-c114",
+   "date": "2026-10-09T21:48:53",
+   "amount_fils": 32000,
+   "note": "خضرة"
+  },
+  {
+   "id": "sanabel-d0406",
+   "customer_id": "sanabel-c087",
+   "date": "2026-10-10T11:05:28",
+   "amount_fils": 25700,
+   "note": "قرطاسية"
+  },
+  {
+   "id": "sanabel-d0407",
+   "customer_id": "sanabel-c080",
+   "date": "2026-10-10T14:55:16",
+   "amount_fils": 26250,
+   "note": "معلبات"
+  },
+  {
+   "id": "sanabel-d0408",
+   "customer_id": "sanabel-c005",
+   "date": "2026-10-10T22:26:56",
+   "amount_fils": 12150,
+   "note": "سكر ورز"
+  },
+  {
+   "id": "sanabel-d0409",
+   "customer_id": "sanabel-c094",
+   "date": "2026-10-11T17:02:11",
+   "amount_fils": 23900,
+   "note": "غاز"
+  },
+  {
+   "id": "sanabel-d0410",
+   "customer_id": "sanabel-c033",
+   "date": "2026-10-11T19:18:05",
+   "amount_fils": 11300,
+   "note": "معلبات"
+  },
+  {
+   "id": "sanabel-d0411",
+   "customer_id": "sanabel-c079",
+   "date": "2026-10-11T21:13:48",
+   "amount_fils": 32950,
+   "note": "أغراض"
+  },
+  {
+   "id": "sanabel-d0412",
+   "customer_id": "sanabel-c019",
+   "date": "2026-10-12T09:06:03",
+   "amount_fils": 22850,
+   "note": "خضرة"
+  },
+  {
+   "id": "sanabel-d0413",
+   "customer_id": "sanabel-c051",
+   "date": "2026-10-12T10:48:19",
+   "amount_fils": 24200,
+   "note": "حاجات البيت"
+  },
+  {
+   "id": "sanabel-d0414",
+   "customer_id": "sanabel-c017",
+   "date": "2026-10-12T13:21:07",
+   "amount_fils": 10050,
+   "note": "سكر ورز"
+  },
+  {
+   "id": "sanabel-d0415",
+   "customer_id": "sanabel-c061",
+   "date": "2026-10-12T17:28:45",
+   "amount_fils": 1000,
+   "note": "معلبات"
+  },
+  {
+   "id": "sanabel-d0416",
+   "customer_id": "sanabel-c114",
+   "date": "2026-10-12T18:46:11",
+   "amount_fils": 1000,
+   "note": "منظفات"
+  },
+  {
+   "id": "sanabel-d0417",
+   "customer_id": "sanabel-c017",
+   "date": "2026-10-13T15:21:44",
+   "amount_fils": 4450,
+   "note": "قرطاسية"
+  },
+  {
+   "id": "sanabel-d0418",
+   "customer_id": "sanabel-c120",
+   "date": "2026-10-13T15:55:11",
+   "amount_fils": 24000,
+   "note": "معلبات"
+  },
+  {
+   "id": "sanabel-d0419",
+   "customer_id": "sanabel-c016",
+   "date": "2026-10-13T21:36:27",
+   "amount_fils": 16000,
+   "note": "قرطاسية"
+  },
+  {
+   "id": "sanabel-d0420",
+   "customer_id": "sanabel-c017",
+   "date": "2026-10-14T11:55:19",
+   "amount_fils": 31550,
+   "note": "معلبات"
+  },
+  {
+   "id": "sanabel-d0421",
+   "customer_id": "sanabel-c052",
+   "date": "2026-10-14T14:02:26",
+   "amount_fils": 34350,
+   "note": "سكر ورز"
+  },
+  {
+   "id": "sanabel-d0422",
+   "customer_id": "sanabel-c067",
+   "date": "2026-10-14T14:33:12",
+   "amount_fils": 22450,
+   "note": "دخان"
+  },
+  {
+   "id": "sanabel-d0423",
+   "customer_id": "sanabel-c061",
+   "date": "2026-10-14T16:05:01",
+   "amount_fils": 33050,
+   "note": "خبز وحليب"
+  },
+  {
+   "id": "sanabel-d0424",
+   "customer_id": "sanabel-c017",
+   "date": "2026-10-14T17:39:25",
+   "amount_fils": 35000,
+   "note": "حاجات البيت"
+  },
+  {
+   "id": "sanabel-d0425",
+   "customer_id": "sanabel-c067",
+   "date": "2026-10-14T18:02:19",
+   "amount_fils": 10050,
+   "note": "خبز وحليب"
+  },
+  {
+   "id": "sanabel-d0426",
+   "customer_id": "sanabel-c061",
+   "date": "2026-10-14T19:46:04",
+   "amount_fils": 26450,
+   "note": "خضرة"
+  },
+  {
+   "id": "sanabel-d0427",
+   "customer_id": "sanabel-c047",
+   "date": "2026-10-15T15:46:15",
+   "amount_fils": 6200,
+   "note": "سكر ورز"
+  },
+  {
+   "id": "sanabel-d0428",
+   "customer_id": "sanabel-c074",
+   "date": "2026-10-15T16:27:46",
+   "amount_fils": 19150,
+   "note": "دخان"
+  },
+  {
+   "id": "sanabel-d0429",
+   "customer_id": "sanabel-c070",
+   "date": "2026-10-15T21:10:29",
+   "amount_fils": 17800,
+   "note": "حاجات البيت"
+  },
+  {
+   "id": "sanabel-d0430",
+   "customer_id": "sanabel-c115",
+   "date": "2026-10-15T21:22:56",
+   "amount_fils": 35000,
+   "note": "أغراض"
+  },
+  {
+   "id": "sanabel-d0431",
+   "customer_id": "sanabel-c080",
+   "date": "2026-10-15T21:33:26",
+   "amount_fils": 18500,
+   "note": "منظفات"
+  },
+  {
+   "id": "sanabel-d0432",
+   "customer_id": "sanabel-c083",
+   "date": "2026-10-15T22:16:57",
+   "amount_fils": 34000,
+   "note": "سكر ورز"
+  },
+  {
+   "id": "sanabel-d0433",
+   "customer_id": "sanabel-c062",
+   "date": "2026-10-16T09:38:36",
+   "amount_fils": 20000,
+   "note": "خضرة"
+  },
+  {
+   "id": "sanabel-d0434",
+   "customer_id": "sanabel-c019",
+   "date": "2026-10-16T11:27:38",
+   "amount_fils": 6000,
+   "note": "قرطاسية"
+  },
+  {
+   "id": "sanabel-d0435",
+   "customer_id": "sanabel-c095",
+   "date": "2026-10-16T18:33:03",
+   "amount_fils": 27800,
+   "note": "أغراض"
+  },
+  {
+   "id": "sanabel-d0436",
+   "customer_id": "sanabel-c097",
+   "date": "2026-10-16T22:15:06",
+   "amount_fils": 4350,
+   "note": "حاجات البيت"
+  },
+  {
+   "id": "sanabel-d0437",
+   "customer_id": "sanabel-c092",
+   "date": "2026-10-16T22:23:25",
+   "amount_fils": 3000,
+   "note": "معلبات"
+  },
+  {
+   "id": "sanabel-d0438",
+   "customer_id": "sanabel-c050",
+   "date": "2026-10-17T08:48:22",
+   "amount_fils": 5000,
+   "note": "سكر ورز"
+  },
+  {
+   "id": "sanabel-d0439",
+   "customer_id": "sanabel-c067",
+   "date": "2026-10-17T11:13:36",
+   "amount_fils": 14000,
+   "note": "حاجات البيت"
+  },
+  {
+   "id": "sanabel-d0440",
+   "customer_id": "sanabel-c115",
+   "date": "2026-10-17T22:16:58",
+   "amount_fils": 28000,
+   "note": "حاجات البيت"
+  },
+  {
+   "id": "sanabel-d0441",
+   "customer_id": "sanabel-c063",
+   "date": "2026-10-18T18:26:54",
+   "amount_fils": 27400,
+   "note": "قرطاسية"
+  },
+  {
+   "id": "sanabel-d0442",
+   "customer_id": "sanabel-c024",
+   "date": "2026-10-18T21:55:01",
+   "amount_fils": 16200,
+   "note": "خبز وحليب"
+  },
+  {
+   "id": "sanabel-d0443",
+   "customer_id": "sanabel-c021",
+   "date": "2026-10-19T12:36:18",
+   "amount_fils": 25000,
+   "note": "سكر ورز"
+  },
+  {
+   "id": "sanabel-d0444",
+   "customer_id": "sanabel-c053",
+   "date": "2026-10-19T13:53:49",
+   "amount_fils": 30500,
+   "note": "غاز"
+  },
+  {
+   "id": "sanabel-d0445",
+   "customer_id": "sanabel-c072",
+   "date": "2026-10-21T08:11:24",
+   "amount_fils": 27150,
+   "note": "سكر ورز"
+  },
+  {
+   "id": "sanabel-d0446",
+   "customer_id": "sanabel-c052",
+   "date": "2026-10-21T08:33:43",
+   "amount_fils": 11600,
+   "note": "غاز"
+  },
+  {
+   "id": "sanabel-d0447",
+   "customer_id": "sanabel-c002",
+   "date": "2026-10-22T08:55:32",
+   "amount_fils": 10550,
+   "note": "خضرة"
+  },
+  {
+   "id": "sanabel-d0448",
+   "customer_id": "sanabel-c105",
+   "date": "2026-10-22T14:59:45",
+   "amount_fils": 19050,
+   "note": "غاز"
+  },
+  {
+   "id": "sanabel-d0449",
+   "customer_id": "sanabel-c061",
+   "date": "2026-10-22T16:57:09",
+   "amount_fils": 27550,
+   "note": "سكر ورز"
+  },
+  {
+   "id": "sanabel-d0450",
+   "customer_id": "sanabel-c108",
+   "date": "2026-10-23T08:45:56",
+   "amount_fils": 5650,
+   "note": "معلبات"
+  },
+  {
+   "id": "sanabel-d0451",
+   "customer_id": "sanabel-c083",
+   "date": "2026-10-23T20:42:12",
+   "amount_fils": 1400,
+   "note": "غاز"
+  },
+  {
+   "id": "sanabel-d0452",
+   "customer_id": "sanabel-c053",
+   "date": "2026-10-24T15:52:13",
+   "amount_fils": 30450,
+   "note": "منظفات"
+  },
+  {
+   "id": "sanabel-d0453",
+   "customer_id": "sanabel-c046",
+   "date": "2026-10-24T16:00:14",
+   "amount_fils": 2550,
+   "note": "خبز وحليب"
+  },
+  {
+   "id": "sanabel-d0454",
+   "customer_id": "sanabel-c079",
+   "date": "2026-10-24T20:25:28",
+   "amount_fils": 28950,
+   "note": "منظفات"
+  },
+  {
+   "id": "sanabel-d0455",
+   "customer_id": "sanabel-c058",
+   "date": "2026-10-24T22:23:15",
+   "amount_fils": 4600,
+   "note": "منظفات"
+  },
+  {
+   "id": "sanabel-d0456",
+   "customer_id": "sanabel-c036",
+   "date": "2026-10-25T14:48:16",
+   "amount_fils": 20950,
+   "note": "خضرة"
+  },
+  {
+   "id": "sanabel-d0457",
+   "customer_id": "sanabel-c064",
+   "date": "2026-10-25T15:36:59",
+   "amount_fils": 10650,
+   "note": "قرطاسية"
+  },
+  {
+   "id": "sanabel-d0458",
+   "customer_id": "sanabel-c100",
+   "date": "2026-10-25T18:27:10",
+   "amount_fils": 25450,
+   "note": "غاز"
+  },
+  {
+   "id": "sanabel-d0459",
+   "customer_id": "sanabel-c024",
+   "date": "2026-10-25T19:37:22",
+   "amount_fils": 30800,
+   "note": "دخان"
+  },
+  {
+   "id": "sanabel-d0460",
+   "customer_id": "sanabel-c051",
+   "date": "2026-10-25T22:31:58",
+   "amount_fils": 30000,
+   "note": "قرطاسية"
+  },
+  {
+   "id": "sanabel-d0461",
+   "customer_id": "sanabel-c061",
+   "date": "2026-10-26T08:26:22",
+   "amount_fils": 30800,
+   "note": "أغراض"
+  },
+  {
+   "id": "sanabel-d0462",
+   "customer_id": "sanabel-c100",
+   "date": "2026-10-26T16:36:53",
+   "amount_fils": 17500,
+   "note": "خضرة"
+  },
+  {
+   "id": "sanabel-d0463",
+   "customer_id": "sanabel-c041",
+   "date": "2026-10-27T13:29:16",
+   "amount_fils": 16250,
+   "note": "حاجات البيت"
+  },
+  {
+   "id": "sanabel-d0464",
+   "customer_id": "sanabel-c080",
+   "date": "2026-10-27T18:38:46",
+   "amount_fils": 12000,
+   "note": "حاجات البيت"
+  },
+  {
+   "id": "sanabel-d0465",
+   "customer_id": "sanabel-c063",
+   "date": "2026-10-27T21:00:49",
+   "amount_fils": 6000,
+   "note": "معلبات"
+  },
+  {
+   "id": "sanabel-d0466",
+   "customer_id": "sanabel-c072",
+   "date": "2026-10-27T21:14:43",
+   "amount_fils": 22250,
+   "note": "منظفات"
+  },
+  {
+   "id": "sanabel-d0467",
+   "customer_id": "sanabel-c022",
+   "date": "2026-10-28T19:26:14",
+   "amount_fils": 27000,
+   "note": "منظفات"
+  },
+  {
+   "id": "sanabel-d0468",
+   "customer_id": "sanabel-c106",
+   "date": "2026-10-28T19:39:31",
+   "amount_fils": 12600,
+   "note": "سكر ورز"
+  },
+  {
+   "id": "sanabel-d0469",
+   "customer_id": "sanabel-c036",
+   "date": "2026-10-29T09:11:44",
+   "amount_fils": 23350,
+   "note": "سكر ورز"
+  },
+  {
+   "id": "sanabel-d0470",
+   "customer_id": "sanabel-c016",
+   "date": "2026-10-29T12:46:45",
+   "amount_fils": 8850,
+   "note": "قرطاسية"
+  },
+  {
+   "id": "sanabel-d0471",
+   "customer_id": "sanabel-c080",
+   "date": "2026-10-29T17:47:52",
+   "amount_fils": 20000,
+   "note": "أغراض"
+  },
+  {
+   "id": "sanabel-d0472",
+   "customer_id": "sanabel-c019",
+   "date": "2026-10-29T21:43:47",
+   "amount_fils": 5600,
+   "note": "دخان"
+  },
+  {
+   "id": "sanabel-d0473",
+   "customer_id": "sanabel-c071",
+   "date": "2026-10-30T10:40:59",
+   "amount_fils": 26000,
+   "note": "سكر ورز"
+  },
+  {
+   "id": "sanabel-d0474",
+   "customer_id": "sanabel-c021",
+   "date": "2026-10-30T12:44:35",
+   "amount_fils": 4750,
+   "note": "خضرة"
+  },
+  {
+   "id": "sanabel-d0475",
+   "customer_id": "sanabel-c100",
+   "date": "2026-10-30T15:51:41",
+   "amount_fils": 34000,
+   "note": "دخان"
+  },
+  {
+   "id": "sanabel-d0476",
+   "customer_id": "sanabel-c105",
+   "date": "2026-10-30T16:50:43",
+   "amount_fils": 15000,
+   "note": "خبز وحليب"
+  },
+  {
+   "id": "sanabel-d0477",
+   "customer_id": "sanabel-c102",
+   "date": "2026-10-30T19:47:48",
+   "amount_fils": 4650,
+   "note": "سكر ورز"
+  },
+  {
+   "id": "sanabel-d0478",
+   "customer_id": "sanabel-c024",
+   "date": "2026-10-31T16:26:54",
+   "amount_fils": 3000,
+   "note": "سكر ورز"
+  },
+  {
+   "id": "sanabel-d0479",
+   "customer_id": "sanabel-c062",
+   "date": "2026-10-31T20:22:17",
+   "amount_fils": 27100,
+   "note": "خضرة"
+  },
+  {
+   "id": "sanabel-d0480",
+   "customer_id": "sanabel-c017",
+   "date": "2026-10-31T20:56:38",
+   "amount_fils": 4450,
+   "note": "سكر ورز"
+  },
+  {
+   "id": "sanabel-d0481",
+   "customer_id": "sanabel-c108",
+   "date": "2026-10-31T22:12:01",
+   "amount_fils": 1600,
+   "note": "قرطاسية"
+  },
+  {
+   "id": "sanabel-d0482",
+   "customer_id": "sanabel-c030",
+   "date": "2026-10-31T22:39:07",
+   "amount_fils": 31150,
+   "note": "أغراض"
+  },
+  {
+   "id": "sanabel-d0483",
+   "customer_id": "sanabel-c024",
+   "date": "2026-11-01T08:19:08",
+   "amount_fils": 5300,
+   "note": "أغراض"
+  },
+  {
+   "id": "sanabel-d0484",
+   "customer_id": "sanabel-c034",
+   "date": "2026-11-01T10:09:50",
+   "amount_fils": 23800,
+   "note": "خبز وحليب"
+  },
+  {
+   "id": "sanabel-d0485",
+   "customer_id": "sanabel-c017",
+   "date": "2026-11-01T16:00:21",
+   "amount_fils": 21750,
+   "note": "دخان"
+  },
+  {
+   "id": "sanabel-d0486",
+   "customer_id": "sanabel-c021",
+   "date": "2026-11-01T17:06:23",
+   "amount_fils": 6050,
+   "note": "معلبات"
+  },
+  {
+   "id": "sanabel-d0487",
+   "customer_id": "sanabel-c032",
+   "date": "2026-11-02T18:38:14",
+   "amount_fils": 30150,
+   "note": "قرطاسية"
+  },
+  {
+   "id": "sanabel-d0488",
+   "customer_id": "sanabel-c074",
+   "date": "2026-11-02T18:50:58",
+   "amount_fils": 9000,
+   "note": "أغراض"
+  },
+  {
+   "id": "sanabel-d0489",
+   "customer_id": "sanabel-c017",
+   "date": "2026-11-02T21:19:41",
+   "amount_fils": 9150,
+   "note": "حاجات البيت"
+  },
+  {
+   "id": "sanabel-d0490",
+   "customer_id": "sanabel-c002",
+   "date": "2026-11-03T08:01:59",
+   "amount_fils": 6550,
+   "note": "خبز وحليب"
+  },
+  {
+   "id": "sanabel-d0491",
+   "customer_id": "sanabel-c079",
+   "date": "2026-11-03T09:00:31",
+   "amount_fils": 29100,
+   "note": "منظفات"
+  },
+  {
+   "id": "sanabel-d0492",
+   "customer_id": "sanabel-c017",
+   "date": "2026-11-03T14:50:15",
+   "amount_fils": 31550,
+   "note": "قرطاسية"
+  },
+  {
+   "id": "sanabel-d0493",
+   "customer_id": "sanabel-c061",
+   "date": "2026-11-03T15:22:15",
+   "amount_fils": 23800,
+   "note": "غاز"
+  },
+  {
+   "id": "sanabel-d0494",
+   "customer_id": "sanabel-c084",
+   "date": "2026-11-04T10:32:57",
+   "amount_fils": 30600,
+   "note": "دخان"
+  },
+  {
+   "id": "sanabel-d0495",
+   "customer_id": "sanabel-c098",
+   "date": "2026-11-04T19:21:26",
+   "amount_fils": 34600,
+   "note": "معلبات"
+  },
+  {
+   "id": "sanabel-d0496",
+   "customer_id": "sanabel-c016",
+   "date": "2026-11-04T20:19:21",
+   "amount_fils": 8650,
+   "note": "قرطاسية"
+  },
+  {
+   "id": "sanabel-d0497",
+   "customer_id": "sanabel-c061",
+   "date": "2026-11-04T20:25:41",
+   "amount_fils": 32000,
+   "note": "حاجات البيت"
+  },
+  {
+   "id": "sanabel-d0498",
+   "customer_id": "sanabel-c095",
+   "date": "2026-11-05T08:43:12",
+   "amount_fils": 28650,
+   "note": "غاز"
+  },
+  {
+   "id": "sanabel-d0499",
+   "customer_id": "sanabel-c055",
+   "date": "2026-11-05T11:21:41",
+   "amount_fils": 19600,
+   "note": "دخان"
+  },
+  {
+   "id": "sanabel-d0500",
+   "customer_id": "sanabel-c080",
+   "date": "2026-11-05T14:09:09",
+   "amount_fils": 16000,
+   "note": "معلبات"
+  },
+  {
+   "id": "sanabel-d0501",
+   "customer_id": "sanabel-c065",
+   "date": "2026-11-05T15:54:51",
+   "amount_fils": 9700,
+   "note": "قرطاسية"
+  },
+  {
+   "id": "sanabel-d0502",
+   "customer_id": "sanabel-c037",
+   "date": "2026-11-05T16:31:33",
+   "amount_fils": 10650,
+   "note": "سكر ورز"
+  },
+  {
+   "id": "sanabel-d0503",
+   "customer_id": "sanabel-c095",
+   "date": "2026-11-05T18:44:31",
+   "amount_fils": 11350,
+   "note": "معلبات"
+  },
+  {
+   "id": "sanabel-d0504",
+   "customer_id": "sanabel-c051",
+   "date": "2026-11-05T20:15:07",
+   "amount_fils": 10300,
+   "note": "دخان"
+  },
+  {
+   "id": "sanabel-d0505",
+   "customer_id": "sanabel-c083",
+   "date": "2026-11-06T15:17:36",
+   "amount_fils": 11400,
+   "note": "دخان"
+  },
+  {
+   "id": "sanabel-d0506",
+   "customer_id": "sanabel-c090",
+   "date": "2026-11-06T15:53:36",
+   "amount_fils": 9000,
+   "note": "خضرة"
+  },
+  {
+   "id": "sanabel-d0507",
+   "customer_id": "sanabel-c029",
+   "date": "2026-11-06T19:58:49",
+   "amount_fils": 19700,
+   "note": "أغراض"
+  },
+  {
+   "id": "sanabel-d0508",
+   "customer_id": "sanabel-c063",
+   "date": "2026-11-07T12:57:00",
+   "amount_fils": 7500,
+   "note": "خضرة"
+  },
+  {
+   "id": "sanabel-d0509",
+   "customer_id": "sanabel-c078",
+   "date": "2026-11-07T15:40:32",
+   "amount_fils": 20000,
+   "note": "أغراض"
+  },
+  {
+   "id": "sanabel-d0510",
+   "customer_id": "sanabel-c027",
+   "date": "2026-11-08T21:40:29",
+   "amount_fils": 2950,
+   "note": "خبز وحليب"
+  },
+  {
+   "id": "sanabel-d0511",
+   "customer_id": "sanabel-c010",
+   "date": "2026-11-09T14:49:37",
+   "amount_fils": 17200,
+   "note": "دخان"
+  },
+  {
+   "id": "sanabel-d0512",
+   "customer_id": "sanabel-c011",
+   "date": "2026-11-09T16:07:12",
+   "amount_fils": 34000,
+   "note": "معلبات"
+  },
+  {
+   "id": "sanabel-d0513",
+   "customer_id": "sanabel-c097",
+   "date": "2026-11-10T19:33:26",
+   "amount_fils": 33850,
+   "note": "خبز وحليب"
+  },
+  {
+   "id": "sanabel-d0514",
+   "customer_id": "sanabel-c047",
+   "date": "2026-11-11T11:11:03",
+   "amount_fils": 29250,
+   "note": "خضرة"
+  },
+  {
+   "id": "sanabel-d0515",
+   "customer_id": "sanabel-c010",
+   "date": "2026-11-11T12:13:32",
+   "amount_fils": 20400,
+   "note": "معلبات"
+  },
+  {
+   "id": "sanabel-d0516",
+   "customer_id": "sanabel-c024",
+   "date": "2026-11-11T13:03:15",
+   "amount_fils": 23000,
+   "note": "قرطاسية"
+  },
+  {
+   "id": "sanabel-d0517",
+   "customer_id": "sanabel-c090",
+   "date": "2026-11-13T08:27:37",
+   "amount_fils": 4500,
+   "note": "خضرة"
+  },
+  {
+   "id": "sanabel-d0518",
+   "customer_id": "sanabel-c050",
+   "date": "2026-11-13T12:42:01",
+   "amount_fils": 30650,
+   "note": "خضرة"
+  },
+  {
+   "id": "sanabel-d0519",
+   "customer_id": "sanabel-c010",
+   "date": "2026-11-13T15:03:50",
+   "amount_fils": 16700,
+   "note": "غاز"
+  },
+  {
+   "id": "sanabel-d0520",
+   "customer_id": "sanabel-c062",
+   "date": "2026-11-13T15:28:24",
+   "amount_fils": 12700,
+   "note": "خبز وحليب"
+  },
+  {
+   "id": "sanabel-d0521",
+   "customer_id": "sanabel-c061",
+   "date": "2026-11-13T15:47:04",
+   "amount_fils": 18500,
+   "note": "حاجات البيت"
+  },
+  {
+   "id": "sanabel-d0522",
+   "customer_id": "sanabel-c050",
+   "date": "2026-11-13T18:18:28",
+   "amount_fils": 15850,
+   "note": "قرطاسية"
+  },
+  {
+   "id": "sanabel-d0523",
+   "customer_id": "sanabel-c037",
+   "date": "2026-11-13T21:20:05",
+   "amount_fils": 27600,
+   "note": "دخان"
+  },
+  {
+   "id": "sanabel-d0524",
+   "customer_id": "sanabel-c036",
+   "date": "2026-11-14T10:31:25",
+   "amount_fils": 26000,
+   "note": "معلبات"
+  },
+  {
+   "id": "sanabel-d0525",
+   "customer_id": "sanabel-c007",
+   "date": "2026-11-14T11:32:17",
+   "amount_fils": 10100,
+   "note": "خبز وحليب"
+  },
+  {
+   "id": "sanabel-d0526",
+   "customer_id": "sanabel-c009",
+   "date": "2026-11-15T08:01:02",
+   "amount_fils": 16000,
+   "note": "قرطاسية"
+  },
+  {
+   "id": "sanabel-d0527",
+   "customer_id": "sanabel-c055",
+   "date": "2026-11-15T08:07:50",
+   "amount_fils": 7800,
+   "note": "منظفات"
+  },
+  {
+   "id": "sanabel-d0528",
+   "customer_id": "sanabel-c075",
+   "date": "2026-11-15T09:48:04",
+   "amount_fils": 950,
+   "note": "أغراض"
+  },
+  {
+   "id": "sanabel-d0529",
+   "customer_id": "sanabel-c022",
+   "date": "2026-11-15T22:49:59",
+   "amount_fils": 33450,
+   "note": "قرطاسية"
+  },
+  {
+   "id": "sanabel-d0530",
+   "customer_id": "sanabel-c043",
+   "date": "2026-11-16T09:29:58",
+   "amount_fils": 3900,
+   "note": "سكر ورز"
+  },
+  {
+   "id": "sanabel-d0531",
+   "customer_id": "sanabel-c016",
+   "date": "2026-11-16T16:36:53",
+   "amount_fils": 19250,
+   "note": "خبز وحليب"
+  },
+  {
+   "id": "sanabel-d0532",
+   "customer_id": "sanabel-c077",
+   "date": "2026-11-16T16:59:06",
+   "amount_fils": 1100,
+   "note": "حاجات البيت"
+  },
+  {
+   "id": "sanabel-d0533",
+   "customer_id": "sanabel-c115",
+   "date": "2026-11-16T18:12:08",
+   "amount_fils": 1800,
+   "note": "دخان"
+  },
+  {
+   "id": "sanabel-d0534",
+   "customer_id": "sanabel-c001",
+   "date": "2026-11-16T22:10:38",
+   "amount_fils": 28000,
+   "note": "منظفات"
+  },
+  {
+   "id": "sanabel-d0535",
+   "customer_id": "sanabel-c114",
+   "date": "2026-11-16T22:18:56",
+   "amount_fils": 12450,
+   "note": "سكر ورز"
+  },
+  {
+   "id": "sanabel-d0536",
+   "customer_id": "sanabel-c083",
+   "date": "2026-11-18T10:12:25",
+   "amount_fils": 31450,
+   "note": "حاجات البيت"
+  },
+  {
+   "id": "sanabel-d0537",
+   "customer_id": "sanabel-c050",
+   "date": "2026-11-19T10:18:20",
+   "amount_fils": 16450,
+   "note": "دخان"
+  },
+  {
+   "id": "sanabel-d0538",
+   "customer_id": "sanabel-c062",
+   "date": "2026-11-19T12:55:11",
+   "amount_fils": 20450,
+   "note": "حاجات البيت"
+  },
+  {
+   "id": "sanabel-d0539",
+   "customer_id": "sanabel-c029",
+   "date": "2026-11-20T13:00:23",
+   "amount_fils": 26400,
+   "note": "قرطاسية"
+  },
+  {
+   "id": "sanabel-d0540",
+   "customer_id": "sanabel-c115",
+   "date": "2026-11-20T16:27:54",
+   "amount_fils": 34000,
+   "note": "خضرة"
+  },
+  {
+   "id": "sanabel-d0541",
+   "customer_id": "sanabel-c106",
+   "date": "2026-11-20T19:40:07",
+   "amount_fils": 29000,
+   "note": "دخان"
+  },
+  {
+   "id": "sanabel-d0542",
+   "customer_id": "sanabel-c073",
+   "date": "2026-11-20T20:21:16",
+   "amount_fils": 10200,
+   "note": "أغراض"
+  },
+  {
+   "id": "sanabel-d0543",
+   "customer_id": "sanabel-c051",
+   "date": "2026-11-21T15:12:25",
+   "amount_fils": 16550,
+   "note": "خضرة"
+  },
+  {
+   "id": "sanabel-d0544",
+   "customer_id": "sanabel-c005",
+   "date": "2026-11-22T09:31:05",
+   "amount_fils": 16800,
+   "note": "خبز وحليب"
+  },
+  {
+   "id": "sanabel-d0545",
+   "customer_id": "sanabel-c102",
+   "date": "2026-11-22T11:44:49",
+   "amount_fils": 21550,
+   "note": "معلبات"
+  },
+  {
+   "id": "sanabel-d0546",
+   "customer_id": "sanabel-c045",
+   "date": "2026-11-22T17:52:01",
+   "amount_fils": 6050,
+   "note": "أغراض"
+  },
+  {
+   "id": "sanabel-d0547",
+   "customer_id": "sanabel-c007",
+   "date": "2026-11-22T19:18:10",
+   "amount_fils": 8900,
+   "note": "سكر ورز"
+  },
+  {
+   "id": "sanabel-d0548",
+   "customer_id": "sanabel-c084",
+   "date": "2026-11-22T19:28:26",
+   "amount_fils": 14000,
+   "note": "أغراض"
+  },
+  {
+   "id": "sanabel-d0549",
+   "customer_id": "sanabel-c095",
+   "date": "2026-11-23T11:30:46",
+   "amount_fils": 31450,
+   "note": "حاجات البيت"
+  },
+  {
+   "id": "sanabel-d0550",
+   "customer_id": "sanabel-c034",
+   "date": "2026-11-24T17:42:44",
+   "amount_fils": 19200,
+   "note": "سكر ورز"
+  },
+  {
+   "id": "sanabel-d0551",
+   "customer_id": "sanabel-c073",
+   "date": "2026-11-24T19:57:11",
+   "amount_fils": 27550,
+   "note": "سكر ورز"
+  },
+  {
+   "id": "sanabel-d0552",
+   "customer_id": "sanabel-c075",
+   "date": "2026-11-24T21:54:15",
+   "amount_fils": 15800,
+   "note": "أغراض"
+  },
+  {
+   "id": "sanabel-d0553",
+   "customer_id": "sanabel-c060",
+   "date": "2026-11-25T08:40:04",
+   "amount_fils": 10850,
+   "note": "حاجات البيت"
+  },
+  {
+   "id": "sanabel-d0554",
+   "customer_id": "sanabel-c055",
+   "date": "2026-11-25T11:59:56",
+   "amount_fils": 12000,
+   "note": "معلبات"
+  },
+  {
+   "id": "sanabel-d0555",
+   "customer_id": "sanabel-c043",
+   "date": "2026-11-26T13:12:41",
+   "amount_fils": 4750,
+   "note": "حاجات البيت"
+  },
+  {
+   "id": "sanabel-d0556",
+   "customer_id": "sanabel-c120",
+   "date": "2026-11-26T14:11:54",
+   "amount_fils": 5300,
+   "note": "خبز وحليب"
+  },
+  {
+   "id": "sanabel-d0557",
+   "customer_id": "sanabel-c068",
+   "date": "2026-11-27T15:03:21",
+   "amount_fils": 24000,
+   "note": "قرطاسية"
+  },
+  {
+   "id": "sanabel-d0558",
+   "customer_id": "sanabel-c004",
+   "date": "2026-11-27T15:55:01",
+   "amount_fils": 34250,
+   "note": "دخان"
+  },
+  {
+   "id": "sanabel-d0559",
+   "customer_id": "sanabel-c017",
+   "date": "2026-11-27T16:38:38",
+   "amount_fils": 1000,
+   "note": "خضرة"
+  },
+  {
+   "id": "sanabel-d0560",
+   "customer_id": "sanabel-c094",
+   "date": "2026-11-27T18:46:24",
+   "amount_fils": 26150,
+   "note": "معلبات"
+  },
+  {
+   "id": "sanabel-d0561",
+   "customer_id": "sanabel-c005",
+   "date": "2026-11-29T09:05:37",
+   "amount_fils": 6450,
+   "note": "أغراض"
+  },
+  {
+   "id": "sanabel-d0562",
+   "customer_id": "sanabel-c055",
+   "date": "2026-11-29T09:25:44",
+   "amount_fils": 27950,
+   "note": "قرطاسية"
+  },
+  {
+   "id": "sanabel-d0563",
+   "customer_id": "sanabel-c016",
+   "date": "2026-11-29T17:12:23",
+   "amount_fils": 7900,
+   "note": "خضرة"
+  },
+  {
+   "id": "sanabel-d0564",
+   "customer_id": "sanabel-c011",
+   "date": "2026-11-29T19:39:03",
+   "amount_fils": 24550,
+   "note": "قرطاسية"
+  },
+  {
+   "id": "sanabel-d0565",
+   "customer_id": "sanabel-c020",
+   "date": "2026-11-29T21:29:36",
+   "amount_fils": 30500,
+   "note": "أغراض"
+  },
+  {
+   "id": "sanabel-d0566",
+   "customer_id": "sanabel-c052",
+   "date": "2026-11-30T08:45:18",
+   "amount_fils": 1600,
+   "note": "معلبات"
+  },
+  {
+   "id": "sanabel-d0567",
+   "customer_id": "sanabel-c036",
+   "date": "2026-11-30T14:48:14",
+   "amount_fils": 18800,
+   "note": "منظفات"
+  },
+  {
+   "id": "sanabel-d0568",
+   "customer_id": "sanabel-c103",
+   "date": "2026-11-30T16:11:00",
+   "amount_fils": 27900,
+   "note": "حاجات البيت"
+  },
+  {
+   "id": "sanabel-d0569",
+   "customer_id": "sanabel-c050",
+   "date": "2026-11-30T21:57:13",
+   "amount_fils": 31750,
+   "note": "سكر ورز"
+  },
+  {
+   "id": "sanabel-d0570",
+   "customer_id": "sanabel-c084",
+   "date": "2026-11-30T22:05:34",
+   "amount_fils": 11050,
+   "note": "منظفات"
+  }
+ ],
+ "cash_payments": [
+  {
+   "debt_id": "sanabel-d0023",
+   "date": "2026-07-04T22:20:03",
+   "amount_fils": 18150
+  },
+  {
+   "debt_id": "sanabel-d0440",
+   "date": "2026-11-13T02:16:58",
+   "amount_fils": 11500
+  },
+  {
+   "debt_id": "sanabel-d0092",
+   "date": "2026-07-14T03:29:44",
+   "amount_fils": 14700
+  },
+  {
+   "debt_id": "sanabel-d0146",
+   "date": "2026-07-27T17:39:12",
+   "amount_fils": 2000
+  },
+  {
+   "debt_id": "sanabel-d0225",
+   "date": "2026-08-12T12:29:02",
+   "amount_fils": 34650
+  },
+  {
+   "debt_id": "sanabel-d0249",
+   "date": "2026-08-21T17:00:36",
+   "amount_fils": 7000
+  },
+  {
+   "debt_id": "sanabel-d0299",
+   "date": "2026-09-20T17:33:27",
+   "amount_fils": 32750
+  },
+  {
+   "debt_id": "sanabel-d0301",
+   "date": "2026-09-27T11:38:01",
+   "amount_fils": 7000
+  },
+  {
+   "debt_id": "sanabel-d0006",
+   "date": "2026-06-11T21:36:28",
+   "amount_fils": 29950
+  },
+  {
+   "debt_id": "sanabel-d0250",
+   "date": "2026-08-16T18:06:16",
+   "amount_fils": 25500
+  },
+  {
+   "debt_id": "sanabel-d0476",
+   "date": "2026-11-18T17:50:43",
+   "amount_fils": 9000
+  },
+  {
+   "debt_id": "sanabel-d0437",
+   "date": "2026-11-09T23:23:25",
+   "amount_fils": 1500
+  },
+  {
+   "debt_id": "sanabel-d0227",
+   "date": "2026-08-25T17:36:50",
+   "amount_fils": 31650
+  },
+  {
+   "debt_id": "sanabel-d0419",
+   "date": "2026-11-07T03:36:27",
+   "amount_fils": 16000
+  },
+  {
+   "debt_id": "sanabel-d0010",
+   "date": "2026-06-08T14:26:16",
+   "amount_fils": 31650
+  },
+  {
+   "debt_id": "sanabel-d0028",
+   "date": "2026-06-29T00:49:29",
+   "amount_fils": 9050
+  },
+  {
+   "debt_id": "sanabel-d0339",
+   "date": "2026-09-29T18:09:40",
+   "amount_fils": 21550
+  },
+  {
+   "debt_id": "sanabel-d0528",
+   "date": "2026-11-19T16:48:04",
+   "amount_fils": 950
+  },
+  {
+   "debt_id": "sanabel-d0099",
+   "date": "2026-07-16T22:37:48",
+   "amount_fils": 8000
+  },
+  {
+   "debt_id": "sanabel-d0114",
+   "date": "2026-08-01T01:52:57",
+   "amount_fils": 2000
+  },
+  {
+   "debt_id": "sanabel-d0177",
+   "date": "2026-08-23T19:09:06",
+   "amount_fils": 13550
+  },
+  {
+   "debt_id": "sanabel-d0384",
+   "date": "2026-10-09T23:33:50",
+   "amount_fils": 21850
+  },
+  {
+   "debt_id": "sanabel-d0532",
+   "date": "2026-11-29T18:59:06",
+   "amount_fils": 1100
+  },
+  {
+   "debt_id": "sanabel-d0012",
+   "date": "2026-06-23T17:07:41",
+   "amount_fils": 2000
+  },
+  {
+   "debt_id": "sanabel-d0352",
+   "date": "2026-10-31T03:48:51",
+   "amount_fils": 19500
+  },
+  {
+   "debt_id": "sanabel-d0463",
+   "date": "2026-11-20T20:29:16",
+   "amount_fils": 16250
+  },
+  {
+   "debt_id": "sanabel-d0372",
+   "date": "2026-10-27T14:58:09",
+   "amount_fils": 14050
+  },
+  {
+   "debt_id": "sanabel-d0196",
+   "date": "2026-08-15T21:50:45",
+   "amount_fils": 33550
+  },
+  {
+   "debt_id": "sanabel-d0275",
+   "date": "2026-09-13T14:12:52",
+   "amount_fils": 33250
+  },
+  {
+   "debt_id": "sanabel-d0061",
+   "date": "2026-07-24T01:54:13",
+   "amount_fils": 16100
+  },
+  {
+   "debt_id": "sanabel-d0265",
+   "date": "2026-09-02T13:24:15",
+   "amount_fils": 32000
+  },
+  {
+   "debt_id": "sanabel-d0069",
+   "date": "2026-06-28T22:26:15",
+   "amount_fils": 8500
+  },
+  {
+   "debt_id": "sanabel-d0380",
+   "date": "2026-10-24T22:01:59",
+   "amount_fils": 2800
+  },
+  {
+   "debt_id": "sanabel-d0022",
+   "date": "2026-06-17T20:22:56",
+   "amount_fils": 10400
+  },
+  {
+   "debt_id": "sanabel-d0053",
+   "date": "2026-06-28T16:19:38",
+   "amount_fils": 19350
+  },
+  {
+   "debt_id": "sanabel-d0236",
+   "date": "2026-08-25T22:40:57",
+   "amount_fils": 15100
+  },
+  {
+   "debt_id": "sanabel-d0281",
+   "date": "2026-09-28T17:23:34",
+   "amount_fils": 7850
+  },
+  {
+   "debt_id": "sanabel-d0362",
+   "date": "2026-10-12T16:30:32",
+   "amount_fils": 9000
+  },
+  {
+   "debt_id": "sanabel-d0368",
+   "date": "2026-10-12T00:20:34",
+   "amount_fils": 26050
+  },
+  {
+   "debt_id": "sanabel-d0507",
+   "date": "2026-11-30T04:58:49",
+   "amount_fils": 19700
+  },
+  {
+   "debt_id": "sanabel-d0031",
+   "date": "2026-06-29T19:42:05",
+   "amount_fils": 21000
+  },
+  {
+   "debt_id": "sanabel-d0055",
+   "date": "2026-07-04T22:14:05",
+   "amount_fils": 4250
+  },
+  {
+   "debt_id": "sanabel-d0346",
+   "date": "2026-10-10T23:42:23",
+   "amount_fils": 4000
+  },
+  {
+   "debt_id": "sanabel-d0383",
+   "date": "2026-10-14T20:54:29",
+   "amount_fils": 8600
+  },
+  {
+   "debt_id": "sanabel-d0032",
+   "date": "2026-07-01T06:30:17",
+   "amount_fils": 25600
+  },
+  {
+   "debt_id": "sanabel-d0502",
+   "date": "2026-11-27T17:31:33",
+   "amount_fils": 10650
+  },
+  {
+   "debt_id": "sanabel-d0396",
+   "date": "2026-10-16T22:02:04",
+   "amount_fils": 18000
+  },
+  {
+   "debt_id": "sanabel-d0399",
+   "date": "2026-10-30T21:26:37",
+   "amount_fils": 13800
+  },
+  {
+   "debt_id": "sanabel-d0050",
+   "date": "2026-07-02T16:10:09",
+   "amount_fils": 10900
+  },
+  {
+   "debt_id": "sanabel-d0134",
+   "date": "2026-07-24T17:34:58",
+   "amount_fils": 2000
+  },
+  {
+   "debt_id": "sanabel-d0408",
+   "date": "2026-11-08T06:26:56",
+   "amount_fils": 6650
+  },
+  {
+   "debt_id": "sanabel-d0499",
+   "date": "2026-11-30T20:21:41",
+   "amount_fils": 19600
+  },
+  {
+   "debt_id": "sanabel-d0038",
+   "date": "2026-06-22T18:39:40",
+   "amount_fils": 22350
+  },
+  {
+   "debt_id": "sanabel-d0098",
+   "date": "2026-07-26T02:38:35",
+   "amount_fils": 9000
+  },
+  {
+   "debt_id": "sanabel-d0043",
+   "date": "2026-07-07T03:09:13",
+   "amount_fils": 6800
+  },
+  {
+   "debt_id": "sanabel-d0338",
+   "date": "2026-09-26T03:16:42",
+   "amount_fils": 2700
+  },
+  {
+   "debt_id": "sanabel-d0044",
+   "date": "2026-06-16T20:22:38",
+   "amount_fils": 15350
+  },
+  {
+   "debt_id": "sanabel-d0385",
+   "date": "2026-10-12T00:49:12",
+   "amount_fils": 33950
+  },
+  {
+   "debt_id": "sanabel-d0266",
+   "date": "2026-09-07T15:02:50",
+   "amount_fils": 2250
+  },
+  {
+   "debt_id": "sanabel-d0049",
+   "date": "2026-07-22T07:50:30",
+   "amount_fils": 12950
+  },
+  {
+   "debt_id": "sanabel-d0480",
+   "date": "2026-11-24T00:56:38",
+   "amount_fils": 2450
+  },
+  {
+   "debt_id": "sanabel-d0489",
+   "date": "2026-11-20T02:19:41",
+   "amount_fils": 9150
+  },
+  {
+   "debt_id": "sanabel-d0051",
+   "date": "2026-06-19T02:18:10",
+   "amount_fils": 32150
+  },
+  {
+   "debt_id": "sanabel-d0186",
+   "date": "2026-08-14T21:31:40",
+   "amount_fils": 9150
+  },
+  {
+   "debt_id": "sanabel-d0269",
+   "date": "2026-09-20T17:03:43",
+   "amount_fils": 1500
+  },
+  {
+   "debt_id": "sanabel-d0443",
+   "date": "2026-11-24T12:36:18",
+   "amount_fils": 13000
+  },
+  {
+   "debt_id": "sanabel-d0056",
+   "date": "2026-06-29T03:52:49",
+   "amount_fils": 2000
+  },
+  {
+   "debt_id": "sanabel-d0108",
+   "date": "2026-07-10T13:03:37",
+   "amount_fils": 29000
+  },
+  {
+   "debt_id": "sanabel-d0112",
+   "date": "2026-07-26T00:06:32",
+   "amount_fils": 11000
+  },
+  {
+   "debt_id": "sanabel-d0457",
+   "date": "2026-11-05T17:36:59",
+   "amount_fils": 10650
+  },
+  {
+   "debt_id": "sanabel-d0340",
+   "date": "2026-10-01T16:50:55",
+   "amount_fils": 16100
+  },
+  {
+   "debt_id": "sanabel-d0477",
+   "date": "2026-11-09T03:47:48",
+   "amount_fils": 4650
+  },
+  {
+   "debt_id": "sanabel-d0176",
+   "date": "2026-08-08T11:02:13",
+   "amount_fils": 16000
+  },
+  {
+   "debt_id": "sanabel-d0197",
+   "date": "2026-08-04T22:30:06",
+   "amount_fils": 16900
+  },
+  {
+   "debt_id": "sanabel-d0280",
+   "date": "2026-09-13T21:07:57",
+   "amount_fils": 16900
+  },
+  {
+   "debt_id": "sanabel-d0347",
+   "date": "2026-10-11T15:53:38",
+   "amount_fils": 21600
+  },
+  {
+   "debt_id": "sanabel-d0151",
+   "date": "2026-08-18T22:15:00",
+   "amount_fils": 22350
+  },
+  {
+   "debt_id": "sanabel-d0415",
+   "date": "2026-10-24T19:28:45",
+   "amount_fils": 1000
+  },
+  {
+   "debt_id": "sanabel-d0493",
+   "date": "2026-11-23T18:22:15",
+   "amount_fils": 23800
+  },
+  {
+   "debt_id": "sanabel-d0072",
+   "date": "2026-07-19T12:34:21",
+   "amount_fils": 29550
+  },
+  {
+   "debt_id": "sanabel-d0498",
+   "date": "2026-11-06T14:43:12",
+   "amount_fils": 28650
+  },
+  {
+   "debt_id": "sanabel-d0159",
+   "date": "2026-08-03T20:16:53",
+   "amount_fils": 6950
+  },
+  {
+   "debt_id": "sanabel-d0220",
+   "date": "2026-08-30T01:58:27",
+   "amount_fils": 19100
+  },
+  {
+   "debt_id": "sanabel-d0516",
+   "date": "2026-11-27T14:03:15",
+   "amount_fils": 23000
+  },
+  {
+   "debt_id": "sanabel-d0084",
+   "date": "2026-06-29T22:44:08",
+   "amount_fils": 12000
+  },
+  {
+   "debt_id": "sanabel-d0215",
+   "date": "2026-08-24T16:30:09",
+   "amount_fils": 10350
+  },
+  {
+   "debt_id": "sanabel-d0171",
+   "date": "2026-08-12T12:55:15",
+   "amount_fils": 31300
+  },
+  {
+   "debt_id": "sanabel-d0093",
+   "date": "2026-07-13T05:05:50",
+   "amount_fils": 11950
+  },
+  {
+   "debt_id": "sanabel-d0259",
+   "date": "2026-09-17T12:42:42",
+   "amount_fils": 3550
+  },
+  {
+   "debt_id": "sanabel-d0348",
+   "date": "2026-10-15T16:56:16",
+   "amount_fils": 21500
+  },
+  {
+   "debt_id": "sanabel-d0090",
+   "date": "2026-07-05T22:33:20",
+   "amount_fils": 25550
+  },
+  {
+   "debt_id": "sanabel-d0094",
+   "date": "2026-07-25T04:56:37",
+   "amount_fils": 4700
+  },
+  {
+   "debt_id": "sanabel-d0509",
+   "date": "2026-11-29T19:40:32",
+   "amount_fils": 20000
+  },
+  {
+   "debt_id": "sanabel-d0113",
+   "date": "2026-08-11T17:17:10",
+   "amount_fils": 8150
+  },
+  {
+   "debt_id": "sanabel-d0366",
+   "date": "2026-10-01T04:11:27",
+   "amount_fils": 28950
+  },
+  {
+   "debt_id": "sanabel-d0110",
+   "date": "2026-07-22T13:21:29",
+   "amount_fils": 6900
+  },
+  {
+   "debt_id": "sanabel-d0353",
+   "date": "2026-10-03T07:17:17",
+   "amount_fils": 10700
+  },
+  {
+   "debt_id": "sanabel-d0184",
+   "date": "2026-08-06T01:50:22",
+   "amount_fils": 27000
+  },
+  {
+   "debt_id": "sanabel-d0207",
+   "date": "2026-08-08T00:00:06",
+   "amount_fils": 24750
+  },
+  {
+   "debt_id": "sanabel-d0445",
+   "date": "2026-11-04T09:11:24",
+   "amount_fils": 27150
+  },
+  {
+   "debt_id": "sanabel-d0434",
+   "date": "2026-10-26T21:27:38",
+   "amount_fils": 6000
+  },
+  {
+   "debt_id": "sanabel-d0267",
+   "date": "2026-09-12T00:42:37",
+   "amount_fils": 29150
+  },
+  {
+   "debt_id": "sanabel-d0122",
+   "date": "2026-07-14T15:28:53",
+   "amount_fils": 18000
+  },
+  {
+   "debt_id": "sanabel-d0129",
+   "date": "2026-08-05T16:47:01",
+   "amount_fils": 4300
+  },
+  {
+   "debt_id": "sanabel-d0135",
+   "date": "2026-08-04T20:07:16",
+   "amount_fils": 5850
+  },
+  {
+   "debt_id": "sanabel-d0294",
+   "date": "2026-10-01T21:53:14",
+   "amount_fils": 18700
+  },
+  {
+   "debt_id": "sanabel-d0144",
+   "date": "2026-08-10T20:51:02",
+   "amount_fils": 11500
+  },
+  {
+   "debt_id": "sanabel-d0295",
+   "date": "2026-09-13T14:55:19",
+   "amount_fils": 21500
+  },
+  {
+   "debt_id": "sanabel-d0359",
+   "date": "2026-09-26T15:19:56",
+   "amount_fils": 15300
+  },
+  {
+   "debt_id": "sanabel-d0148",
+   "date": "2026-07-17T17:48:08",
+   "amount_fils": 27700
+  },
+  {
+   "debt_id": "sanabel-d0251",
+   "date": "2026-08-16T18:35:18",
+   "amount_fils": 5750
+  },
+  {
+   "debt_id": "sanabel-d0491",
+   "date": "2026-11-06T14:00:31",
+   "amount_fils": 29100
+  },
+  {
+   "debt_id": "sanabel-d0226",
+   "date": "2026-08-19T11:15:06",
+   "amount_fils": 18950
+  },
+  {
+   "debt_id": "sanabel-d0517",
+   "date": "2026-11-30T09:27:37",
+   "amount_fils": 4500
+  },
+  {
+   "debt_id": "sanabel-d0155",
+   "date": "2026-08-01T14:40:12",
+   "amount_fils": 19600
+  },
+  {
+   "debt_id": "sanabel-d0185",
+   "date": "2026-08-03T20:02:15",
+   "amount_fils": 28200
+  },
+  {
+   "debt_id": "sanabel-d0212",
+   "date": "2026-09-05T18:04:42",
+   "amount_fils": 20300
+  },
+  {
+   "debt_id": "sanabel-d0235",
+   "date": "2026-08-23T00:18:05",
+   "amount_fils": 24400
+  },
+  {
+   "debt_id": "sanabel-d0410",
+   "date": "2026-10-17T23:18:05",
+   "amount_fils": 11300
+  },
+  {
+   "debt_id": "sanabel-d0444",
+   "date": "2026-11-07T17:53:49",
+   "amount_fils": 12000
+  }
+ ]
+}
