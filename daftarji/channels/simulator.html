@@ -120,6 +120,8 @@
   .compose { display: flex; gap: 8px; padding: 10px 14px 14px; align-items: center; }
   .compose .attach { flex: none; width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--line); background: #fff; font-size: 19px; }
   .compose .attach:hover { border-color: var(--brand-2); }
+  .compose .mic.on { background: #fee2e2; border-color: #ef4444; animation: micpulse 1.2s ease-in-out infinite; }
+  @keyframes micpulse { 0%,100% { box-shadow: 0 0 0 0 rgba(239,68,68,.45); } 50% { box-shadow: 0 0 0 8px rgba(239,68,68,0); } }
   .compose input { flex: 1; min-width: 0; font-size: 15px; border: 1px solid var(--line); background: #f7f9f9; border-radius: 999px; padding: 12px 18px; outline: none; transition: .15s; }
   .compose input:focus { border-color: var(--brand-2); background: #fff; box-shadow: 0 0 0 4px rgba(20,184,166,.12); }
   .compose .send { flex: none; height: 46px; border: 0; background: var(--brand); color: #fff; border-radius: 999px; padding: 0 22px; font-weight: 600; }
@@ -219,6 +221,7 @@
     <form class="compose" id="form">
       <button type="button" class="attach" id="attach" title="ابعت كشف البنك (CSV أو Excel أو PDF)" aria-label="إرفاق كشف البنك">📎</button>
       <input type="file" id="file" accept=".csv,.xlsx,.xls,.pdf" hidden>
+      <button type="button" class="attach mic" id="mic" title="احكي بصوتك (عربي)" aria-label="تحدّث بدل الكتابة" hidden>🎤</button>
       <input id="input" autocomplete="off" placeholder="احكيلي شو بدك… مثلًا: سجّل على أبو أحمد ليرتين">
       <button class="send">إرسال</button>
     </form>
@@ -409,6 +412,36 @@ function setSample() {
 }
 function setPhoneShop() { setSample(); $("phone-shop").textContent = $("shop").selectedOptions[0]?.textContent.split(" · ")[0] || "المحل"; }
 $("shop").onchange = async () => { shop = $("shop").value; setPhoneShop(); resetView(); await loadExamples(); await poll(); };
+// Speech to text with the browser's own recognizer (Chrome, Edge, Safari). The words land in the
+// box for the owner to check and send: nothing is sent by voice alone.
+(() => {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) return;  // e.g. Firefox: the mic button stays hidden
+  const mic = $("mic"), input = $("input");
+  mic.hidden = false;
+  let rec = null, before = "";
+  mic.onclick = () => {
+    if (rec) { rec.stop(); return; }
+    rec = new SR();
+    rec.lang = "ar-JO"; rec.interimResults = true; rec.continuous = false;
+    before = input.value ? input.value.trim() + " " : "";
+    rec.onresult = (e) => {
+      let text = "";
+      for (const r of e.results) text += r[0].transcript;
+      input.value = before + text;
+    };
+    rec.onerror = (e) => {
+      if (e.error === "not-allowed" || e.error === "service-not-allowed")
+        input.placeholder = "اسمح للمتصفح يستخدم المايك عشان تحكي بصوتك";
+      else if (e.error === "no-speech") input.placeholder = "ما سمعت إشي… اضغط 🎤 واحكي";
+    };
+    rec.onend = () => { rec = null; mic.classList.remove("on"); mic.textContent = "🎤"; input.focus(); };
+    rec.start();
+    mic.classList.add("on"); mic.textContent = "⏹";
+    input.placeholder = "عم بسمعك… احكي وبعدين راجع واضغط إرسال";
+  };
+})();
+
 $("form").onsubmit = async (e) => {
   e.preventDefault();
   const text = $("input").value.trim();
