@@ -14,13 +14,12 @@ import json
 import logging
 import os
 import time
-from datetime import datetime
 from pathlib import Path
 from urllib.parse import quote
 
 import httpx
 
-from daftarji.config import ROOT, TODAY
+from daftarji.config import ROOT, TODAY, local_now
 from daftarji.money import fmt
 
 log = logging.getLogger("daftarji.sheets")
@@ -139,7 +138,7 @@ class SheetsMirror:
                                   (shop, p.get("ref"))).fetchone()
             fils, detail = (t["amount_fils"] if t else None), f"حوالة {p.get('ref')} من {t['sender'] if t else ''}"
         what = KIND_AR.get(action["kind"], action["kind"]) + (" (تراجع)" if event == "undone" else "")
-        self.journal.append([datetime.now().strftime("%Y-%m-%d %H:%M:%S"), self.L.shop(shop)["name_ar"], what, name,
+        self.journal.append([local_now().strftime("%Y-%m-%d %H:%M:%S"), self.L.shop(shop)["name_ar"], what, name,
                              fmt(fils) if fils else "", detail, action["id"], actor])
         self.dirty.add(shop)
 
@@ -154,7 +153,7 @@ class SheetsMirror:
         rows = sorted(([customers[cid]["ledger_name"], sum(d.remaining_fils for d in ds), len(ds),
                         min(d.date for d in ds).strftime("%d/%m/%Y")] for cid, ds in per.items()),
                       key=lambda r: -r[1])
-        stamp = f"{TODAY:%d/%m/%Y} · {datetime.now():%H:%M}"
+        stamp = f"{TODAY:%d/%m/%Y} · {local_now():%H:%M}"
         tab = self.balances_tab(shop)
         self.client.ensure_tab(tab, BALANCE_HEADER)
         self.client.write(tab, [BALANCE_HEADER] + [[r[0], fmt(r[1]), r[2], r[3], stamp] for r in rows])

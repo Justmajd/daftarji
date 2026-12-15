@@ -13,7 +13,7 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 from typing import Callable
 
-from daftarji.config import DATA_DIR, DB_PATH, OVERDUE_DAYS, REMINDER_COOLDOWN_DAYS, TODAY
+from daftarji.config import DATA_DIR, DB_PATH, OVERDUE_DAYS, REMINDER_COOLDOWN_DAYS, TODAY, local_now
 from daftarji.matching.engine import Debt
 
 SCHEMA = """
@@ -172,7 +172,7 @@ class Ledger:
 
     def audit(self, shop_id: str, actor: str, action: str, detail: dict):
         self.db.execute("INSERT INTO audit(ts,shop_id,actor,action,detail) VALUES(?,?,?,?,?)",
-                        (datetime.now().isoformat(timespec="seconds"), shop_id, actor, action,
+                        (local_now().isoformat(timespec="seconds"), shop_id, actor, action,
                          json.dumps(detail, ensure_ascii=False)))
         self.db.commit()
 
@@ -183,7 +183,7 @@ class Ledger:
         cur = self.db.execute(
             "INSERT INTO actions(shop_id,kind,payload,summary,score,created_at) VALUES(?,?,?,?,?,?)",
             (shop_id, kind, json.dumps(payload, ensure_ascii=False), summary, score,
-             datetime.now().isoformat(timespec="seconds")))
+             local_now().isoformat(timespec="seconds")))
         self.db.commit()
         self.audit(shop_id, "agent", f"propose:{kind}", {"action_id": cur.lastrowid, **payload})
         return cur.lastrowid
@@ -192,7 +192,7 @@ class Ledger:
         a = self.action(action_id)
         if a["status"] != "pending":
             return {"ok": False, "error": f"هذا الطلب {a['status']} مسبقًا"}
-        now = datetime.now().isoformat(timespec="seconds")
+        now = local_now().isoformat(timespec="seconds")
         if not approve:
             self.db.execute("UPDATE actions SET status='rejected', decided_at=?, decided_by=? WHERE id=?",
                             (now, actor, action_id))

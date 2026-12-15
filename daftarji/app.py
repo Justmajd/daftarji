@@ -186,12 +186,24 @@ def weekly(body: ShopOnly):
 
 @app.post("/api/reset")
 def reset():
-    from daftarji.cli import prepare_demo
+    import sqlite3
+    import threading
+    from daftarji.cli import prepare_demo, snapshot_path
 
     with lock:
-        prepare_demo()
+        snap = snapshot_path()
+        if snap.exists():  # fast path: copy the clean demo back (a full rebuild takes minutes on a small server)
+            src = sqlite3.connect(snap)
+            src.backup(ledger.db)
+            src.close()
+        else:
+            prepare_demo()
         memory.messages.clear()
-        _sync_sheet()
+    def resync():
+        with lock:
+            _sync_sheet()
+
+    threading.Thread(target=resync, daemon=True).start()
     return {"ok": True}
 
 
@@ -221,7 +233,7 @@ def start_scheduler():
     def loop():
         done = None
         while True:
-            now = datetime.now()
+            now = config.local_now()
             if now.weekday() == 5 and now.hour == 9 and done != now.date():  # Saturday 9:00
                 done = now.date()
                 for shop in ledger.shops():

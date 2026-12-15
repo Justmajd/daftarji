@@ -2,8 +2,9 @@
 both implement it, so the agent code is the same for both."""
 from __future__ import annotations
 
-from datetime import datetime
 from threading import Lock
+
+from daftarji.config import local_now
 
 MAX_BUTTONS = 3  # WhatsApp interactive reply buttons allow at most 3
 
@@ -59,7 +60,7 @@ class MemoryChannel(Channel):
     def _add(self, shop_id: str, msg: dict):
         with self._lock:
             self._n += 1
-            msg.update(id=self._n, ts=datetime.now().strftime("%H:%M"))
+            msg.update(id=self._n, ts=local_now().strftime("%H:%M"))
             self.messages.setdefault(shop_id, []).append(msg)
 
     def owner_said(self, shop_id: str, text: str):

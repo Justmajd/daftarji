@@ -13,6 +13,11 @@ import sys
 from daftarji.config import DATA_DIR, DB_PATH
 
 
+def snapshot_path():
+    """A copy of the freshly prepared demo: «إعادة ضبط العرض» restores it in a second instead of rebuilding."""
+    return DB_PATH.with_name(DB_PATH.stem + ".clean.db")
+
+
 def prepare_demo(live_month: str = "2026-11"):
     from daftarji.ingest.statements import ingest
     from daftarji.ledger.store import Ledger
@@ -37,6 +42,11 @@ def prepare_demo(live_month: str = "2026-11"):
         L.db.execute("DELETE FROM audit WHERE actor='agent' OR actor='history'")
         L.db.commit()
         print(f"{shop['id']}: {len(txs)} past transfers reconciled, {len(L.alias_memory(shop['id']))} aliases known")
+    import sqlite3
+    L.db.commit()
+    snap = sqlite3.connect(snapshot_path())
+    L.db.backup(snap)
+    snap.close()
     print(f"ledger ready at {DB_PATH}")
 
 

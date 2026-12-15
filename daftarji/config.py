@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 import os
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
 
 from dotenv import load_dotenv
@@ -22,6 +22,18 @@ MAX_MESSAGE_CHARS = 500
 
 # The synthetic data ends on 30 Nov 2026, so the demo "today" is 1 Dec 2026.
 TODAY = date.fromisoformat(os.getenv("DAFTARJI_TODAY", "2026-12-01"))
+
+# Clock shown to the owner and written to the sheet: Jordan time, whatever the server's timezone is.
+try:
+    from zoneinfo import ZoneInfo
+    LOCAL_TZ = ZoneInfo(os.getenv("DAFTARJI_TZ", "Asia/Amman"))
+except Exception:  # noqa: BLE001 — no tz database: fall back to the server clock
+    LOCAL_TZ = None
+
+
+def local_now() -> datetime:
+    return datetime.now(LOCAL_TZ).replace(tzinfo=None) if LOCAL_TZ else datetime.now()
+
 
 # Confidence bands (see proposal, step 5)
 HIGH, MEDIUM = 85, 60
