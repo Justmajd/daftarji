@@ -563,3 +563,104 @@ def test_google_outage_never_blocks_an_approval(ledger):
     assert ledger.action(aid)["status"] == "executed"                 # the ledger changed anyway
     assert "ما قدرت أكتب على جوجل شيت" in ch.messages["sanabel"][-1]["text"]
     assert len(mirror.journal) == 1                                     # kept for the next try
+
+
+# ---------------------------------------------------------------- names, memory, fast start
+def _agent(ledger, use_llm=False):
+    from daftarji.agent.agent import Agent
+    from daftarji.channels.base import MemoryChannel
+    ch = MemoryChannel()
+    return Agent(ledger, ch, use_llm=use_llm), ch
+
+
+def test_new_name_never_lands_on_a_look_alike(ledger):
+    """«رامي التل» was silently proposed on «أبو رامي الشرع»."""
+    agent, ch = _agent(ledger)
+    agent.handle_text("yasmine", "سجّل على رامي التل ثلاث ليرات")
+    assert ledger.pending("yasmine") == []
+    card = ch.messages["yasmine"][-1]
+    assert [b["label"] for b in card["buttons"]][-1] == "➕ زبون جديد"
+    agent.handle_button("yasmine", card["buttons"][-1]["id"])
+    [a] = ledger.pending("yasmine")
+    assert a["payload"]["new_customer_name"] == "رامي التل" and a["payload"]["amount_fils"] == 3000
+    ledger.decide(a["id"], True)
+    assert agent.tools.resolve_customer("yasmine", "رامي التل")["customer"]["ledger_name"] == "رامي التل"
+
+
+def test_picking_the_similar_customer_uses_that_customer(ledger):
+    agent, ch = _agent(ledger)
+    agent.handle_text("yasmine", "سجّل على رامي التل ثلاث ليرات")
+    first = ch.messages["yasmine"][-1]["buttons"][0]
+    agent.handle_button("yasmine", first["id"])
+    [a] = ledger.pending("yasmine")
+    assert a["payload"]["customer_id"] == first["id"].split(":")[2]
+    agent.handle_button("yasmine", first["id"])          # an old card does nothing the second time
+    assert len(ledger.pending("yasmine")) == 1
+
+
+def test_every_ledger_name_still_finds_its_customer(ledger):
+    agent, _ = _agent(ledger)
+    for shop in SHOPS:
+        for c in ledger.customers(shop).values():
+            r = agent.tools.resolve_customer(shop, c["ledger_name"])
+            found = [r["customer"]] if "customer" in r else r["ambiguous"]
+            assert c["ledger_name"] in [x["ledger_name"] for x in found]
+
+
+def test_no_reminders_left_gets_an_answer(ledger):
+    agent, ch = _agent(ledger)
+    agent.tools.propose_reminders("yasmine", limit=500)
+    agent.handle_text("yasmine", "جهّز تذكيرات للي صارلهم أكثر من شهر")
+    assert ch.messages["yasmine"][-1]["text"].startswith("ما في تذكيرات جديدة")
+
+
+def test_agent_can_withdraw_only_its_own_waiting_cards(ledger):
+    agent, ch = _agent(ledger)
+    aid = agent.tools.propose_add_debt("yasmine", "سامي الخوالدة", "خمس ليرات")["action_id"]
+    assert not agent.tools.withdraw_proposal("qalam", aid)["ok"]      # another shop's
+    assert agent.tools.withdraw_proposal("yasmine", aid)["ok"]
+    assert ledger.pending("yasmine") == [] and ch.messages["yasmine"][-1]["answered"]
+    done = agent.tools.propose_add_debt("yasmine", "سامي الخوالدة", "خمس ليرات")["action_id"]
+    ledger.decide(done, True)
+    assert not agent.tools.withdraw_proposal("yasmine", done)["ok"]   # approved: only the owner can undo
+
+
+def test_model_sees_the_earlier_messages_of_the_same_shop_only(ledger, monkeypatch):
+    import types
+    import openai
+    seen = []
+
+    class FakeClient:
+        def __init__(self, **kw):
+            self.chat = types.SimpleNamespace(completions=types.SimpleNamespace(create=self.create))
+
+        def create(self, model, messages, tools, tool_choice):
+            seen.append(list(messages))
+            return types.SimpleNamespace(choices=[types.SimpleNamespace(
+                message=types.SimpleNamespace(content="أبو محمد أكثر واحد.", tool_calls=None))])
+
+    monkeypatch.setattr(openai, "OpenAI", FakeClient)
+    agent, _ = _agent(ledger, use_llm=True)
+    agent.handle_text("yasmine", "مين أكثر واحد عليه دين؟")
+    agent.handle_text("yasmine", "ابعتله تذكير")
+    agent.handle_text("qalam", "مرحبا")
+    assert [m["content"] for m in seen[1][1:]] == ["مين أكثر واحد عليه دين؟", "أبو محمد أكثر واحد.", "ابعتله تذكير"]
+    assert len(seen[2]) == 2
+    ledger.reset_from_seeds()
+    assert ledger.recent_chat("yasmine", 10) == []
+
+
+def test_prepared_demo_copy_is_up_to_date():
+    """If this fails, run: python -m daftarji.cli build-demo"""
+    import gzip
+    from daftarji.cli import PREPARED, _fingerprint
+    assert json.loads(gzip.decompress(PREPARED.read_bytes()))["fingerprint"] == _fingerprint()
+
+
+def test_unread_statement_is_not_reported_as_no_payment(ledger):
+    """The customer had paid, but the month's statement was still unread and the answer was «ما حوّل»."""
+    agent, ch = _agent(ledger)
+    agent.handle_text("yasmine", "هل حوّل سامي الخوالدة؟")
+    assert ch.messages["yasmine"][-1]["text"].startswith("ما بقدر أأكدلك")
+    agent.tools.close_month("yasmine", "2026-11")
+    assert "warning" not in agent.tools.check_transfers_from("yasmine", "سامي الخوالدة", days=30)

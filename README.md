@@ -32,7 +32,7 @@ Other messages to try:
 
 [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/Justmajd/daftarji)
 
-The repo has a `render.yaml` Blueprint. On Render choose **New → Blueprint**, pick this repo, and paste a DeepSeek key when asked (or leave it empty to use the offline planner). The demo data is rebuilt on every start. On a public site, model calls are capped at 200 per hour (`DAFTARJI_LLM_PER_HOUR`); past that, the offline planner answers. Messages longer than 500 characters are cut. The free plan sleeps when idle, so the first visit can take about a minute.
+The repo has a `render.yaml` Blueprint. On Render choose **New → Blueprint**, pick this repo, and paste a DeepSeek key when asked (or leave it empty to use the offline planner). Every start restores a fresh demo from `data/demo_ledger.json.gz` in under a second (after changing the data, refresh it with `python -m daftarji.cli build-demo`). On a public site, model calls are capped at 200 per hour (`DAFTARJI_LLM_PER_HOUR`); past that, the offline planner answers. Messages longer than 500 characters are cut. The free plan sleeps when idle, so the first visit can take about a minute.
 
 ## Sending a bank statement
 
@@ -60,7 +60,7 @@ The model plans the steps and calls the tools. It never does arithmetic: amounts
 ## Checks
 
 ```bash
-.venv/bin/python -m pytest -q          # 48 tests: formats, dialect, approval gate, matching, agent loop, WhatsApp, Google Sheets, report, uploads
+.venv/bin/python -m pytest -q          # 56 tests: formats, dialect, approval gate, matching, agent loop, WhatsApp, Google Sheets, report, uploads
 .venv/bin/python -m daftarji.cli eval  # matching accuracy month by month against the ground truth
 ```
 

@@ -35,6 +35,8 @@ CREATE TABLE IF NOT EXISTS audit(id INTEGER PRIMARY KEY AUTOINCREMENT, ts TEXT, 
     action TEXT, detail TEXT);
 CREATE TABLE IF NOT EXISTS state(shop_id TEXT PRIMARY KEY, data TEXT);
 CREATE TABLE IF NOT EXISTS batches(id INTEGER PRIMARY KEY AUTOINCREMENT, shop_id TEXT, action_ids TEXT);
+CREATE TABLE IF NOT EXISTS chat(id INTEGER PRIMARY KEY AUTOINCREMENT, shop_id TEXT, role TEXT, text TEXT);
+CREATE INDEX IF NOT EXISTS payments_by_debt ON payments(debt_id);
 """
 
 
@@ -69,7 +71,7 @@ class Ledger:
 
     def reset_from_seeds(self, shops_dir: Path = DATA_DIR / "shops"):
         for t in ("shops", "customers", "debts", "payments", "transfers", "aliases", "actions",
-                  "reminders", "audit", "state", "batches"):
+                  "reminders", "audit", "state", "batches", "chat"):
             self.db.execute(f"DELETE FROM {t}")
         for seed_path in sorted(shops_dir.glob("*/ledger_seed.json")):
             seed = json.loads(seed_path.read_text(encoding="utf-8"))
@@ -149,6 +151,15 @@ class Ledger:
     def set_state(self, shop_id: str, data: dict):
         self.db.execute("INSERT OR REPLACE INTO state VALUES(?,?)", (shop_id, json.dumps(data, ensure_ascii=False)))
         self.db.commit()
+
+    def remember(self, shop_id: str, role: str, text: str):
+        """One line of the conversation, so the next message can refer to it («ابعتله تذكير»)."""
+        self.db.execute("INSERT INTO chat(shop_id,role,text) VALUES(?,?,?)", (shop_id, role, text))
+        self.db.commit()
+
+    def recent_chat(self, shop_id: str, limit: int) -> list[dict]:
+        rows = self.db.execute("SELECT role, text FROM chat WHERE shop_id=? ORDER BY id DESC LIMIT ?", (shop_id, limit))
+        return [{"role": r["role"], "content": r["text"]} for r in rows][::-1]
 
     def create_batch(self, shop_id: str, action_ids: list[int]) -> int:
         """Short id for a group of actions (WhatsApp button payloads are limited to 256 chars)."""

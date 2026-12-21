@@ -21,7 +21,7 @@ from daftarji.channels.base import MemoryChannel, TeeChannel
 from daftarji.channels.whatsapp import WhatsAppChannel, WhatsAppConfig, parse_webhook, verify_signature
 from daftarji.ingest.uploads import MAX_BYTES, UploadError, save_upload
 from daftarji.channels.sheets import SheetsClient, SheetsConfig, SheetsMirror
-from daftarji.ledger.store import Ledger
+from daftarji.ledger.store import SCHEMA, Ledger
 
 log = logging.getLogger("daftarji")
 app = FastAPI(title="Daftarji")
@@ -210,6 +210,7 @@ def reset():
             src = sqlite3.connect(snap)
             src.backup(ledger.db)
             src.close()
+            ledger.db.executescript(SCHEMA)  # a copy made by an older version may lack a table
         else:
             prepare_demo()
         memory.messages.clear()

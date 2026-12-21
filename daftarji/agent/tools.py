@@ -54,6 +54,20 @@ def _latest_year_for(month: int) -> str:
     return f"{year}-{month:02d}"
 
 
+KUNYA = ("ابو", "ام")
+
+
+def _name_words(name: str) -> list[str]:
+    return [re.sub(r"^ال(?=..)", "", w) for w in norm_ar(name).split()]
+
+
+def _contains_name(ledger: list[str], said: list[str]) -> bool:
+    """Every word said is in the ledger name, and «رامي» alone never means his father «أبو رامي»."""
+    if ledger[0] in KUNYA and said[0] not in KUNYA and ledger[1:2] and ledger[1] in said:
+        return False
+    return all(w in ledger for w in said)
+
+
 class Tools:
     def __init__(self, ledger: Ledger, channel: Channel):
         self.L, self.ch = ledger, channel
@@ -72,17 +86,28 @@ class Tools:
         return [(customers[cid], score) for _, score, cid in hits[:limit]]
 
     def resolve_customer(self, shop: str, name: str) -> dict:
-        """Returns {'customer': ...} or {'ambiguous': [...]} or {'none': True}."""
-        hits = self.find_customers(shop, name)
-        if not hits or hits[0][1] < 75:
+        """Returns {'customer': ...}, {'ambiguous': [...]}, {'similar': [...]} or {'none': True}.
+
+        A customer is taken as meant only when every word the owner said is in the ledger name
+        («سامي» → «سامي الخوالدة»). A name that merely looks alike («رامي التل» / «أبو رامي الشرع»)
+        is 'similar': money must never land on a look-alike, so the owner is asked."""
+        said = _name_words(name)
+        if not said:
             return {"none": True}
-        exact = [c for c, s in hits if norm_ar(c["ledger_name"]) == norm_ar(name)]
+        customers = self.L.customers(shop).values()
+        exact = [c for c in customers if _name_words(c["ledger_name"]) == said]
         if exact:
-            return {"customer": exact[0]}
-        close = [c for c, s in hits if s >= 75 and hits[0][1] - s < 5]
-        if len(close) > 1:
-            return {"ambiguous": close}
-        return {"customer": hits[0][0]}
+            return {"customer": exact[0]} if len(exact) == 1 else {"ambiguous": exact[:3]}
+        meant = [c for c in customers if _contains_name(_name_words(c["ledger_name"]), said)]
+        if meant:
+            return {"customer": meant[0]} if len(meant) == 1 else {"ambiguous": meant[:3]}
+        similar = [c for c, s in self.find_customers(shop, name) if s >= 75 and any(
+            fuzz.ratio(a, b) >= 80 for a in said for b in _name_words(c["ledger_name"]) if a not in KUNYA)]
+        return {"similar": similar} if similar else {"none": True}
+
+    @staticmethod
+    def _candidates(r: dict) -> list[str]:
+        return [c["ledger_name"] for c in r.get("ambiguous") or r.get("similar") or []]
 
     def _debts_text(self, debts) -> str:
         return "، ".join(f"{fmt(d.remaining_fils)} من {d.date:%d/%m}" for d in debts[:4]) + (
@@ -229,7 +254,7 @@ class Tools:
     def customer_balance(self, shop: str, name: str) -> dict:
         r = self.resolve_customer(shop, name)
         if "customer" not in r:
-            return {"found": False, "candidates": [c["ledger_name"] for c in r.get("ambiguous", [])]}
+            return {"found": False, "candidates": self._candidates(r)}
         c = r["customer"]
         bal, debts = self.L.balance(shop, c["id"])
         return {"found": True, "name": c["ledger_name"], "balance": fmt(bal),
@@ -260,7 +285,7 @@ class Tools:
     def check_transfers_from(self, shop: str, name: str, days: int = 14) -> dict:
         r = self.resolve_customer(shop, name)
         if "customer" not in r:
-            return {"found": False, "candidates": [c["ledger_name"] for c in r.get("ambiguous", [])]}
+            return {"found": False, "candidates": self._candidates(r)}
         c = r["customer"]
         aliases = {a for a, cid in self.L.alias_memory(shop).items() if cid == c["id"]}
         since = (TODAY - timedelta(days=days)).isoformat()
@@ -271,16 +296,28 @@ class Tools:
             if t["alias"] in aliases or sim >= 0.7:
                 hits.append({"date": t["date"], "amount": fmt(t["amount_fils"]), "sender": t["sender"],
                              "status": t["status"]})
-        return {"found": True, "name": c["ledger_name"], "days": days, "transfers": hits}
+        out = {"found": True, "name": c["ledger_name"], "days": days, "transfers": hits}
+        last = self.L.db.execute("SELECT MAX(date) m FROM transfers WHERE shop_id=?", (shop,)).fetchone()["m"] or ""
+        if last < (TODAY - timedelta(days=7)).isoformat():  # silence in the ledger is not proof he didn't pay
+            out["statements_read_until"] = last
+            out["warning"] = (f"Statements after {last or 'the start'} have NOT been read. Do not say the customer sent "
+                              "nothing; say you can't know until the owner closes the month or sends the statement.")
+        return out
 
     # ------------------------------------------------------------ propose tools (need approval)
-    def propose_add_debt(self, shop: str, name: str, amount_phrase: str, note: str = "") -> dict:
+    def propose_add_debt(self, shop: str, name: str, amount_phrase: str, note: str = "",
+                         new_customer: bool = False) -> dict:
         fils = parse_money_phrase(amount_phrase)
         if not fils:
             return {"ok": False, "error": f"ما فهمت المبلغ «{amount_phrase}»"}
         r = self.resolve_customer(shop, name)
-        if "ambiguous" in r:
-            return {"ok": False, "ambiguous": [c["ledger_name"] for c in r["ambiguous"]]}
+        is_exact = "customer" in r and _name_words(r["customer"]["ledger_name"]) == _name_words(name)
+        if new_customer and not is_exact:
+            r = {"none": True}
+        if self._candidates(r):
+            return {"ok": False, "error": "no customer has exactly this name", "candidates": self._candidates(r)}
+        if not name.strip():
+            return {"ok": False, "error": "مين الزبون؟ اكتب اسمه مع المبلغ."}
         payload = {"amount_fils": fils, "note": note, "date": TODAY.isoformat()}
         if "customer" in r:
             payload["customer_id"] = r["customer"]["id"]
@@ -298,8 +335,7 @@ class Tools:
                              ref: str | None = None) -> dict:
         r = self.resolve_customer(shop, name)
         if "customer" not in r:
-            return {"ok": False, "error": "customer not found",
-                    "candidates": [c["ledger_name"] for c in r.get("ambiguous", [])]}
+            return {"ok": False, "error": "ما لقيت هالاسم بالدفتر.", "candidates": self._candidates(r)}
         c = r["customer"]
         if ref:
             ts = [dict(self.L.db.execute("SELECT * FROM transfers WHERE shop_id=? AND ref=?", (shop, ref)).fetchone())]
@@ -336,13 +372,15 @@ class Tools:
                           names: list[str] | None = None) -> dict:
         shop_name = self.L.shop(shop)["name_ar"]
         overdue = self.list_overdue(shop, days)["customers"]
-        not_found = []
+        not_found, similar, drafted = [], {}, []
         if names:  # only the customers the owner asked about
             wanted = set()
             for n in names:
                 r = self.resolve_customer(shop, n)
                 if "customer" in r:
                     wanted.add(r["customer"]["id"])
+                elif self._candidates(r):
+                    similar[n] = self._candidates(r)
                 else:
                     not_found.append(n)
             overdue = [r for r in overdue if r["customer_id"] in wanted]
@@ -368,8 +406,25 @@ class Tools:
             self.ch.send_card(shop, f"✉️ مسودة تذكير لـ «{r['name']}» (عليه {r['overdue']} أقدم من {days} يوم):\n\n{text}",
                               [(f"a:{aid}:approve", "✅ أرسل"), (f"a:{aid}:reject", "⏸ لا هلأ")])
             made += 1
-        return {"drafts": made, "skipped_recently_reminded_or_already_drafted": skipped,
-                "overdue_customers": len(overdue), "names_not_found": not_found, "status": "waiting_for_owner"}
+            drafted.append({"action_id": aid, "name": r["name"]})
+        return {"drafts": made, "drafted": drafted, "skipped_recently_reminded_or_already_drafted": skipped,
+                "overdue_customers": len(overdue), "names_not_found": not_found,
+                "ask_owner_which_customer": similar, "status": "waiting_for_owner"}
+
+    def withdraw_proposal(self, shop: str, action_id: int) -> dict:
+        """The agent takes back its own waiting card (the owner corrected it). It can never approve one."""
+        try:
+            a = self.L.action(action_id)
+        except KeyError:
+            a = None
+        if not a or a["shop_id"] != shop or a["kind"] not in ("add_debt", "send_reminder"):
+            return {"ok": False, "error": "no such proposal"}
+        if a["status"] != "pending":
+            return {"ok": False, "error": f"already {a['status']}; the owner can press «تراجع» on it"}
+        self.L.decide(action_id, False, actor="agent")
+        if hasattr(self.ch, "mark_answered"):
+            self.ch.mark_answered(shop, f"a:{action_id}:", "withdrawn")
+        return {"ok": True, "withdrawn": a["summary"]}
 
     def parse_money(self, phrase: str) -> dict:
         fils = parse_money_phrase(phrase)
