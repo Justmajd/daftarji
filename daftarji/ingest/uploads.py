@@ -33,7 +33,7 @@ def clean_name(name: str, mime: str = "") -> str:
     return stem + ext
 
 
-def save_upload(shop: str, name: str, data: bytes, mime: str = "") -> Path:
+def save_upload(shop: str, name: str, data: bytes, mime: str = "", root: Path | None = None) -> Path:
     fname = clean_name(name, mime)
     if Path(fname).suffix not in ALLOWED:
         raise UploadError(f"«{name}» مش كشف بنك. ابعت ملف CSV أو Excel أو PDF.")
@@ -41,7 +41,7 @@ def save_upload(shop: str, name: str, data: bytes, mime: str = "") -> Path:
         raise UploadError("الملف فاضي.")
     if len(data) > MAX_BYTES:
         raise UploadError("الملف أكبر من 10 ميغا. ابعت كشف شهر واحد.")
-    folder = DATA_DIR / "uploads" / shop
+    folder = (root or DATA_DIR) / "uploads" / shop
     folder.mkdir(parents=True, exist_ok=True)
     path = folder / f"{datetime.now():%Y%m%d-%H%M%S-%f}-{fname}"
     path.write_bytes(data)

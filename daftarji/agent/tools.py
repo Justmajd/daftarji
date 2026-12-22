@@ -368,6 +368,61 @@ class Tools:
                           [(f"a:{aid}:approve", "✅ اعتمد"), (f"a:{aid}:reject", "❌ لا")])
         return {"ok": True, "action_id": aid, "status": "waiting_for_owner"}
 
+    def propose_cash_payment(self, shop: str, name: str, amount_phrase: str) -> dict:
+        """The customer paid in cash. Nothing changes until the owner approves."""
+        r = self.resolve_customer(shop, name)
+        if "customer" not in r:
+            return {"ok": False, "error": "ما لقيت هالاسم بالدفتر.", "candidates": self._candidates(r)}
+        c = r["customer"]
+        owed, debts = self.L.balance(shop, c["id"])
+        if not owed:
+            return {"ok": False, "error": f"{c['ledger_name']} ما عليه دين مفتوح"}
+        fils = parse_money_phrase(amount_phrase)
+        if not fils and re.search(r"(^|\s)(كل|كله|كلو|كامل|all)($|\s)", norm_ar(amount_phrase)):
+            fils = owed  # «دفع كل اللي عليه»
+        if not fils:
+            return {"ok": False, "error": f"قديش دفع؟ ما فهمت المبلغ «{amount_phrase}»"}
+        if fils > owed:
+            return {"ok": False, "error": f"{c['ledger_name']} عليه {fmt(owed)} د.أ بس، فما بقدر أسجّل دفعة {fmt(fils)}."}
+        aid = self.L.propose(shop, "cash_payment", {"customer_id": c["id"], "amount_fils": fils},
+                             f"دفعة كاش {fmt(fils)} من {c['ledger_name']}")
+        self.ch.send_card(shop, f"💵 دفعة *كاش*: {fmt(fils)} د.أ من «{c['ledger_name']}».\n"
+                                f"عليه {fmt(owed)}، وبعدها بيضل {fmt(owed - fils)}. بخصمها من أقدم دين. صح؟",
+                          [(f"a:{aid}:approve", "✅ سجّل"), (f"a:{aid}:reject", "❌ لا")])
+        return {"ok": True, "action_id": aid, "amount": fmt(fils), "customer": c["ledger_name"],
+                "status": "waiting_for_owner"}
+
+    def sales_summary(self, shop: str, start: str | None = None, end: str | None = None,
+                      month: str | None = None) -> dict:
+        """What the notebook and the bank statement know about a period. Counter cash sales are
+        recorded nowhere, so this is never the shop's total sales."""
+        if month:
+            first = date.fromisoformat(f"{month}-01")
+            last = (first + timedelta(days=32)).replace(day=1) - timedelta(days=1)
+        else:
+            last = date.fromisoformat(end or start or TODAY.isoformat())
+            first = date.fromisoformat(start) if start else last
+        span = (shop, first.isoformat(), last.isoformat())
+        def total(sql: str) -> tuple[int, int]:
+            r = self.L.db.execute(sql, span).fetchone()
+            return r["n"], r["t"]
+        debts = total("SELECT COUNT(*) n, COALESCE(SUM(amount_fils),0) t FROM debts "
+                      "WHERE shop_id=? AND date(date) BETWEEN ? AND ?")
+        cliq = total("SELECT COUNT(*) n, COALESCE(SUM(amount_fils),0) t FROM transfers "
+                     "WHERE shop_id=? AND amount_fils>0 AND date BETWEEN ? AND ?")
+        cash = total("SELECT COUNT(*) n, COALESCE(SUM(amount_fils),0) t FROM payments "
+                     "WHERE shop_id=? AND source='cash' AND date(date) BETWEEN ? AND ?")
+        out = {"from": first.isoformat(), "to": last.isoformat(),
+               "new_credit_sales": {"count": debts[0], "total": fmt(debts[1])},
+               "cliq_received": {"count": cliq[0], "total": fmt(cliq[1])},
+               "cash_paid_against_debts": {"count": cash[0], "total": fmt(cash[1])},
+               "note": "Total sales are UNKNOWN: counter cash sales are not recorded. Never add these up as sales."}
+        read = self.L.db.execute("SELECT MAX(date) m FROM transfers WHERE shop_id=?", (shop,)).fetchone()["m"] or ""
+        if first < TODAY and read < (min(last, TODAY - timedelta(days=1)) - timedelta(days=2)).isoformat():
+            out["statements_read_until"] = read
+            out["warning"] = "The bank statement for this period has NOT been fully read, so the CliQ figure is incomplete."
+        return out
+
     def propose_reminders(self, shop: str, days: int = OVERDUE_DAYS, limit: int = 8,
                           names: list[str] | None = None) -> dict:
         shop_name = self.L.shop(shop)["name_ar"]
@@ -417,7 +472,7 @@ class Tools:
             a = self.L.action(action_id)
         except KeyError:
             a = None
-        if not a or a["shop_id"] != shop or a["kind"] not in ("add_debt", "send_reminder"):
+        if not a or a["shop_id"] != shop or a["kind"] not in ("add_debt", "send_reminder", "cash_payment"):
             return {"ok": False, "error": "no such proposal"}
         if a["status"] != "pending":
             return {"ok": False, "error": f"already {a['status']}; the owner can press «تراجع» on it"}

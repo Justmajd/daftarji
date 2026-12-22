@@ -47,6 +47,7 @@ class ApprovalRequired(Exception):
 class Ledger:
     def __init__(self, path: Path = DB_PATH):
         path.parent.mkdir(parents=True, exist_ok=True)
+        self.files_dir: Path | None = None  # where this ledger's reports go (None: the data folder)
         self.db = sqlite3.connect(path, check_same_thread=False)
         self.db.row_factory = sqlite3.Row
         self._migrate_transfers_key()
@@ -299,7 +300,32 @@ def _exec_add_debt(L: Ledger, a: dict) -> dict:
 
 def _undo_add_debt(L: Ledger, a: dict):
     res = json.loads(a["result"])
+    if L.db.execute("SELECT 1 FROM payments WHERE shop_id=? AND debt_id=?", (a["shop_id"], res["debt_id"])).fetchone():
+        raise ValueError("في دفعة مخصومة من هالدين. تراجع عن الدفعة أول.")
     L.db.execute("DELETE FROM debts WHERE id=?", (res["debt_id"],))
+
+
+def _exec_cash_payment(L: Ledger, a: dict) -> dict:
+    """Cash the owner says was handed over: recorded against the oldest debts first."""
+    from daftarji.money import fmt
+    p, shop = a["payload"], a["shop_id"]
+    owed, debts = L.balance(shop, p["customer_id"])
+    if p["amount_fils"] > owed:
+        raise ValueError(f"المبلغ أكبر من رصيد الزبون هلأ ({fmt(owed)} د.أ)")
+    left, paid = p["amount_fils"], []
+    for d in debts:
+        take = min(left, d.remaining_fils)
+        if take <= 0:
+            break
+        L.db.execute("INSERT INTO payments(shop_id,debt_id,amount_fils,date,source,action_id) "
+                     "VALUES(?,?,?,?,'cash',?)", (shop, d.id, take, TODAY.isoformat(), a["id"]))
+        paid.append((d.id, take))
+        left -= take
+    return {"paid": paid}
+
+
+def _undo_cash_payment(L: Ledger, a: dict):
+    L.db.execute("DELETE FROM payments WHERE shop_id=? AND action_id=?", (a["shop_id"], a["id"]))
 
 
 def _refresh_reminder(L: Ledger, shop: str, p: dict) -> dict:
@@ -339,6 +365,6 @@ def _undo_send_reminder(L: Ledger, a: dict):
 
 
 EXECUTORS = {"apply_payment": _exec_apply_payment, "mark_not_debt": _exec_mark_not_debt,
-             "add_debt": _exec_add_debt, "send_reminder": _exec_send_reminder}
+             "add_debt": _exec_add_debt, "send_reminder": _exec_send_reminder, "cash_payment": _exec_cash_payment}
 UNDOERS = {"apply_payment": _undo_apply_payment, "mark_not_debt": _undo_mark_not_debt,
-           "add_debt": _undo_add_debt, "send_reminder": _undo_send_reminder}
+           "add_debt": _undo_add_debt, "send_reminder": _undo_send_reminder, "cash_payment": _undo_cash_payment}

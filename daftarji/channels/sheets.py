@@ -15,6 +15,7 @@ import logging
 import os
 import time
 from pathlib import Path
+from threading import RLock
 from urllib.parse import quote
 
 import httpx
@@ -29,7 +30,7 @@ JOURNAL = "السجل"
 JOURNAL_HEADER = ["الوقت", "المحل", "الإجراء", "الزبون", "المبلغ (د.أ)", "التفاصيل", "رقم الطلب", "بقرار"]
 BALANCE_HEADER = ["الزبون", "الرصيد (د.أ)", "عدد الديون المفتوحة", "أقدم دين مفتوح", "آخر تحديث"]
 KIND_AR = {"apply_payment": "ربط دفعة CliQ بدين", "add_debt": "دين جديد", "send_reminder": "إرسال تذكير",
-           "mark_not_debt": "تحويل مش عن دين"}
+           "mark_not_debt": "تحويل مش عن دين", "cash_payment": "دفعة كاش"}
 
 
 class SheetsConfig:
@@ -56,6 +57,7 @@ class SheetsClient:
 
     def __init__(self, cfg: SheetsConfig, http: httpx.Client | None = None, key: dict | None = None):
         self.cfg = cfg
+        self.lock = RLock()  # demo copies share one sheet: a tab is cleared and rewritten in one piece
         self.http = http or httpx.Client(timeout=30)
         self.key = key or json.loads(cfg.key_file.read_text())
         self._token, self._token_exp = "", 0.0
@@ -131,6 +133,8 @@ class SheetsMirror:
             detail = f"حوالة {p['ref']}"
         elif action["kind"] == "add_debt":
             fils, detail = p["amount_fils"], p.get("note", "")
+        elif action["kind"] == "cash_payment":
+            fils, detail = p["amount_fils"], "كاش"
         elif action["kind"] == "send_reminder":
             fils, detail = None, "رسالة تذكير بعد موافقة صاحب المحل"
         else:
@@ -162,6 +166,10 @@ class SheetsMirror:
         """Write what changed. Returns {'rows': n, 'shops': [...]}; raises if Google refuses."""
         if not self.journal and not self.dirty:
             return {"rows": 0, "shops": []}
+        with self.client.lock:
+            return self._write_changes()
+
+    def _write_changes(self) -> dict:
         rows, shops = self.journal, sorted(self.dirty)
         self.journal, self.dirty = [], set()
         appended = False
@@ -181,6 +189,7 @@ class SheetsMirror:
 
     def sync_all(self):
         """Full refresh of every shop's balances (server start, or `cli sync-sheet`)."""
-        self.client.ensure_tab(JOURNAL, JOURNAL_HEADER)
-        for s in self.L.shops():
-            self.write_balances(s["id"])
+        with self.client.lock:
+            self.client.ensure_tab(JOURNAL, JOURNAL_HEADER)
+            for s in self.L.shops():
+                self.write_balances(s["id"])

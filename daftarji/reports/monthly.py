@@ -193,7 +193,7 @@ def render(r: dict, path: Path) -> Path:
 
 
 def build(L: Ledger, shop: str, month: str) -> Path:
-    return render(compute(L, shop, month), DATA_DIR / "reports" / shop / f"{month}.pdf")
+    return render(compute(L, shop, month), (L.files_dir or DATA_DIR) / "reports" / shop / f"{month}.pdf")
 
 
 if __name__ == "__main__":

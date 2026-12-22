@@ -27,6 +27,10 @@ Other messages to try:
 - `سجّل على <name> ليرتين وبريزة`
 - `قديش على <name>؟`
 - `هل حوّل <name>؟`
+- `<name> دفع ليرتين كاش` (a cash payment; waits for approval like everything else)
+- `قديش بعت امبارح؟` (what is in the notebook and the statement; counter cash sales are not recorded, and it says so)
+
+On the website each browser gets its own copy of the notebook, so visitors never change each other's numbers (`DAFTARJI_PER_VISITOR=0` shares one). Idle copies are dropped after a few hours. The Google Sheet, when connected, is shared: each balances tab shows whoever approved last.
 
 ## Put it online (Render)
 
@@ -60,7 +64,7 @@ The model plans the steps and calls the tools. It never does arithmetic: amounts
 ## Checks
 
 ```bash
-.venv/bin/python -m pytest -q          # 56 tests: formats, dialect, approval gate, matching, agent loop, WhatsApp, Google Sheets, report, uploads
+.venv/bin/python -m pytest -q          # 66 tests: formats, dialect, approval gate, matching, agent loop, WhatsApp, Google Sheets, report, uploads
 .venv/bin/python -m daftarji.cli eval  # matching accuracy month by month against the ground truth
 ```
 

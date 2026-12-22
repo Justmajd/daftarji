@@ -200,7 +200,7 @@
       </ol>
       <a class="sample" id="sample" href="#" download>⬇️ ما عندك كشف؟ حمّل كشف تجريبي وجرّب</a>
     </div>
-    <div class="safe">🔒 دفترجي ما بيحرّك مصاري أبدًا، وكل خطوة إلها تراجع. البيانات هون اصطناعية للعرض.</div>
+    <div class="safe">🔒 دفترجي ما بيحرّك مصاري أبدًا، وكل خطوة إلها تراجع. البيانات هون اصطناعية للعرض.<span id="private" hidden> إلك نسخة خاصة من الدفتر، جرّب براحتك.</span></div>
   </aside>
 
   <section class="chat" id="chat" aria-label="واتساب صاحب المحل">
@@ -345,8 +345,13 @@ $("s-pending").onclick = goToPending;
 async function poll() {
   if (!shop) return;
   try {
-    const before = seen.size;
-    const msgs = await api(`/api/messages?shop=${shop}&after=0`);
+    let before = seen.size;
+    const res = await fetch(`/api/messages?shop=${shop}&after=0`);
+    const epoch = res.headers.get("X-Demo-Epoch");
+    const msgs = await res.json();
+    if (poll.epoch && epoch !== poll.epoch) resetView();  // this copy started over (reset, or a server restart)
+    poll.epoch = epoch;
+    before = seen.size;
     for (const m of msgs) { render(m); last = Math.max(last, m.id); }
     if (seen.size !== before || !poll.once) { poll.once = true; refreshSummary(); }
     showPending();
@@ -382,6 +387,7 @@ async function init() {
   const st = await api("/api/status");
   $("mode").textContent = st.llm ? `الذكاء: ${st.model}` : "الوضع المحلي (بدون مفتاح)";
   $("today").textContent = `اليوم ${st.today}`;
+  $("private").hidden = !st.private_copy;
   if (st.sheets) { $("sheet").href = st.sheets; $("sheet").hidden = false; }
   for (const s of st.shops) {
     const o = document.createElement("option");

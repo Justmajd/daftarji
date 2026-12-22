@@ -2,11 +2,14 @@
 both implement it, so the agent code is the same for both."""
 from __future__ import annotations
 
+from itertools import count
 from threading import Lock
+from time import time
 
 from daftarji.config import local_now
 
 MAX_BUTTONS = 3  # WhatsApp interactive reply buttons allow at most 3
+_ids = count(int(time() * 1000))
 
 
 class Channel:
@@ -55,12 +58,10 @@ class MemoryChannel(Channel):
     def __init__(self):
         self.messages: dict[str, list[dict]] = {}
         self._lock = Lock()
-        self._n = 0
 
     def _add(self, shop_id: str, msg: dict):
         with self._lock:
-            self._n += 1
-            msg.update(id=self._n, ts=local_now().strftime("%H:%M"))
+            msg.update(id=next(_ids), ts=local_now().strftime("%H:%M"))
             self.messages.setdefault(shop_id, []).append(msg)
 
     def owner_said(self, shop_id: str, text: str):

@@ -10,3 +10,4 @@ secrets/
 .DS_Store
 data/*.db-journal
 data/*.clean.db
+data/visitors/

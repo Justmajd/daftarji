@@ -8,12 +8,13 @@ from __future__ import annotations
 import json
 import re
 import time
+from datetime import timedelta
 
 from daftarji import config
 from daftarji.agent.tools import Tools, norm_ar, resolve_month
 from daftarji.channels.base import Channel
 from daftarji.ledger.store import Ledger
-from daftarji.money import KNOWN, _clean_token, fmt
+from daftarji.money import KNOWN, _clean_token, fmt, parse_money_phrase
 
 STEP_NAMES = {
     "close_month": "قراءة كشف {month} ومطابقته مع الدفتر",
@@ -27,6 +28,8 @@ STEP_NAMES = {
     "monthly_report": "تجهيز تقرير {month} PDF",
     "list_transfers": "عدّ حوالات CliQ الواردة {period}",
     "withdraw_proposal": "سحب الاقتراح السابق رقم {action_id}",
+    "propose_cash_payment": "تجهيز دفعة كاش من «{name}» للموافقة",
+    "sales_summary": "جمع اللي مسجّل عندي {period}",
 }
 HISTORY = 16  # lines of conversation sent with each request
 NAME_STOP = {"عالكليك", "الكليك", "كليك", "على", "عال", "هل", "اليوم", "امبارح", "مبارح", "من", "عن", "يا", "دفترجي"}
@@ -43,6 +46,8 @@ SYSTEM_PROMPT = """أنت «دفترجي»، وكيل ذكي لصاحب محل �
 - ردّك يُقرأ على واتساب: نص عادي وأسطر قصيرة تبدأ بـ •. ممنوع الجداول والعناوين (#) و**. للتأكيد استعمل *كلمة* بنجمة وحدة.
 - الأرقام بالأرقام العادية (12.500) والتواريخ يوم/شهر.
 - إذا ما لقيت الزبون بالاسم، لا تخمّن: اسأل صاحب المحل عن الاسم مثل ما هو مكتوب بالدفتر.
+- إذا زبون دفع كاش (بالإيد) أو قال «دفع» بدون ما يذكر كليك، استعمل propose_cash_payment. إذا قال «حوّل» أو «كليك»، استعمل propose_link_payment.
+- ما بتعرف مبيعات المحل كلها: البيع الكاش عالكاونتر مش مسجّل. لسؤال «كم بعت» استعمل sales_summary، وقلّه بوضوح إنك مش شايف البيع الكاش، واعرض الأرقام كل واحد لحاله وما تجمعها كأنها المبيعات.
 
 - «تشرين» لحاله أو «الشهر الماضي» = آخر شهر مكتمل ({last_month}). لا تسأل عنه، نفّذ.
 - الرسائل السابقة موجودة فوق: افهم منها «له» و«ذكّره» و«قصدي ست ليرات» ولا تسأل عن شي انحكى. بس الأرصدة بتتغيّر، فجيبها من الأدوات من جديد.
@@ -80,6 +85,12 @@ TOOL_SCHEMAS = [
      "parameters": {"type": "object", "properties": {"days": {"type": "integer"}, "month": {"type": "string", "description": "YYYY-MM"}}}},
     {"name": "withdraw_proposal", "description": "Take back a new-debt or reminder card of yours that is still waiting, because the owner corrected it. Then propose the right one.",
      "parameters": {"type": "object", "properties": {"action_id": {"type": "integer"}}, "required": ["action_id"]}},
+    {"name": "propose_cash_payment", "description": "The customer paid CASH by hand (not CliQ): prepare it for approval as payment of their debts.",
+     "parameters": {"type": "object", "properties": {"name": {"type": "string"}, "amount_phrase": {"type": "string", "description": "the amount exactly as the owner said it, or 'كله' if they paid everything"}},
+                    "required": ["name", "amount_phrase"]}},
+    {"name": "sales_summary", "description": "For «how much did I sell / what came in»: credit sales written in the notebook, CliQ received and cash paid against debts, for a month or between two dates. It does NOT know total sales.",
+     "parameters": {"type": "object", "properties": {"start": {"type": "string", "description": "YYYY-MM-DD"}, "end": {"type": "string", "description": "YYYY-MM-DD, inclusive"},
+                                                     "month": {"type": "string", "description": "YYYY-MM"}}}},
     {"name": "parse_money", "description": "Convert a Jordanian dialect amount phrase to dinars.",
      "parameters": {"type": "object", "properties": {"phrase": {"type": "string"}}, "required": ["phrase"]}},
 ]
@@ -121,6 +132,34 @@ def _days_from(text: str, default: int = config.OVERDUE_DAYS) -> int:
     return default
 
 
+PAID = r"(^|\s)(دفع|دفعلي|دفعت|دفعتلي|سدد|سددلي|سددت|عطاني|اعطاني|عطتني|استلمت|قبضت)($|\s)|(كاش|نقدي|نقدا|بالايد)"
+# words around a cash payment that are not part of the customer's name
+CASH_STOP = {norm_ar(w) for w in NAME_STOP | {
+    "دفع", "دفعلي", "دفعت", "دفعتلي", "دفعة", "سدد", "سددلي", "سددت", "عطاني", "أعطاني", "عطتني", "استلمت", "قبضت",
+    "كاش", "نقدي", "نقدا", "بالإيد", "سجل", "حط", "اكتب", "قيد", "دين", "دينه", "دينها", "الدين", "حسابه", "حسابها",
+    "الحساب", "ع", "حق", "اللي", "عليه", "عليها", "كل", "كله", "كلو", "كامل", "لي"}}
+
+
+def _cash_name(text: str) -> str:
+    """«أم خالد دفعتلي عشرة كاش» -> «أم خالد»: what is left after the payment words and the amount."""
+    words = [w.strip("،,.؟?!:") for w in text.split()]
+    return " ".join(w for w in words if w and norm_ar(w) not in CASH_STOP and not _is_money(w)
+                    and w not in ("ونص", "نص") and not re.fullmatch(r"(د\.أ|JD|JOD)", w))
+
+
+def _sales_period(text: str) -> dict:
+    text = re.sub(r"(^|\s)ب(?=تشرين|ال|شهر|ايلول|أيلول)", r"\1", text)  # «بتشرين» -> «تشرين»
+    t = norm_ar(text)
+    day = timedelta(days=1)
+    if re.search(r"(^|\s)(امبارح|مبارح|البارحه)", t):
+        return {"start": (config.TODAY - day).isoformat()}
+    if re.search(r"اسبوع|جمعه", t):
+        return {"start": (config.TODAY - 7 * day).isoformat(), "end": (config.TODAY - day).isoformat()}
+    if re.search(r"شهر|تشرين|ايلول|اب|\d{4}-\d{2}", t) and resolve_month(text):
+        return {"month": resolve_month(text)}
+    return {"start": config.TODAY.isoformat()}
+
+
 def _is_money(tok: str) -> bool:
     tok = _clean_token(norm_ar(tok)) if not tok.isdigit() else tok
     return tok in {norm_ar(k) for k in KNOWN} or bool(re.fullmatch(r"[\d٠-٩.٫]+", tok))
@@ -148,6 +187,8 @@ def _name_after(text: str, marker_re: str) -> tuple[str, str]:
 
 
 class Agent:
+    _llm_calls: list[float] = []  # shared by every demo copy: the hourly cap is for the whole site
+
     def __init__(self, ledger: Ledger, channel: Channel, use_llm: bool | None = None):
         self.L, self.ch = ledger, channel
         self.tools = Tools(ledger, channel)
@@ -203,11 +244,11 @@ class Agent:
         if not config.LLM_PER_HOUR:
             return True
         now = time.monotonic()
-        calls = [t for t in getattr(self, "_llm_calls", []) if now - t < 3600]
+        calls = [t for t in Agent._llm_calls if now - t < 3600]
         if len(calls) >= config.LLM_PER_HOUR:
-            self._llm_calls = calls
+            Agent._llm_calls = calls
             return False
-        self._llm_calls = calls + [now]
+        Agent._llm_calls = calls + [now]
         return True
 
     def handle_upload(self, shop: str, path) -> None:
@@ -295,6 +336,10 @@ class Agent:
                 msg = f"✅ خصمت {fmt(paid)} من دين «{name}». رصيده هلأ {fmt(bal)} د.أ."
             elif a["kind"] == "add_debt":
                 msg = f"✅ سجّلت: {a['summary']}."
+            elif a["kind"] == "cash_payment":
+                bal, _ = self.L.balance(shop, a["payload"]["customer_id"])
+                name = self.L.customers(shop)[a["payload"]["customer_id"]]["ledger_name"]
+                msg = f"✅ سجّلت دفعة كاش {fmt(a['payload']['amount_fils'])} من «{name}». رصيده هلأ {fmt(bal)} د.أ."
             elif a["kind"] == "send_reminder":
                 msg = f"✅ أرسلت التذكير لـ «{r['result']['sent_to']}»."
             else:
@@ -324,6 +369,9 @@ class Agent:
     @staticmethod
     def _step_name(tool: str, args: dict) -> str:
         period = f"لشهر {args['month']}" if args.get("month") else f"آخر {args.get('days') or 7} يوم"
+        if tool == "sales_summary" and not args.get("month"):
+            first, last = args.get("start") or args.get("end") or config.TODAY.isoformat(), args.get("end")
+            period = f"من {first} لـ {last}" if last and last != first else f"ليوم {first}"
         return STEP_NAMES.get(tool, tool).format(**{"month": "", "days": "", "name": "", "phrase": "", "action_id": "", "period": period,
                                                      **args})
 
@@ -372,6 +420,11 @@ class Agent:
         calls: list[tuple[str, dict]] = []
         if re.search(r"(تقرير|كشف حساب|ملخص)", t):
             calls.append(("monthly_report", {"month": resolve_month(text) or resolve_month("الشهر الماضي")}))
+        elif re.search(r"(قديش|كم|شقد)\s+(بعت|بعنا)($|\s|[؟?])|مبيعات|الغله|غلتي", t):
+            calls.append(("sales_summary", _sales_period(text)))
+        elif (re.search(PAID, t) and not re.search(r"حول|كليك|ذكر|[؟?]|(^|\s)(مين|هل|قديش|كم)($|\s)", t)
+              and (parse_money_phrase(text) or re.search(r"(^|\s)(كل|كله|كلو|كامل)($|\s)", t))):
+            calls.append(("propose_cash_payment", {"name": _cash_name(text), "amount_phrase": text}))
         elif re.search(r"(سكر|اقفل|قفل)", t) or "حساب الشهر" in t:
             month = resolve_month(text) or resolve_month("الشهر الماضي")
             calls.append(("close_month", {"month": month}))
@@ -398,11 +451,11 @@ class Agent:
         elif re.search(r"(قديش|شقد|كم)", t) and re.search(r"(علي|عليه)", t):
             name, _ = _name_after(text, r"(^|\s)(على|علي)\s")
             calls.append(("customer_balance", {"name": name.strip("؟?")}))
-        elif re.search(r"(مين|شو).*(عليه|لسا|متاخر)|المتاخرين|الديون|مين لسا", t):
+        elif re.search(r"(مين|شو).*(عليه|لسا|متاخر)|المتاخرين|الديون|مين لسا|مين ما دفع", t):
             calls.append(("list_overdue", {"days": _days_from(text)}))
         else:
             self.ch.send_text(shop, "ما فهمت عليك تمامًا 🙏 جرّب مثلًا:\n• سكّرلي حساب تشرين\n• مين لسّا عليه من الشهر الماضي؟\n"
-                                    "• سجّل على أبو سامي ليرتين وبريزة\n• أم خالد حوّلتلي عالكليك عشرة، شيلهم عنها\n"
+                                    "• سجّل على أبو سامي ليرتين وبريزة\n• أبو سامي دفع ليرة كاش\n• قديش بعت امبارح؟\n• أم خالد حوّلتلي عالكليك عشرة، شيلهم عنها\n"
                                     "• ذكّر اللي صارلهم أكثر من شهر")
             return
         if len(calls) > 1 or calls[0][0] == "close_month":
@@ -425,6 +478,17 @@ class Agent:
         elif tool == "customer_balance" and r.get("found"):
             ds = "، ".join(f"{d['remaining']} من {d['date'][8:10]}/{d['date'][5:7]}" for d in r["open_debts"][:5])
             self.ch.send_text(shop, f"«{r['name']}» عليه {r['balance']} د.أ" + (f": {ds}" if ds else "."))
+        elif tool == "sales_summary":
+            a, b = (f"{d[8:10]}/{d[5:7]}" for d in (r["from"], r["to"]))
+            text = (f"ما بعرف مبيعاتك كلها 🙏 بشوف الدَّين وتحويلات كليك، مش البيع الكاش عالكاونتر.\n"
+                    f"اللي عندي {f'من {a} لـ {b}' if a != b else f'ليوم {a}'}:\n"
+                    f"• بعت بالدَّين: {r['new_credit_sales']['total']} ({r['new_credit_sales']['count']} قيد)\n"
+                    f"• وصلك كليك: {r['cliq_received']['total']} ({r['cliq_received']['count']} حوالة)\n"
+                    f"• ديون انسدّت كاش: {r['cash_paid_against_debts']['total']}")
+            if r.get("warning"):
+                read = r["statements_read_until"]
+                text += f"\n⚠ كشف البنك " + (f"مقروء لحد {read[8:10]}/{read[5:7]} بس" if read else "لسّا ما انقرأ") + "، فرقم كليك ناقص."
+            self.ch.send_text(shop, text)
         elif tool == "list_transfers":
             when = f"بشهر {r['month']}" if r.get("month") else f"من {r['from'][8:10]}/{r['from'][5:7]} لـ {r['to'][8:10]}/{r['to'][5:7]}"
             if not r["count"]:

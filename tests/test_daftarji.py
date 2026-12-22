@@ -79,7 +79,8 @@ def test_high_confidence_precision():
 # ---------------------------------------------------------------- the approval gate
 def test_no_action_can_move_money():
     from daftarji.ledger.store import EXECUTORS
-    assert set(EXECUTORS) == {"apply_payment", "mark_not_debt", "add_debt", "send_reminder"}
+    # cash_payment only writes down money the owner says was handed over: nothing here sends or requests money
+    assert set(EXECUTORS) == {"apply_payment", "mark_not_debt", "add_debt", "send_reminder", "cash_payment"}
 
 
 def test_nothing_changes_before_approval(ledger):
@@ -664,3 +665,157 @@ def test_unread_statement_is_not_reported_as_no_payment(ledger):
     assert ch.messages["yasmine"][-1]["text"].startswith("ما بقدر أأكدلك")
     agent.tools.close_month("yasmine", "2026-11")
     assert "warning" not in agent.tools.check_transfers_from("yasmine", "سامي الخوالدة", days=30)
+
+
+# ---------------------------------------------------------------- cash payments
+def _someone_who_owes(ledger, shop="yasmine"):
+    from daftarji.agent.tools import Tools
+    from daftarji.channels.base import MemoryChannel
+    customers = ledger.customers(shop)
+    row = Tools(ledger, MemoryChannel()).list_overdue(shop)["customers"][0]
+    return row["customer_id"], customers[row["customer_id"]]["ledger_name"]
+
+
+def test_cash_payment_waits_for_approval_and_can_be_undone(ledger):
+    from daftarji.agent.agent import Agent
+    from daftarji.channels.base import MemoryChannel
+    ch = MemoryChannel()
+    agent = Agent(ledger, ch, use_llm=False)
+    cid, name = _someone_who_owes(ledger)
+    owed, _ = ledger.balance("yasmine", cid)
+    agent.handle_text("yasmine", f"{name} دفع ليرتين وبريزة كاش")
+    action = ledger.pending("yasmine")[0]
+    assert action["kind"] == "cash_payment" and action["payload"] == {"customer_id": cid, "amount_fils": 2100}
+    assert ledger.balance("yasmine", cid)[0] == owed  # nothing before the tap
+    agent.handle_button("yasmine", f"a:{action['id']}:approve")
+    assert ledger.balance("yasmine", cid)[0] == owed - 2100
+    agent.handle_button("yasmine", f"u:{action['id']}")
+    assert ledger.balance("yasmine", cid)[0] == owed
+
+
+def test_cash_payment_never_exceeds_the_debt(ledger):
+    from daftarji.agent.tools import Tools
+    from daftarji.channels.base import MemoryChannel
+    tools = Tools(ledger, MemoryChannel())
+    cid, name = _someone_who_owes(ledger)
+    owed, _ = ledger.balance("yasmine", cid)
+    assert not tools.propose_cash_payment("yasmine", name, "999999")["ok"]
+    assert not ledger.pending("yasmine")
+    everything = tools.propose_cash_payment("yasmine", name, "دفع كل اللي عليه")
+    second = tools.propose_cash_payment("yasmine", name, "ليرة")
+    assert ledger.decide(everything["action_id"], True)["ok"]
+    assert ledger.balance("yasmine", cid)[0] == 0
+    assert not ledger.decide(second["action_id"], True)["ok"]  # nothing left to pay when it is approved
+
+
+def test_a_debt_with_a_payment_cannot_be_undone_first(ledger):
+    from daftarji.agent.tools import Tools
+    from daftarji.channels.base import MemoryChannel
+    tools = Tools(ledger, MemoryChannel())
+    debt = tools.propose_add_debt("yasmine", "زبون تجربة جديد", "خمس ليرات", new_customer=True)
+    assert ledger.decide(debt["action_id"], True)["ok"]
+    cash = tools.propose_cash_payment("yasmine", "زبون تجربة جديد", "ليرتين")
+    assert ledger.decide(cash["action_id"], True)["ok"]
+    assert not ledger.undo(debt["action_id"])["ok"]
+    assert ledger.undo(cash["action_id"])["ok"] and ledger.undo(debt["action_id"])["ok"]
+
+
+# ---------------------------------------------------------------- «قديش بعت»
+def test_sales_answer_never_claims_to_know_total_sales(ledger):
+    from daftarji.agent.agent import Agent
+    from daftarji.channels.base import MemoryChannel
+    ch = MemoryChannel()
+    Agent(ledger, ch, use_llm=False).handle_text("yasmine", "قديش بعت بتشرين؟")
+    answer = ch.since("yasmine")[-1]["text"]
+    assert "ما بعرف مبيعاتك كلها" in answer
+    assert "ناقص" in answer  # November's statement has not been read yet
+    assert not ledger.pending("yasmine")
+
+
+# ---------------------------------------------------------------- a private copy per visitor
+@pytest.fixture
+def site(ledger, tmp_path, monkeypatch):
+    """The web app, offline, with its visitor copies in a temporary folder."""
+    from fastapi.testclient import TestClient
+
+    from daftarji import cli, config
+    monkeypatch.setattr(config, "DEEPSEEK_API_KEY", "")
+    from daftarji import app as web
+    from daftarji.visitors import Visitors
+
+    clean = tmp_path / "clean.db"
+    ledger.db.execute("VACUUM INTO ?", (str(clean),))
+    monkeypatch.setattr(cli, "snapshot_path", lambda: clean)
+    monkeypatch.setattr(web, "PER_VISITOR", True)
+    monkeypatch.setattr(web, "sheets_client", None)
+    monkeypatch.setattr(web, "visitors", Visitors(tmp_path / "visitors", web._new_copy))
+
+    def visitor():
+        client = TestClient(web.app)
+        client.get("/")
+        return client
+    return visitor
+
+
+def test_each_visitor_has_a_private_copy(site):
+    one, two = site(), site()
+    assert one.cookies["daftarji_demo"] != two.cookies["daftarji_demo"]
+    before = two.get("/api/summary?shop=yasmine").json()
+    one.post("/api/send", json={"shop": "yasmine", "text": "سجّل على زبون تجربة جديد ليرتين"})
+    card = one.get("/api/messages?shop=yasmine").json()[-1]
+    one.post("/api/button", json={"shop": "yasmine", "payload": card["buttons"][0]["id"]})
+    mine = one.get("/api/summary?shop=yasmine").json()
+    assert mine["outstanding"] != before["outstanding"]
+    assert two.get("/api/summary?shop=yasmine").json() == before
+    assert two.get("/api/messages?shop=yasmine").json() == []
+
+    two.post("/api/send", json={"shop": "yasmine", "text": "مين لسّا عليه؟"})
+    two.post("/api/reset")
+    assert one.get("/api/summary?shop=yasmine").json() == mine  # their reset leaves mine alone
+
+
+def test_reset_tells_the_page_to_start_over(site):
+    one = site()
+    first = one.get("/api/messages?shop=yasmine").headers["X-Demo-Epoch"]
+    one.post("/api/reset")
+    assert one.get("/api/messages?shop=yasmine").headers["X-Demo-Epoch"] != first
+
+
+def test_reports_stay_in_the_visitors_own_folder(site):
+    one, two = site(), site()
+    one.post("/api/send", json={"shop": "yasmine", "text": "ابعتلي تقرير تشرين"})
+    url = next(m["file"] for m in one.get("/api/messages?shop=yasmine").json() if m.get("file"))
+    assert one.get(url).status_code == 200
+    assert two.get(url).status_code == 404
+
+
+def test_a_made_up_cookie_cannot_name_a_folder(site):
+    one = site()
+    one.cookies.clear()
+    one.cookies.set("daftarji_demo", "../../../etc")
+    assert one.get("/api/summary?shop=yasmine").status_code == 200  # falls back to the shared notebook
+
+
+def test_old_copies_are_dropped_when_there_are_too_many(tmp_path):
+    from daftarji.channels.base import MemoryChannel
+    from daftarji.ledger.store import Ledger
+    from daftarji.visitors import Visitors, Workspace
+
+    def create(folder):
+        return Workspace(Ledger(folder / "ledger.db"), MemoryChannel(), None, None, folder)
+
+    visitors = Visitors(tmp_path / "v", create, max_copies=2)
+    for i in range(3):
+        visitors.get(str(i) * 20)
+    assert len(visitors.active()) == 2 and not (tmp_path / "v" / ("0" * 20)).exists()
+
+
+def test_model_call_cap_is_shared_by_all_copies(ledger, monkeypatch):
+    from daftarji import config
+    from daftarji.agent.agent import Agent
+    from daftarji.channels.base import MemoryChannel
+    monkeypatch.setattr(config, "LLM_PER_HOUR", 1)
+    monkeypatch.setattr(Agent, "_llm_calls", [])
+    one = Agent(ledger, MemoryChannel(), use_llm=True)
+    two = Agent(ledger, MemoryChannel(), use_llm=True)
+    assert one._llm_budget_left() and not two._llm_budget_left()

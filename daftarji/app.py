@@ -2,15 +2,20 @@
 
 Run:  python -m daftarji.cli serve   ->   http://127.0.0.1:8000
 When WHATSAPP_* settings are present in .env, every message also goes to real WhatsApp,
-and the owner can talk to Daftarji from their phone (see docs/WHATSAPP_SETUP.md)."""
+and the owner can talk to Daftarji from their phone (see docs/WHATSAPP_SETUP.md).
+
+Without WhatsApp, each browser gets its own copy of the demo (see daftarji/visitors.py);
+DAFTARJI_PER_VISITOR=0 makes everyone share one notebook."""
 from __future__ import annotations
 
 import json
 import logging
+import os
+import secrets
+import sqlite3
 from pathlib import Path
-from threading import Lock
 
-from fastapi import BackgroundTasks, FastAPI, HTTPException, Query, Request
+from fastapi import BackgroundTasks, Depends, FastAPI, HTTPException, Query, Request, Response
 from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import FileResponse, PlainTextResponse
 from pydantic import BaseModel
@@ -22,6 +27,7 @@ from daftarji.channels.whatsapp import WhatsAppChannel, WhatsAppConfig, parse_we
 from daftarji.ingest.uploads import MAX_BYTES, UploadError, save_upload
 from daftarji.channels.sheets import SheetsClient, SheetsConfig, SheetsMirror
 from daftarji.ledger.store import SCHEMA, Ledger
+from daftarji.visitors import VALID_ID, Visitors, Workspace
 
 log = logging.getLogger("daftarji")
 app = FastAPI(title="Daftarji")
@@ -32,9 +38,12 @@ wa_channel = WhatsAppChannel(wa_cfg) if wa_cfg.enabled else None
 channel = TeeChannel(memory, wa_channel) if wa_channel else memory
 agent = Agent(ledger, channel)
 sheets_cfg = SheetsConfig()
-if sheets_cfg.enabled:
-    agent.attach_sheets(SheetsMirror(ledger, SheetsClient(sheets_cfg)))
-lock = Lock()  # one agent step at a time (SQLite + simple state)
+sheets_client = SheetsClient(sheets_cfg) if sheets_cfg.enabled else None
+if sheets_client:
+    agent.attach_sheets(SheetsMirror(ledger, sheets_client))
+main = Workspace(ledger, memory, channel, agent)  # WhatsApp, the scheduler, and clients without a cookie
+COOKIE = "daftarji_demo"
+PER_VISITOR = os.getenv("DAFTARJI_PER_VISITOR", "1") != "0" and not wa_cfg.enabled
 seen_wa_ids: set[str] = set()  # WhatsApp may deliver the same webhook twice
 
 
@@ -53,29 +62,67 @@ class ShopOnly(BaseModel):
     shop: str
 
 
-def _safe(fn, *args):
+def _copy_clean(target: sqlite3.Connection):
+    """The freshly prepared demo, written over `target`."""
+    from daftarji.cli import snapshot_path
+
+    if snapshot_path().exists():
+        src = sqlite3.connect(snapshot_path())
+        src.backup(target)
+        src.close()
+    else:  # `serve` without prepare-demo: start from the shared notebook
+        with main.lock:
+            main.ledger.db.backup(target)
+
+
+def _new_copy(folder: Path) -> Workspace:
+    db = sqlite3.connect(folder / "ledger.db")
+    _copy_clean(db)
+    db.close()
+    L = Ledger(folder / "ledger.db")
+    L.files_dir = folder  # its reports and uploaded statements stay its own
+    mem = MemoryChannel()
+    a = Agent(L, mem)
+    if sheets_client:
+        a.attach_sheets(SheetsMirror(L, sheets_client))
+    return Workspace(L, mem, mem, a, folder)
+
+
+visitors = Visitors(config.DB_PATH.parent / "visitors", _new_copy)
+
+
+def workspace(request: Request) -> Workspace:
+    """This browser's own copy of the demo."""
+    vid = request.cookies.get(COOKIE, "")
+    return visitors.get(vid) if PER_VISITOR and VALID_ID.fullmatch(vid) else main
+
+
+def _safe(ws: Workspace, fn, shop: str, *args):
     """Agent errors must never crash the server or leave the owner without an answer."""
-    with lock:
+    with ws.lock:
         try:
-            fn(*args)
-            agent.after_step(args[0])
+            fn(shop, *args)
+            ws.agent.after_step(shop)
         except Exception as e:  # noqa: BLE001
             log.exception("agent step failed")
             try:
-                channel.send_text(args[0], f"⚠ صار خطأ: {type(e).__name__}. ما تغيّر إشي بالدفتر.")
+                ws.channel.send_text(shop, f"⚠ صار خطأ: {type(e).__name__}. ما تغيّر إشي بالدفتر.")
             except Exception:  # noqa: BLE001
                 pass
 
 
 @app.get("/")
-def index():
-    return FileResponse(Path(__file__).parent / "channels" / "simulator.html")
+def index(request: Request):
+    page = FileResponse(Path(__file__).parent / "channels" / "simulator.html", headers={"Cache-Control": "no-cache"})
+    if PER_VISITOR and not VALID_ID.fullmatch(request.cookies.get(COOKIE, "")):
+        page.set_cookie(COOKIE, secrets.token_urlsafe(16), max_age=7 * 86400, httponly=True, samesite="lax")
+    return page
 
 
 @app.get("/api/status")
 def status():
     return {"llm": agent.use_llm, "model": config.DEEPSEEK_MODEL if agent.use_llm else "offline",
-            "whatsapp": wa_cfg.enabled, "sheets": sheets_cfg.url if sheets_cfg.enabled else "", "today": config.TODAY.isoformat(), "shops": ledger.shops()}
+            "whatsapp": wa_cfg.enabled, "sheets": sheets_cfg.url if sheets_cfg.enabled else "", "today": config.TODAY.isoformat(), "private_copy": PER_VISITOR, "shops": ledger.shops()}
 
 
 FONTS = config.ROOT / "docs" / "fonts"
@@ -104,11 +151,12 @@ def font(name: str):
 
 
 @app.get("/api/summary")
-def summary(shop: str):
+def summary(shop: str, ws: Workspace = Depends(workspace)):
     """The owner's dashboard: what is owed, who is late, what waits for their tap. Read-only."""
     _known_shop(shop)
+    ledger = ws.ledger
     debts = ledger.open_debts(shop)
-    overdue = agent.tools.list_overdue(shop)
+    overdue = ws.agent.tools.list_overdue(shop)
     pending = ledger.pending(shop)
     kinds = {}
     for a in pending:
@@ -122,10 +170,11 @@ def summary(shop: str):
 
 
 @app.get("/api/examples")
-def examples(shop: str):
+def examples(shop: str, ws: Workspace = Depends(workspace)):
     """Example commands that use real (synthetic) names from the selected shop."""
+    ledger = ws.ledger
     customers = ledger.customers(shop)
-    overdue = agent.tools.list_overdue(shop)["customers"]
+    overdue = ws.agent.tools.list_overdue(shop)["customers"]
     named = [c["name"] for c in overdue if not c["name"].startswith(("أبو", "أم"))]
     kunya = [c["name"] for c in overdue if c["name"].startswith("أبو")]
     payer_ids = set(ledger.alias_memory(shop).values())
@@ -135,43 +184,45 @@ def examples(shop: str):
         ex.append(f"سجّل على {kunya[0]} ليرتين وبريزة")
     if named:
         ex.append(f"قديش على {named[0]}؟")
+        ex.append(f"{named[0]} دفع ليرة كاش")
     if recent:
         ex.append(f"هل حوّل {recent[0]}؟")
-    ex.append("ابعتلي تقرير تشرين")
+    ex += ["قديش بعت امبارح؟", "ابعتلي تقرير تشرين"]
     return ex
 
 
 @app.get("/api/messages")
-def messages(shop: str, after: int = 0):
-    return memory.since(shop, after)
+def messages(shop: str, response: Response, after: int = 0, ws: Workspace = Depends(workspace)):
+    response.headers["X-Demo-Epoch"] = ws.epoch
+    return ws.memory.since(shop, after)
 
 
 @app.post("/api/send")
-def send(body: Say):
+def send(body: Say, ws: Workspace = Depends(workspace)):
     text = body.text.strip()[: config.MAX_MESSAGE_CHARS]
     if not text:
         return {"ok": False}
-    memory.owner_said(body.shop, text)
-    _safe(agent.handle_text, body.shop, text)
+    ws.memory.owner_said(body.shop, text)
+    _safe(ws, ws.agent.handle_text, body.shop, text)
     return {"ok": True}
 
 
 @app.post("/api/button")
-def button(body: Press):
+def button(body: Press, ws: Workspace = Depends(workspace)):
     if body.label:
-        memory.owner_said(body.shop, f"[{body.label}]")
-    _safe(agent.handle_button, body.shop, body.payload)
+        ws.memory.owner_said(body.shop, f"[{body.label}]")
+    _safe(ws, ws.agent.handle_button, body.shop, body.payload)
     return {"ok": True}
 
 
-def _receive_statement(shop: str, name: str, data: bytes, mime: str = ""):
-    """Save an uploaded statement and let the agent read it. Runs under the agent lock."""
+def _receive_statement(shop: str, name: str, data: bytes, mime: str = "", ws: Workspace = main):
+    """Save an uploaded statement and let the agent read it. Runs under the workspace lock."""
     try:
-        path = save_upload(shop, name, data, mime)
+        path = save_upload(shop, name, data, mime, ws.folder)
     except UploadError as e:
-        channel.send_text(shop, f"⚠ {e}")
+        ws.channel.send_text(shop, f"⚠ {e}")
         return
-    agent.handle_upload(shop, path)
+    ws.agent.handle_upload(shop, path)
 
 
 def _known_shop(shop: str) -> str:
@@ -181,59 +232,59 @@ def _known_shop(shop: str) -> str:
 
 
 @app.post("/api/upload")
-async def upload(request: Request, shop: str, name: str):
+async def upload(request: Request, shop: str, name: str, ws: Workspace = Depends(workspace)):
     """Simulator 📎: the file's bytes are the request body (no multipart dependency needed)."""
     _known_shop(shop)
     data = await request.body()
     if len(data) > MAX_BYTES:
         raise HTTPException(413)
-    memory.owner_said(shop, f"📎 {Path(name).name}")
-    await run_in_threadpool(_safe, _receive_statement, shop, name, data, request.headers.get("content-type", ""))
+    ws.memory.owner_said(shop, f"📎 {Path(name).name}")
+    await run_in_threadpool(_safe, ws, _receive_statement, shop, name, data,
+                            request.headers.get("content-type", ""), ws)
     return {"ok": True}
 
 
 @app.post("/api/weekly")
-def weekly(body: ShopOnly):
-    _safe(agent.weekly_review, body.shop)
+def weekly(body: ShopOnly, ws: Workspace = Depends(workspace)):
+    _safe(ws, ws.agent.weekly_review, body.shop)
     return {"ok": True}
 
 
 @app.post("/api/reset")
-def reset():
-    import sqlite3
+def reset(ws: Workspace = Depends(workspace)):
     import threading
     from daftarji.cli import prepare_demo, snapshot_path
 
-    with lock:
-        snap = snapshot_path()
-        if snap.exists():  # fast path: copy the clean demo back (a full rebuild takes minutes on a small server)
-            src = sqlite3.connect(snap)
-            src.backup(ledger.db)
-            src.close()
-            ledger.db.executescript(SCHEMA)  # a copy made by an older version may lack a table
-        else:
+    with ws.lock:
+        if ws is main and not snapshot_path().exists():
             prepare_demo()
-        memory.messages.clear()
+        else:  # fast path: copy the clean demo back (a full rebuild takes minutes on a small server)
+            _copy_clean(ws.ledger.db)
+        ws.ledger.db.executescript(SCHEMA)  # a copy made by an older version may lack a table
+        ws.memory.messages.clear()
+        ws.new_epoch()
+
     def resync():
-        with lock:
-            _sync_sheet()
+        with ws.lock:
+            _sync_sheet(ws)
 
     threading.Thread(target=resync, daemon=True).start()
     return {"ok": True}
 
 
-def _sync_sheet():
-    if agent.sheets:
+def _sync_sheet(ws: Workspace = main):
+    if ws.agent.sheets:
         try:
-            agent.sheets.sync_all()
+            ws.agent.sheets.sync_all()
         except Exception:  # noqa: BLE001 — the demo still works without the sheet
             log.exception("Google Sheets sync failed")
 
 
 @app.get("/reports/{shop}/{name}")
-def report_file(shop: str, name: str):
-    path = (config.DATA_DIR / "reports" / shop / name).resolve()
-    if path.parent.parent != (config.DATA_DIR / "reports").resolve() or path.suffix != ".pdf" or not path.exists():
+def report_file(shop: str, name: str, ws: Workspace = Depends(workspace)):
+    reports = ((ws.folder or config.DATA_DIR) / "reports").resolve()
+    path = (reports / shop / name).resolve()
+    if path.parent.parent != reports or path.suffix != ".pdf" or not path.exists():
         raise HTTPException(404)
     return FileResponse(path, media_type="application/pdf")
 
@@ -251,8 +302,9 @@ def start_scheduler():
             now = config.local_now()
             if now.weekday() == 5 and now.hour == 9 and done != now.date():  # Saturday 9:00
                 done = now.date()
-                for shop in ledger.shops():
-                    _safe(agent.weekly_review, shop["id"])
+                for ws in [main, *visitors.active()]:
+                    for shop in ws.ledger.shops():
+                        _safe(ws, ws.agent.weekly_review, shop["id"])
             time.sleep(60)
 
     threading.Thread(target=loop, daemon=True).start()
@@ -283,17 +335,17 @@ async def webhook(request: Request, background: BackgroundTasks):
             continue
         if ev["kind"] == "text":
             memory.owner_said(shop, ev["value"])
-            background.add_task(_safe, agent.handle_text, shop, ev["value"])
+            background.add_task(_safe, main, agent.handle_text, shop, ev["value"])
         elif ev["kind"] == "document":
             memory.owner_said(shop, f"📎 {ev.get('filename', '')}")
-            background.add_task(_safe, _whatsapp_statement, shop, ev)
+            background.add_task(_safe, main, _whatsapp_statement, shop, ev)
         elif ev["kind"] == "image":
-            background.add_task(_safe, channel.send_text, shop,
+            background.add_task(_safe, main, channel.send_text, shop,
                                 "📷 وصلتني صورة. لحتى أطابق التحويلات بحتاج ملف الكشف نفسه: من تطبيق البنك "
                                 "نزّل كشف الحساب CSV أو Excel أو PDF وابعته هون كملف (مستند).")
         else:
             memory.owner_said(shop, f"[{ev.get('label', '')}]")
-            background.add_task(_safe, agent.handle_button, shop, ev["value"])
+            background.add_task(_safe, main, agent.handle_button, shop, ev["value"])
     return {"ok": True}  # answer Meta fast; the agent works in the background
 
 
