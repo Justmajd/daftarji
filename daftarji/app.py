@@ -122,7 +122,8 @@ def index(request: Request):
 @app.get("/api/status")
 def status():
     return {"llm": agent.use_llm, "model": config.DEEPSEEK_MODEL if agent.use_llm else "offline",
-            "whatsapp": wa_cfg.enabled, "sheets": sheets_cfg.url if sheets_cfg.enabled else "", "today": config.TODAY.isoformat(), "private_copy": PER_VISITOR, "shops": ledger.shops()}
+            "whatsapp": wa_cfg.enabled, "sheets": sheets_cfg.url if sheets_cfg.enabled else "", "today": config.TODAY.isoformat(), "private_copy": PER_VISITOR,
+            "version": os.environ.get("RENDER_GIT_COMMIT", "")[:7], "shops": ledger.shops()}
 
 
 FONTS = config.ROOT / "docs" / "fonts"

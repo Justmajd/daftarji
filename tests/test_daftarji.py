@@ -819,3 +819,32 @@ def test_model_call_cap_is_shared_by_all_copies(ledger, monkeypatch):
     one = Agent(ledger, MemoryChannel(), use_llm=True)
     two = Agent(ledger, MemoryChannel(), use_llm=True)
     assert one._llm_budget_left() and not two._llm_budget_left()
+
+
+def test_model_is_told_which_statements_are_read(ledger, monkeypatch):
+    """Seen on the live site: after a long chat the model said November was never read, right after matching it.
+    The state now comes from the ledger on every request, not from the chat history."""
+    import types
+    import openai
+    from daftarji.agent.agent import Agent
+    from daftarji.channels.base import MemoryChannel
+
+    prompts = []
+
+    class FakeClient:
+        def __init__(self, **kw):
+            self.chat = types.SimpleNamespace(completions=types.SimpleNamespace(create=self.create))
+
+        def create(self, model, messages, tools, tool_choice):
+            prompts.append(messages[0]["content"])
+            return types.SimpleNamespace(choices=[types.SimpleNamespace(
+                message=types.SimpleNamespace(content="تمام.", tool_calls=None))])
+
+    monkeypatch.setattr(openai, "OpenAI", FakeClient)
+    ag = Agent(ledger, MemoryChannel(), use_llm=True)
+    assert "2026-11" not in ag.tools.state("qalam")
+    ag.tools.close_month("qalam", "2026-11")
+    ag.handle_text("qalam", "شكرًا")
+    state = ag.tools.state("qalam")
+    assert "2026-11" in state and f"ناطرة موافقته: {len(ledger.pending('qalam'))}" in state
+    assert state in prompts[-1]

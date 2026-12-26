@@ -167,6 +167,17 @@ class Tools:
                               [(f"r:{months[-1]}", "📄 ابعت التقرير")])
         return {"ok": True, "new": new, "months": months, **result, "gaps": len(report.gaps)}
 
+    def state(self, shop: str) -> str:
+        """The notebook's present state in one line, read from the ledger on every request, so the model
+        never has to remember (or guess) whether a statement was read or how many cards are waiting."""
+        read = [r["m"] for r in self.L.db.execute(
+            "SELECT DISTINCT substr(date,1,7) m FROM transfers WHERE shop_id=? ORDER BY m", (shop,))]
+        last = self.L.db.execute("SELECT MAX(date) m FROM transfers WHERE shop_id=?", (shop,)).fetchone()["m"]
+        kinds = [a["kind"] for a in self.L.pending(shop)]
+        return (f"كشوفات انقرأت وانطابقت: {', '.join(read) or 'ولا واحد'}" + (f" (لحد {last})" if last else "")
+                + f". بطاقات ناطرة موافقته: {len(kinds)} (مطابقات {kinds.count('apply_payment')}، "
+                  f"تذكيرات {kinds.count('send_reminder')}).")
+
     def monthly_report(self, shop: str, month: str) -> dict:
         from daftarji.reports.monthly import build, compute
         path = build(self.L, shop, month)
@@ -175,7 +186,7 @@ class Tools:
                                           f"تحصيل الشهر {fmt(r['collected_cliq'] + r['collected_cash'])} د.أ، "
                                           f"متأخر {fmt(r['overdue_total'])} د.أ على {r['overdue_count']} زبون.")
         return {"ok": True, "file": path.name, "outstanding": fmt(r["outstanding"]),
-                "overdue": fmt(r["overdue_total"]), "pending_approvals": r["pending"]}
+                "overdue": fmt(r["overdue_total"]), "pending_approvals": len(self.L.pending(shop))}
 
     def match_pending(self, shop: str, month: str | None = None, refs: set[str] | None = None) -> dict:
         customers = {cid: c["ledger_name"] for cid, c in self.L.customers(shop).items()}

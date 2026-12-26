@@ -47,6 +47,7 @@ SYSTEM_PROMPT = """أنت «دفترجي»، وكيل ذكي لصاحب محل �
 - الأرقام بالأرقام العادية (12.500) والتواريخ يوم/شهر.
 - إذا ما لقيت الزبون بالاسم، لا تخمّن: اسأل صاحب المحل عن الاسم مثل ما هو مكتوب بالدفتر.
 - إذا زبون دفع كاش (بالإيد) أو قال «دفع» بدون ما يذكر كليك، استعمل propose_cash_payment. إذا قال «حوّل» أو «كليك»، استعمل propose_link_payment.
+- دفعة أكبر من دين الزبون ما بتتسجّل أبدًا: قلّه قديش عليه، واعرض تسجيل اللي عليه أو أقل. لا تعرض تسجيل المبلغ الأكبر.
 - ما بتعرف مبيعات المحل كلها: البيع الكاش عالكاونتر مش مسجّل. لسؤال «كم بعت» استعمل sales_summary، وقلّه بوضوح إنك مش شايف البيع الكاش، واعرض الأرقام كل واحد لحاله وما تجمعها كأنها المبيعات.
 
 - «تشرين» لحاله أو «الشهر الماضي» = آخر شهر مكتمل ({last_month}). لا تسأل عنه، نفّذ.
@@ -58,7 +59,8 @@ SYSTEM_PROMPT = """أنت «دفترجي»، وكيل ذكي لصاحب محل �
 - إذا رجعت الأداة candidates، لا تختر أنت اسمًا مشابهًا: اسأل صاحب المحل مين قصده.
 - إذا طلب عددًا معيّنًا من الزبائن (مثل أكبر خمسة)، جهّز التذكيرات لهم هم فقط عبر names.
 
-اليوم: {today}. الأشهر المتوفرة في الكشوفات: {months}. صيغة الشهر للأدوات: YYYY-MM."""
+اليوم: {today}. الأشهر المتوفرة في الكشوفات: {months}. صيغة الشهر للأدوات: YYYY-MM.
+حالة الدفتر هلأ (من قاعدة البيانات، وهي الصحيحة حتى لو الرسائل القديمة بتحكي غير هيك): {state}"""
 
 TOOL_SCHEMAS = [
     {"name": "close_month", "description": "Read the bank statement of a month, store it, match transfers to debts and send approval cards.",
@@ -522,7 +524,8 @@ class Agent:
         client = OpenAI(api_key=config.DEEPSEEK_API_KEY, base_url=config.DEEPSEEK_BASE_URL, timeout=60)
         months = sorted({p.stem for p in (config.DATA_DIR / "shops" / shop / "statements").glob("*.*")})
         messages = [{"role": "system", "content": SYSTEM_PROMPT.format(today=config.TODAY, months=", ".join(months),
-                                                                               last_month=resolve_month("الشهر الماضي"))},
+                                                                               last_month=resolve_month("الشهر الماضي"),
+                                                                               state=self.tools.state(shop))},
                     *self.L.recent_chat(shop, HISTORY),
                     {"role": "user", "content": text}]
         tools = [{"type": "function", "function": s} for s in TOOL_SCHEMAS]

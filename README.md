@@ -64,7 +64,7 @@ The model plans the steps and calls the tools. It never does arithmetic: amounts
 ## Checks
 
 ```bash
-.venv/bin/python -m pytest -q          # 66 tests: formats, dialect, approval gate, matching, agent loop, WhatsApp, Google Sheets, report, uploads
+.venv/bin/python -m pytest -q          # 67 tests: formats, dialect, approval gate, matching, agent loop, WhatsApp, Google Sheets, report, uploads
 .venv/bin/python -m daftarji.cli eval  # matching accuracy month by month against the ground truth
 ```
 
