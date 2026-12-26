@@ -195,12 +195,19 @@ async def main():
     mix = f"[1:a]volume={vol}[m];[2:a]volume={0.6 if says else 1.2}[k];"
     if says:  # the music steps back while he speaks
         mix += "".join(f"[{i + 3}:a]aformat=channel_layouts=stereo:sample_rates=48000,adelay={ms}:all=1[v{i}];" for i, (_, ms) in enumerate(says))
-        mix += "".join(f"[v{i}]" for i in range(len(says))) + f"amix=inputs={len(says)}:normalize=0,volume=1.5,apad,asplit[v][key];"
+        mix += "".join(f"[v{i}]" for i in range(len(says))) + f"amix=inputs={len(says)}:normalize=0,volume=1.35,apad,asplit[v][key];"
         mix += "[m]aformat=sample_rates=48000[m1];[m1][key]sidechaincompress=threshold=0.02:ratio=9:attack=60:release=600[md];[md][k][v]amix=inputs=3"
     else:
         mix += "[m][k]amix=inputs=2"
+    level = "loudnorm=I=-16:TP=-1.5:LRA=11"
+    if says:  # one fixed gain: loudnorm would keep riding the level and make the voice swell
+        heard = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(silent), "-i", str(music), "-i", str(sfx), *(x for f, _ in says for x in ("-i", str(f))),
+                                "-filter_complex", mix + ":normalize=0:duration=first,ebur128[a]", "-map", "[a]", "-f", "null", "-"],
+                               capture_output=True, text=True, check=True).stderr
+        gain = -16 - float(heard.rsplit("I:", 1)[1].split("LUFS")[0])
+        level = f"volume={gain:.2f}dB,alimiter=limit=0.84:attack=5:release=80:level=0"
     ff("-i", str(silent), "-i", str(music), "-i", str(sfx), *(x for f, _ in says for x in ("-i", str(f))), "-map", "0:v", "-c:v", "copy",
-       "-filter_complex", mix + ":normalize=0:duration=first,loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000[a]",
+       "-filter_complex", mix + f":normalize=0:duration=first,{level},aresample=48000[a]",
        "-map", "[a]", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", str(OUT))
     for f in (*segs, lst, silent, music, sfx):
         f.unlink()

@@ -16,7 +16,9 @@ LINES = list(json.loads((Path(__file__).parent / "voice_lines.json").read_text()
 OUT = Path(sys.argv[1]).resolve() / "voice"
 OUT.mkdir(parents=True, exist_ok=True)
 EDGE = "silenceremove=start_periods=1:start_threshold=-42dB:start_silence=0.08"
-CLEAN = f"highpass=f=80,afftdn=nf=-28,{EDGE},areverse,{EDGE},areverse,acompressor=threshold=-20dB:ratio=3:attack=8:release=150,loudnorm=I=-17:TP=-2:LRA=7"
+# close microphones sound boomy: take the low end down, open the top, and compress only a little
+TONE = "highpass=f=100:poles=2,highpass=f=85:poles=2,afftdn=nr=10:nf=-35,equalizer=f=140:t=q:w=0.9:g=-4,equalizer=f=300:t=q:w=0.9:g=-5.5,equalizer=f=480:t=q:w=1.2:g=-2.5,equalizer=f=3000:t=q:w=0.8:g=4,treble=g=3:f=7000,deesser=i=0.25"
+CLEAN = f"{TONE},{EDGE},areverse,{EDGE},areverse,acompressor=threshold=-18dB:ratio=1.8:attack=15:release=200,loudnorm=I=-18:TP=-2:LRA=9"
 app = FastAPI()
 
 
