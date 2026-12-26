@@ -198,7 +198,7 @@ async def main():
     mixed = OUT.parent / f".{KIND}_mix.wav"
     if says:  # then one fixed gain: loudnorm would keep riding the level and make the voice swell
         from balance import mix
-        print({k: f"{v:.1f} dB" for k, v in mix(music, sfx, says, d["total"], mixed).items()})
+        print({k: f"{v:.1f} dB" for k, v in mix(music, sfx, says, d["total"], mixed, [(at["r_reveal"], at["r_impact"]), (at["r_who"], d["total"])]).items()})
         heard = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(mixed), "-af", "ebur128", "-f", "null", "-"], capture_output=True, text=True, check=True).stderr
         gain = -16 - float(heard.rsplit("I:", 1)[1].split("LUFS")[0])
         ff("-i", str(silent), "-i", str(mixed), "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-af",

@@ -10,6 +10,7 @@ import numpy as np
 
 SR = 48000
 UNDER, REST = 9.0, 4.5
+BUSY, LIFT = 6.5, 1.5  # where the drums play: the music goes further down, the voice a little up
 HOP = SR // 20  # the level curves have 20 points a second
 
 
@@ -34,12 +35,26 @@ def smooth(v: np.ndarray, seconds: float) -> np.ndarray:
     return np.convolve(np.pad(v, k // 2, mode="edge"), w / w.sum(), "valid")
 
 
-def mix(music, sfx, says: list[tuple], total: float, out) -> dict:
+def body(x: np.ndarray) -> float:
+    """Level (dB) of the spoken parts between 300 and 4000 Hz: what makes a voice sound present."""
+    m = x.mean(1)
+    f = np.fft.rfftfreq(len(m), 1 / SR)
+    y = np.fft.irfft(np.fft.rfft(m) * ((f >= 300) & (f < 4000)), len(m))
+    n = len(y) // HOP
+    p = (y[: n * HOP].reshape(n, HOP) ** 2).mean(1)
+    return 10 * np.log10(p[p > p.mean() * 0.1].mean())
+
+
+def mix(music, sfx, says: list[tuple], total: float, out, busy: list[tuple] = ()) -> dict:
+    """busy: (from, to) seconds where the track plays with drums; it covers a voice more, so it sits lower there."""
     n = int(total * SR)
     fit = lambda x: np.pad(x, ((0, max(0, n - len(x))), (0, 0)))[:n]
     m, k, v, on = fit(load(music)), fit(load(sfx)), np.zeros((n, 2)), np.zeros(n // HOP)
-    for f, ms in says:
-        x, a = load(f), int(ms * SR / 1000)
+    lines = [load(f) for f, _ in says]
+    bodies = [body(x) for x in lines]
+    best = np.percentile(bodies, 85)  # lines spoken further from the microphone come up to the closer ones
+    for (_, ms), x, b in zip(says, lines, bodies):
+        x, a = x * 10 ** ((np.clip(best - b, -2, 4) + LIFT * any(p <= ms / 1000 < q for p, q in busy)) / 20), int(ms * SR / 1000)
         x = x[: n - a]
         v[a:a + len(x)] += x
         on[a // HOP:(a + len(x)) // HOP] = 1
@@ -49,7 +64,10 @@ def mix(music, sfx, says: list[tuple], total: float, out) -> dict:
     level = db(smooth(pm, 4))
     level[: 3 * 20], level[-5 * 20:] = level[3 * 20], level[-5 * 20]  # leave the fades at both ends alone
     ride = np.clip(voice - level, voice - np.median(level) - 9, voice - np.median(level) + 9)
-    gain = smooth(ride, 1.5) - REST - (UNDER - REST) * smooth(on, 0.9)
+    drums = np.zeros(len(on))
+    for a, b in busy:
+        drums[int(a * 20):int(b * 20)] = BUSY
+    gain = smooth(ride, 1.5) - REST - (UNDER - REST) * smooth(on, 0.9) - smooth(drums, 1.5)
     g = 10 ** (np.interp(np.arange(n), (np.arange(len(gain)) + 0.5) * HOP, gain) / 20)
     m2 = m * g[:, None]
     after = heard(m2)
