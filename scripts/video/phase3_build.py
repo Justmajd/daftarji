@@ -1,6 +1,6 @@
 """Builds the two Phase 3 videos from one recorded take (see scripts/record_phase3.py).
 
-Usage: python scripts/video/phase3_build.py demo|reel <take_dir> <out.mp4> [--still 12.5,40,...]
+Usage: python scripts/video/phase3_build.py demo|reel <take_dir> <out.mp4> [--still 12.5,40,...] [--remix <finished.mp4>]
 The take plays unbroken and at real speed in the demo; the reel uses short clips of the same take.
 """
 from __future__ import annotations
@@ -19,6 +19,7 @@ sys.path.insert(0, str(HERE))
 FPS, W, H = 30, 1366, 768
 KIND, TAKE, OUT = sys.argv[1], Path(sys.argv[2]).resolve(), Path(sys.argv[3]).resolve()
 STILLS = [float(x) for x in sys.argv[5].split(",")] if "--still" in sys.argv else None
+REMIX = Path(sys.argv[sys.argv.index("--remix") + 1]).resolve() if "--remix" in sys.argv else None  # same picture, new sound
 WORKERS = max(4, (os.cpu_count() or 8) - 2)
 
 FULL = [683, 384, 1366]
@@ -176,12 +177,15 @@ async def main():
             return
         n = int(d["total"] * FPS)
         cuts = [n * k // WORKERS for k in range(WORKERS + 1)]
-        segs = [OUT.parent / f".{KIND}_{k:02d}.mp4" for k in range(WORKERS)]
-        await asyncio.gather(*(worker(pw, d, cuts[k], cuts[k + 1], segs[k]) for k in range(WORKERS)))
+        segs = [] if REMIX else [OUT.parent / f".{KIND}_{k:02d}.mp4" for k in range(WORKERS)]
+        await asyncio.gather(*(worker(pw, d, cuts[k], cuts[k + 1], seg) for k, seg in enumerate(segs)))
     lst, silent = OUT.parent / f".{KIND}.txt", OUT.parent / f".{KIND}_silent.mp4"
     lst.write_text("\n".join(f"file '{s}'" for s in segs))
     ff = lambda *a: subprocess.run(["ffmpeg", "-loglevel", "error", "-y", *a], check=True)
-    ff("-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy", str(silent))
+    if REMIX:
+        ff("-i", str(REMIX), "-map", "0:v", "-c", "copy", str(silent))
+    else:
+        ff("-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy", str(silent))
     music, sfx = OUT.parent / f".{KIND}_music.wav", OUT.parent / f".{KIND}_sfx.wav"
     at = {s["id"]: s["start"] for s in d["scenes"]}
     # which layers of the track play from which second: the story starts sparse and opens up at the reveal
@@ -190,25 +194,22 @@ async def main():
     subprocess.run([sys.executable, str(HERE / "music.py"), str(music), f"{d['total']:.2f}", plan], check=True)
     from sfx import render
     render(sounds(d), d["total"], str(sfx))
-    vol = "0.34" if KIND == "demo" else "0.6"
     says = [(f, int((at[k] + LEAD) * 1000)) for k, (f, _) in VOICE.items()]
-    mix = f"[1:a]volume={vol}[m];[2:a]volume={0.6 if says else 1.2}[k];"
-    if says:  # the music steps back while he speaks
-        mix += "".join(f"[{i + 3}:a]aformat=channel_layouts=stereo:sample_rates=48000,adelay={ms}:all=1[v{i}];" for i, (_, ms) in enumerate(says))
-        mix += "".join(f"[v{i}]" for i in range(len(says))) + f"amix=inputs={len(says)}:normalize=0,volume=1.35,apad,asplit[v][key];"
-        mix += "[m]aformat=sample_rates=48000[m1];[m1][key]sidechaincompress=threshold=0.02:ratio=9:attack=60:release=600[md];[md][k][v]amix=inputs=3"
-    else:
-        mix += "[m][k]amix=inputs=2"
-    level = "loudnorm=I=-16:TP=-1.5:LRA=11"
-    if says:  # one fixed gain: loudnorm would keep riding the level and make the voice swell
-        heard = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(silent), "-i", str(music), "-i", str(sfx), *(x for f, _ in says for x in ("-i", str(f))),
-                                "-filter_complex", mix + ":normalize=0:duration=first,ebur128[a]", "-map", "[a]", "-f", "null", "-"],
-                               capture_output=True, text=True, check=True).stderr
+    mixed = OUT.parent / f".{KIND}_mix.wav"
+    if says:  # then one fixed gain: loudnorm would keep riding the level and make the voice swell
+        from balance import mix
+        print({k: f"{v:.1f} dB" for k, v in mix(music, sfx, says, d["total"], mixed).items()})
+        heard = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(mixed), "-af", "ebur128", "-f", "null", "-"], capture_output=True, text=True, check=True).stderr
         gain = -16 - float(heard.rsplit("I:", 1)[1].split("LUFS")[0])
-        level = f"volume={gain:.2f}dB,alimiter=limit=0.84:attack=5:release=80:level=0"
-    ff("-i", str(silent), "-i", str(music), "-i", str(sfx), *(x for f, _ in says for x in ("-i", str(f))), "-map", "0:v", "-c:v", "copy",
-       "-filter_complex", mix + f":normalize=0:duration=first,{level},aresample=48000[a]",
-       "-map", "[a]", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", str(OUT))
+        ff("-i", str(silent), "-i", str(mixed), "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-af",
+           f"volume={gain:.2f}dB,alimiter=limit=0.84:attack=5:release=80:level=0,aresample=48000",
+           "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", str(OUT))
+        mixed.unlink()
+    else:
+        vol = "0.34" if KIND == "demo" else "0.6"
+        ff("-i", str(silent), "-i", str(music), "-i", str(sfx), "-map", "0:v", "-c:v", "copy", "-filter_complex",
+           f"[1:a]volume={vol}[m];[2:a]volume=1.2[k];[m][k]amix=inputs=2:normalize=0:duration=first,loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000[a]",
+           "-map", "[a]", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", str(OUT))
     for f in (*segs, lst, silent, music, sfx):
         f.unlink()
     print("wrote", OUT)
