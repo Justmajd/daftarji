@@ -69,6 +69,18 @@ def render(events, length: float, path: str, peak_db: float = -15.0):
             s = _thock(rng, 105, 0.026, 0.2, 0.14) * 1.15
         elif kind == "click":
             s = _mouse(rng) * 0.9
+        elif kind == "ping":  # a phone notification: two soft bells
+            n = int(0.5 * SR)
+            t = np.arange(n) / SR
+            s = 0.5 * (np.sin(2 * np.pi * 880 * t) * _env(n, 0.002, 0.12)
+                       + np.sin(2 * np.pi * 1318.5 * t) * _env(n, 0.002, 0.16) * (t > 0.09))
+        elif kind == "pop":
+            n = int(0.12 * SR)
+            t = np.arange(n) / SR
+            s = 0.8 * np.sin(2 * np.pi * (240 + 900 * np.exp(-t * 60)) * t) * _env(n, 0.002, 0.03)
+        elif kind == "whoosh":  # a quiet breath of air between scenes
+            n = int(0.5 * SR)
+            s = 3.0 * _lowpass(rng.standard_normal(n), 900) * np.sin(np.pi * np.arange(n) / n) ** 2 * 0.5
         else:
             continue
         i = int(at * SR)

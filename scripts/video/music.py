@@ -86,6 +86,23 @@ def place(buf, x, at, gain=1.0):
         buf[i:j] += x[: j - i] * gain
 
 
+def layer_gains(n):
+    """Optional 3rd argument "0:pads,41:soft,60:full": which layers play from which second (0.8 s crossfades)."""
+    levels = {"pads": (1, .8, 0, 0), "soft": (1, .7, .7, .3), "full": (1, 1, 1, 1)}
+    if len(sys.argv) < 4:
+        return [1.0] * 4
+    plan = sorted((float(a), levels[b]) for a, b in (x.split(":") for x in sys.argv[3].split(",")))
+    t = np.arange(n) / SR
+    out = []
+    for k in range(4):
+        xs, ys = [0.0], [plan[0][1][k]]
+        for (at, lv), (_, before) in zip(plan[1:], plan):
+            xs += [at - 0.4, at + 0.4]
+            ys += [before[k], lv[k]]
+        out.append(np.interp(t, xs, ys))
+    return out
+
+
 def main():
     n = int((LENGTH + 2) * SR)
     pads, lead, low, drums = (np.zeros(n) for _ in range(4))
@@ -114,6 +131,8 @@ def main():
         else:  # bar 1: just pads and a few marimba notes to set the key
             for k, m in enumerate([62, 66, 69, 74]):
                 place(lead, marimba(m, 0.8), t0 + k * BEAT, 0.12)
+    g = layer_gains(n)
+    pads, lead, low, drums = pads * g[0], lead * g[1], low * g[2], drums * g[3]
     # the pad "breathes" with the kick (ducks on every beat), which gives the modern pumping feel
     t = np.arange(n) / SR
     duck = 1 - 0.45 * np.exp(-((t % BEAT) / 0.12))

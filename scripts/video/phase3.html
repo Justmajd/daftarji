@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../docs/fonts/plex-local.css">
+<style>
+  :root { --teal:#0f766e; --teal2:#2dd4bf; --navy:#071d2b; --ink:#eef7f5; --dim:#a9c9c4; --gold:#f5b942; --red:#ff8f7a; }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; }
+  body { font-family: "IBM Plex Sans Arabic", sans-serif; color: var(--ink); background: #071d2b; }
+  #bg { position: absolute; inset: 0; background: radial-gradient(1300px 800px at 72% 18%, #11685f 0%, #0b3d45 45%, #071d2b 100%); }
+  #grid { position: absolute; inset: 0; opacity: .06; background-image: linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px); background-size: 80px 80px; }
+  #night { position: absolute; inset: 0; background: linear-gradient(#050d1c, #0a1a30 60%, #0b2136); opacity: 0; }
+  .scene { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; flex-direction: column; }
+  .scene.on { display: flex; }
+  @keyframes rise { from { opacity: 0; transform: translateY(44px); filter: blur(8px); } to { opacity: 1; transform: none; filter: none; } }
+  @keyframes pop { 0% { opacity: 0; transform: scale(.6); } 70% { opacity: 1; transform: scale(1.05); } 100% { opacity: 1; transform: none; } }
+  @keyframes grow { from { transform: scaleX(0); } to { transform: none; } }
+  @keyframes slideL { from { opacity: 0; transform: translateX(-90px); } to { opacity: 1; transform: none; } }
+  @keyframes slideR { from { opacity: 0; transform: translateX(90px); } to { opacity: 1; transform: none; } }
+  @keyframes dimout { to { opacity: .22; } }
+  .r, .p, .sl, .sr { animation: rise .8s cubic-bezier(.2,.8,.2,1) both; animation-delay: var(--d, 0s); }
+  .p { animation-name: pop; animation-duration: .65s; }
+  .sl { animation-name: slideL; } .sr { animation-name: slideR; }
+  h2 { font-size: 74px; font-weight: 700; margin-bottom: 44px; line-height: 1.3; }
+  .kick { font-size: 32px; font-weight: 600; color: var(--teal2); margin-bottom: 8px; }
+  b.g { color: var(--gold); font-weight: 700; } .t2 { color: var(--teal2); }
+  .ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+  .logo { font-size: 200px; font-weight: 700; line-height: 1.35; padding-bottom: 14px; background: linear-gradient(90deg, #fff, #9ff3e6); -webkit-background-clip: text; color: transparent; }
+  .bar { height: 7px; width: 560px; background: linear-gradient(90deg, var(--teal2), var(--gold)); border-radius: 4px; margin: 30px 0; transform-origin: right; animation: grow 1s cubic-bezier(.2,.8,.2,1) both; animation-delay: var(--d, 0s); }
+  .tag { font-size: 54px; font-weight: 500; text-align: center; line-height: 1.55; }
+  .meta { font-size: 30px; color: var(--dim); margin-top: 38px; text-align: center; }
+  .card { background: rgba(255,255,255,.075); border: 2px solid rgba(255,255,255,.14); border-radius: 26px; }
+  .src { position: absolute; bottom: 44px; inset-inline: 0; text-align: center; font-size: 24px; color: var(--dim); line-height: 1.6; }
+
+  /* notebook + notifications (both videos) */
+  .pair { display: flex; align-items: center; gap: 70px; }
+  .paper { width: 700px; background: #fbf5e4; color: #2b2a26; border-radius: 14px; padding: 34px 44px 30px; box-shadow: 0 30px 70px rgba(0,0,0,.4);
+           background-image: repeating-linear-gradient(transparent 0 73px, #b9cfe0 73px 75px); background-position: 0 112px; transform: rotate(-1.6deg); position: relative; }
+  .paper::before { content: ""; position: absolute; top: 0; bottom: 0; right: 24px; width: 3px; background: #e9a7a0; }
+  .paper .h { font-size: 40px; font-weight: 700; height: 78px; padding-inline-start: 18px; }
+  .paper .row { height: 75px; display: flex; justify-content: space-between; align-items: center; font-family: Farah, "IBM Plex Sans Arabic"; font-size: 44px; padding-inline-start: 18px; color: #23408e; }
+  .paper .row span:last-child { font-family: "IBM Plex Sans Arabic"; font-size: 36px; font-weight: 600; direction: ltr; }
+  .notifs { width: 720px; display: flex; flex-direction: column; gap: 20px; }
+  .nt { background: rgba(255,255,255,.95); color: #1d2b2a; border-radius: 24px; padding: 18px 26px; display: flex; gap: 20px; align-items: center; box-shadow: 0 16px 40px rgba(0,0,0,.35); }
+  .nt .ic { flex: none; width: 66px; height: 66px; border-radius: 18px; background: linear-gradient(135deg, #0ea5a0, #0f766e); color: #fff; font-weight: 700; font-size: 24px; display: grid; place-items: center; direction: ltr; }
+  .nt .a { font-size: 30px; font-weight: 600; } .nt .b { font-size: 27px; color: #55706c; direction: ltr; text-align: right; }
+  .qs { display: flex; gap: 34px; margin-top: 50px; } .qs div { font-size: 44px; font-weight: 600; padding: 16px 40px; border-radius: 999px; background: rgba(245,185,66,.14); border: 2px solid var(--gold); color: #ffe2a6; }
+
+  /* numbers */
+  .nums { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; width: 1640px; }
+  .num { padding: 30px 44px; } .num .v { font-size: 92px; font-weight: 700; color: var(--gold); line-height: 1.25; } .num .v small { font-size: 44px; }
+  .num .l { font-size: 34px; line-height: 1.5; } .num .s { font-size: 25px; color: var(--dim); }
+
+  /* architecture */
+  .arch { display: grid; grid-template-columns: 400px 70px 440px 70px 330px 70px 400px; align-items: center; direction: rtl; }
+  .arch .col { display: flex; flex-direction: column; gap: 20px; }
+  .bx { padding: 20px 26px; font-size: 32px; font-weight: 600; line-height: 1.4; } .bx small { display: block; font-size: 24px; color: var(--dim); font-weight: 500; }
+  .bx.brain { background: rgba(45,212,191,.14); border-color: var(--teal2); padding: 34px 28px; text-align: center; }
+  .bx.gate { background: rgba(245,185,66,.16); border-color: var(--gold); text-align: center; padding: 44px 18px; } .bx.gate .i { font-size: 84px; line-height: 1.1; }
+  .ar { font-size: 52px; color: var(--teal2); text-align: center; }
+  .loop { margin-top: 36px; font-size: 32px; color: #c9f5ec; border: 2px dashed rgba(45,212,191,.55); border-radius: 999px; padding: 14px 46px; }
+
+  .tools { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; width: 1700px; }
+  .tg { padding: 26px 30px; } .tg h3 { font-size: 34px; margin-bottom: 14px; } .tg li { list-style: none; font-size: 27px; line-height: 1.4; padding: 6px 0; display: flex; justify-content: space-between; gap: 12px; }
+  .tg code { direction: ltr; font-size: 21px; color: #9fe5d9; font-family: Menlo, monospace; align-self: center; }
+  .tg.gold { border-color: var(--gold); } .rules { display: flex; gap: 22px; margin-top: 34px; } .rules div { font-size: 28px; padding: 14px 28px; border-radius: 18px; background: rgba(0,0,0,.25); }
+
+  .checks { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 34px; width: 1620px; }
+  .chk { padding: 26px 32px; font-size: 38px; font-weight: 600; line-height: 1.4; } .chk small { display: block; font-size: 27px; color: var(--dim); font-weight: 500; margin-top: 6px; } .chk em { font-style: normal; color: var(--gold); font-size: 56px; font-weight: 700; }
+
+  /* footage */
+  .cam { position: absolute; overflow: hidden; border-radius: 22px; background: #fff; box-shadow: 0 30px 80px rgba(0,0,0,.45), 0 0 0 3px rgba(255,255,255,.12); }
+  .cam img { position: absolute; transform-origin: 0 0; left: 0; top: 0; }
+  #live .cam { left: 144px; top: 142px; width: 1632px; height: 918px; }
+  #live .cap { position: absolute; top: 16px; left: 144px; right: 144px; height: 112px; display: flex; align-items: center; gap: 24px; }
+  #live .n { flex: none; min-width: 70px; height: 70px; border-radius: 35px; background: var(--teal2); color: #06302b; font-size: 38px; font-weight: 700; display: grid; place-items: center; }
+  #live .n.hand { background: var(--gold); }
+  #live .n.test { background: #c4b5fd; }
+  #live .tx { flex: 1; } #live .tx .a { font-size: 42px; font-weight: 700; line-height: 1.3; white-space: nowrap; } #live .tx .b { font-size: 27px; color: #bfe9e1; white-space: nowrap; }
+  #live .clock { flex: none; direction: ltr; text-align: center; font-size: 34px; font-weight: 700; background: rgba(0,0,0,.35); border-radius: 18px; padding: 8px 22px; font-variant-numeric: tabular-nums; } #live .clock small { display: block; font-size: 20px; color: var(--dim); font-weight: 500; direction: rtl; }
+  #live .clock i { display: inline-block; width: 16px; height: 16px; border-radius: 50%; background: #ff5a4f; margin-right: 12px; }
+
+  #clip .cam { left: 90px; top: 110px; width: 1140px; height: 860px; }
+  #clip .side { position: absolute; right: 90px; width: 540px; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; }
+  #clip .no { font-size: 30px; color: var(--teal2); font-weight: 600; margin-bottom: 14px; } #clip .hd { font-size: 72px; font-weight: 700; line-height: 1.3; } #clip .sb { font-size: 36px; line-height: 1.6; color: #cfe6e2; margin-top: 26px; }
+  #clip .ft { position: absolute; bottom: 38px; left: 90px; width: 1140px; text-align: center; font-size: 23px; color: var(--dim); }
+
+  /* reel */
+  .big { font-size: 104px; font-weight: 700; line-height: 1.45; text-align: center; } .mid { font-size: 60px; font-weight: 500; line-height: 1.6; text-align: center; color: #d6e6ec; }
+  .bub { font-size: 50px; font-weight: 600; padding: 24px 44px; border-radius: 34px; max-width: 1000px; line-height: 1.5; } .bub.c { background: #fff; color: #16302d; align-self: flex-end; border-bottom-left-radius: 8px; } .bub.o { background: #d9fdd3; color: #16302d; align-self: flex-start; border-bottom-right-radius: 8px; }
+  .conv { display: flex; flex-direction: column; gap: 28px; width: 1320px; }
+  .ba { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; width: 1640px; } .ba .card { padding: 38px 48px; } .ba h3 { font-size: 48px; margin-bottom: 20px; } .ba li { list-style: none; font-size: 38px; line-height: 1.5; padding: 13px 0; border-top: 1px solid rgba(255,255,255,.13); }
+  .who { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; width: 1660px; } .who .card { padding: 44px 36px; text-align: center; } .who .i { font-size: 96px; line-height: 1.2; } .who h3 { font-size: 46px; margin: 14px 0 12px; } .who p { font-size: 33px; line-height: 1.6; color: #d3e8e4; }
+  .trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px; width: 1660px; } .trio .card { padding: 40px 20px; text-align: center; } .trio .v { font-size: 118px; font-weight: 700; color: var(--gold); line-height: 1.2; } .trio .l { font-size: 37px; line-height: 1.5; margin-top: 8px; }
+  #pdfimg { position: absolute; left: 230px; top: 60px; height: 960px; border-radius: 10px; box-shadow: 0 30px 80px rgba(0,0,0,.5); }
+</style>
+</head>
+<body>
+<div id="bg"></div><div id="night"></div><div id="grid"></div>
+
+<!-- ===== demo ===== -->
+<section class="scene" id="d_title"><div class="logo p" style="--d:.1s">دفترجي</div><div class="bar" style="--d:.5s"></div>
+  <div class="tag r" style="--d:.7s">وكيل ذكي بيطابق تحويلات <span class="ltr">CliQ</span> مع دفتر الدَّين بالمحلات الصغيرة<br>وبيستنّى موافقة صاحب المحل قبل أي خطوة</div>
+  <div class="meta r" style="--d:1.3s">فيديو العرض الحي · مسار المالية والتمويل الأصغر · كل البيانات اصطناعية 100%</div></section>
+
+<section class="scene" id="d_problem"><h2 class="r">المشكلة: نفس الدفعة، اسمين مختلفين</h2>
+  <div class="pair"><div class="paper sr" style="--d:.5s"><div class="h">📒 دفتر الدَّين</div>
+      <div class="row"><span>أبو سليمان الرواشدة</span><span>2.500</span></div><div class="row"><span>أبو يوسف الجار</span><span>31.150</span></div><div class="row"><span>أبو يزن المومني</span><span>6.500</span></div></div>
+    <div class="notifs"><div class="nt sl" style="--d:1.6s"><div class="ic">CliQ</div><div><div class="a">وصلك 2.500 د.أ</div><div class="b">SULEIMAN YAZAN ALRAWASHDEH</div></div></div>
+      <div class="nt sl" style="--d:2.3s"><div class="ic">CliQ</div><div><div class="a">وصلك 31.150 د.أ</div><div class="b">HASAN BANI HANI</div></div></div>
+      <div class="nt sl" style="--d:3s"><div class="ic">CliQ</div><div><div class="a">وصلك 6.500 د.أ</div><div class="b">YAZAN AHMAD ALMOMANI</div></div></div></div></div>
+  <div class="qs"><div class="p" style="--d:4.6s">مين حوّل؟</div><div class="p" style="--d:5.4s">عن أي دين؟</div><div class="p" style="--d:6.2s">مين لسّا عليه؟</div></div>
+  <div class="mid r" style="--d:7.6s;font-size:38px;margin-top:34px">الحل اليوم: الذاكرة وتقليب الكشف سطر سطر. النتيجة: وقت ضايع، وديون بتنتسى، وخلافات مع الزبائن.</div></section>
+
+<section class="scene" id="d_proof"><h2 class="r">إثبات المشكلة بالأرقام</h2>
+  <div class="nums"><div class="card num r" style="--d:.5s"><div class="v"><span data-count="167.92" data-dec="2" data-delay=".6"></span> <small>مليون</small></div><div class="l">عملية <span class="ltr">CliQ</span> بسنة 2025، ضعف 2024</div><div class="s">كانت 83.95 مليون [1]</div></div>
+    <div class="card num r" style="--d:1.4s"><div class="v"><span data-count="118.9" data-dec="1" data-delay="1.5"></span> <small>دينار</small></div><div class="l">متوسط العملية: عم بيصغر لدفعات كل يوم</div><div class="s">كان 144.1 دينار بـ 2024 [1]</div></div>
+    <div class="card num r" style="--d:2.3s"><div class="v"><span data-count="0.6" data-dec="1" data-delay="2.4"></span>%</div><div class="l">بس من مشتريات <span class="ltr">CliQ</span> بتندفع برمز <span class="ltr">QR</span></div><div class="s">قراءتنا: الباقي بيوصل بلا رمز المحل، وبلا رقم فاتورة [1]</div></div>
+    <div class="card num r" style="--d:3.2s"><div class="v"><span data-count="89.7" data-dec="1" data-delay="3.3"></span>%</div><div class="l">من منشآت القطاع الخاص متناهية الصغر</div><div class="s">حسب دراسة على 535 منشأة [2]</div></div></div>
+  <div class="src">[1] <span class="ltr">JoPACC, End of Year Systems Report 2025</span> · [2] <span class="ltr">Economic and Social Council &amp; CARE International, via Jordan News</span></div></section>
+
+<section class="scene" id="d_arch"><h2 class="r">بنية الوكيل</h2>
+  <div class="arch"><div class="col"><div class="card bx r" style="--d:.5s">💬 هدف بالعامية<small>نص أو صوت</small></div><div class="card bx r" style="--d:.8s">📄 كشف بنك جديد<small><span class="ltr">PDF · Excel · CSV</span></small></div><div class="card bx r" style="--d:1.1s">⏰ مراجعة أسبوعية<small>بدون أي محادثة</small></div></div>
+    <div class="ar r" style="--d:1.8s">←</div>
+    <div class="col"><div class="card bx brain p" style="--d:2.2s">🧭 بيخطّط وبيختار الأدوات<small><span class="ltr">DeepSeek · function calling</span></small></div><div class="card bx r" style="--d:3.4s">🔗 محرك المطابقة<small>درجة من 100 مع سبب مكتوب</small></div><div class="card bx r" style="--d:4s">🧮 الحسابات بالكود، بالفلس<small>مش بالنموذج اللغوي</small></div></div>
+    <div class="ar r" style="--d:5s">←</div>
+    <div class="card bx gate p" style="--d:5.4s"><div class="i">✋</div>موافقة صاحب المحل<small>ولا إشي بينكتب أو بينبعث قبلها</small></div>
+    <div class="ar r" style="--d:6.6s">←</div>
+    <div class="col"><div class="card bx r" style="--d:7s">📒 الدفتر وسجل التدقيق<small><span class="ltr">SQLite</span> · كل حركة مسجّلة</small></div><div class="card bx r" style="--d:7.5s">📊 <span class="ltr">Google Sheets API</span><small>كل موافقة سطر</small></div><div class="card bx r" style="--d:8s">✉️ رسالة الزبون · 📄 تقرير <span class="ltr">PDF</span><small>أثر برّا المحادثة</small></div></div></div>
+  <div class="loop r" style="--d:9.2s">🔁 بعد كل خطوة بيقرأ النتيجة وبيقرر الخطوة اللي بعدها، وإذا مش متأكد بيوقف وبيسأل</div></section>
+
+<section class="scene" id="d_tools"><h2 class="r" style="margin-bottom:30px">13 أداة، والنموذج هو اللي بيختار بينها</h2>
+  <div class="tools"><div class="card tg r" style="--d:.4s"><h3>🔎 بيقرأ وبيحسب</h3><ul><li>الديون المتأخرة <code>list_overdue</code></li><li>رصيد زبون <code>customer_balance</code></li><li>تحويلات زبون <code>check_transfers_from</code></li><li>كل التحويلات <code>list_transfers</code></li><li>ملخص المبيعات <code>sales_summary</code></li><li>«ليرتين وبريزة» <code>parse_money</code></li></ul></div>
+    <div class="card tg gold r" style="--d:1.1s"><h3>✋ بيقترح وبيستنّى موافقة</h3><ul><li>دين جديد <code>propose_add_debt</code></li><li>ربط تحويل <code>propose_link_payment</code></li><li>دفعة كاش <code>propose_cash_payment</code></li><li>تذكيرات <code>propose_reminders</code></li><li>سحب اقتراحه <code>withdraw_proposal</code></li></ul></div>
+    <div class="card tg r" style="--d:1.8s"><h3>⚙️ مهام كاملة</h3><ul><li>تسكير الشهر <code>close_month</code></li><li>تقرير الشهر <code>monthly_report</code></li></ul><h3 style="margin-top:26px;color:var(--red)">⛔ مش موجود أصلًا</h3><ul><li>تحويل أو دفع مصاري</li><li>قرار مين بيستاهل دين</li></ul></div></div>
+  <div class="rules"><div class="p" style="--d:3.6s">المبلغ <b class="g">40</b></div><div class="p" style="--d:3.9s">الاسم عربي ↔ لاتيني <b class="g">25</b></div><div class="p" style="--d:4.2s">تاريخ الزبون <b class="g">20</b></div><div class="p" style="--d:4.5s">التوقيت والتفرّد <b class="g">15</b></div><div class="p" style="--d:4.8s">= درجة الثقة من <b class="g">100</b></div></div></section>
+
+<section class="scene" id="d_live"><div class="kick r" style="font-size:44px">تشغيل حي</div><div class="big p" style="--d:.3s">لقطة وحدة · بدون قص · بالسرعة الحقيقية</div>
+  <div class="mid r" style="--d:1.1s;margin-top:24px">حالة كاملة: مكتبة القلم بتسكّر شهر تشرين الثاني<br>من كشف البنك… لحد رسالة الزبون و <span class="ltr">Google Sheet</span></div></section>
+
+<section class="scene" id="live"><div class="cap"><div class="n" id="ln"></div><div class="tx r" style="animation-duration:.45s"><div class="a" id="la"></div><div class="b" id="lb"></div></div><div class="clock"><span><i></i><span id="lc"></span></span><small>لقطة متواصلة</small></div></div><div class="cam"><img></div></section>
+
+<section class="scene" id="d_pdf"><img id="pdfimg" class="sl"><div style="position:absolute;right:110px;width:720px"><div class="kick r" style="--d:.3s">الملف نفسه اللي طلع من التشغيل</div><h2 class="r" style="--d:.5s">تقرير تشرين <span class="ltr">PDF</span></h2><div class="mid r" style="--d:.9s;text-align:right;font-size:42px">المستحق، والتحصيل، والديون الجديدة، وأكبر المتأخرين، والدفعات اللي انربطت.</div></div></section>
+
+<section class="scene" id="d_results"><h2 class="r">قسنا الوكيل… وهاي حدوده</h2>
+  <div class="checks"><div class="card chk r" style="--d:.4s"><em><span class="ltr">99.4–100%</span></em><small>دقة المطابقات القوية (ثقة 85+) بالمحلات الثلاثة، ستة أشهر من البيانات الاصطناعية</small></div>
+    <div class="card chk r" style="--d:1s"><em>67</em><small>اختبار تلقائي: الصيغ، اللهجة، المطابقة، وإنه ما في موافقة بتتنفّذ لحالها</small></div>
+    <div class="card chk r" style="--d:1.6s">📴 بيشتغل بدون إنترنت<small>مخطّط محلي بيستلم إذا انقطعت الشبكة أو النموذج</small></div>
+    <div class="card chk r" style="--d:2.2s">⚠️ شو لسّا ما بيعمل<small>ما في ربط مباشر مع البنك: بيقرأ الكشف اللي بتبعته. وما انجرّب لسّا بمحل حقيقي</small></div></div></section>
+
+<section class="scene" id="d_end"><div class="logo p" style="font-size:160px">دفترجي</div><div class="bar" style="--d:.4s"></div><div class="tag r" style="--d:.6s">هدف واحد منك، وخطوات منه، والقرار دايمًا إلك</div></section>
+
+<!-- ===== reel ===== -->
+<section class="scene" id="r_night"><svg class="r" style="animation-duration:1.4s" width="760" height="430" viewBox="0 0 760 430">
+    <circle cx="660" cy="70" r="38" fill="#f6e7b4"/><circle cx="676" cy="60" r="34" fill="#081325"/>
+    <g fill="#cfe3ff"><circle cx="70" cy="50" r="3"/><circle cx="190" cy="24" r="2"/><circle cx="330" cy="46" r="3"/><circle cx="470" cy="20" r="2"/><circle cx="560" cy="60" r="2.5"/><circle cx="120" cy="110" r="2"/></g>
+    <rect x="120" y="150" width="520" height="260" rx="8" fill="#1a3350"/><rect x="0" y="406" width="760" height="6" rx="3" fill="#28415e"/>
+    <g><path d="M100 150h560l22 62H78z" fill="#0f766e"/><path d="M100 150h80l-12 62H78zM260 150h80l-6 62h-83zM420 150h80l9 62h-84zM580 150h80l22 62h-84z" fill="#f2f7f6"/></g>
+    <rect x="160" y="236" width="230" height="140" rx="6" fill="#f5b942"/><rect x="160" y="236" width="230" height="140" rx="6" fill="none" stroke="#10243b" stroke-width="8"/><path d="M275 236v140M160 306h230" stroke="#10243b" stroke-width="6"/>
+    <g stroke="#3d5a7a" stroke-width="5"><rect x="430" y="236" width="170" height="172" fill="#27435f" stroke="none"/><path d="M430 258h170M430 280h170M430 302h170M430 324h170M430 346h170M430 368h170M430 390h170"/></g></svg>
+  <div class="big r" style="--d:1s;font-size:92px">الساعة 11 بالليل. المحل سكّر.</div><div class="mid r" style="--d:3.6s">بس صاحب المحل لسّا ما خلّص.</div></section>
+
+<section class="scene" id="r_desk"><div class="pair"><div class="paper sr" style="--d:.2s"><div class="h">📒 دفتر الدَّين</div>
+      <div class="row"><span>أبو سليمان الرواشدة</span><span>2.500</span></div><div class="row"><span>أبو يوسف الجار</span><span>31.150</span></div><div class="row"><span>أبو يزن المومني</span><span>6.500</span></div><div class="row"><span>سناء الحياري</span><span>2.500</span></div></div>
+    <div class="notifs"><div class="nt sl" style="--d:2.4s"><div class="ic">CliQ</div><div><div class="a">وصلك 2.500 د.أ</div><div class="b">SULEIMAN YAZAN ALRAWASHDEH</div></div></div>
+      <div class="nt sl" style="--d:3.4s"><div class="ic">CliQ</div><div><div class="a">وصلك 31.150 د.أ</div><div class="b">HASAN BANI HANI</div></div></div>
+      <div class="nt sl" style="--d:4.2s"><div class="ic">CliQ</div><div><div class="a">وصلك 6.500 د.أ</div><div class="b">YAZAN AHMAD ALMOMANI</div></div></div>
+      <div class="nt sl" style="--d:4.8s"><div class="ic">CliQ</div><div><div class="a">وصلك 2.500 د.أ</div><div class="b">SANAA QAIS ALHAYARI</div></div></div></div></div>
+  <div class="mid r" style="--d:6.4s;margin-top:50px">الدَّين مكتوب <b class="g">بالعربي وبالكنية</b>… والتحويل بيوصل <b class="g">بالإنجليزي وبلا فاتورة</b></div></section>
+
+<section class="scene" id="r_questions"><div class="big p" style="--d:.1s">مين حوّل؟</div><div class="big p" style="--d:1.7s;color:var(--gold)">عن أي دين؟</div><div class="big p" style="--d:3.3s">ومين لسّا عليه؟</div></section>
+
+<section class="scene" id="r_quarrel"><div class="conv"><div class="bub o sr" style="--d:.2s">مرحبا، لسّا عليك 12 دينار من الشهر الماضي 🙏</div><div class="bub c sl" style="--d:2s">والله حوّلتلك! شوف الكليك 😕</div></div><div class="mid r" style="--d:4.4s;margin-top:60px">ديون بتنتسى… وزبون بينحرج… وليل بيضيع بالتقليب</div></section>
+
+<section class="scene" id="r_scale"><div class="mid r">وهاي مش قصة محل واحد</div>
+  <div class="trio" style="margin-top:44px"><div class="card r" style="--d:.8s"><div class="v"><span data-count="168" data-delay=".9"></span></div><div class="l">مليون عملية <span class="ltr">CliQ</span><br>بالأردن سنة 2025</div></div><div class="card r" style="--d:2.4s"><div class="v"><span class="ltr">×2</span></div><div class="l">ضعف عمليات<br>السنة اللي قبلها</div></div><div class="card r" style="--d:4s"><div class="v"><span data-count="90" data-delay="4.1"></span>%</div><div class="l">تقريبًا من منشآت القطاع<br>الخاص متناهية الصغر</div></div></div>
+  <div class="mid r" style="--d:6.4s;margin-top:52px">المصاري صارت رقمية… <b class="g">والدفتر لسّا ورق</b></div>
+  <div class="src">المصادر: <span class="ltr">JoPACC 2025</span> · <span class="ltr">Economic and Social Council &amp; CARE, via Jordan News</span></div></section>
+
+<section class="scene" id="r_turn"><div class="big r">شو لو الدفتر بيفهم <span class="ltr t2">CliQ</span> لحاله؟</div></section>
+<section class="scene" id="r_reveal"><div class="logo p" style="font-size:250px">دفترجي</div><div class="bar" style="--d:.5s"></div><div class="tag r" style="--d:.9s">مساعد ذكي لصاحب المحل، بتحكي معه زي الواتساب</div></section>
+
+<section class="scene" id="clip"><div class="cam r"><img></div><div class="side"><div class="no r" id="cn" style="--d:.1s"></div><div class="hd r" id="ch" style="--d:.2s"></div><div class="sb r" id="cs" style="--d:.7s"></div></div><div class="ft">تسجيل حقيقي من الموقع · بيانات اصطناعية</div></section>
+
+<section class="scene" id="r_impact"><h2 class="r">بتسكيرة شهر وحدة، بالتسجيل اللي شفته</h2>
+  <div class="trio"><div class="card r" style="--d:.6s"><div class="v"><span data-count="0" data-key="rows" data-delay=".7"></span></div><div class="l">حركة بنك<br>انقرأت لحالها</div></div><div class="card r" style="--d:2s"><div class="v"><span data-count="0" data-key="linked" data-delay="2.1"></span></div><div class="l">دفعة انربطت<br>بصاحبها بعد الموافقة</div></div><div class="card r" style="--d:3.4s"><div class="v"><span data-count="0" data-key="cleared" data-delay="3.5"></span></div><div class="l">دينار كانوا مبيّنين ديون<br>وهم أصلًا مدفوعين</div></div></div>
+  <div class="mid r" style="--d:5.8s;margin-top:52px">من إرسال الكشف للاعتماد: <b class="g" data-text="time"></b></div><div class="src">أرقام التشغيل على بيانات اصطناعية لمحل افتراضي</div></section>
+
+<section class="scene" id="r_before"><div class="ba"><div class="card sr" style="--d:.2s"><h3 style="color:var(--red)">قبل</h3><ul><li class="r" style="--d:.7s">تقليب الكشف سطر سطر</li><li class="r" style="--d:1.1s">«مين هاد SULEIMAN؟»</li><li class="r" style="--d:1.5s">ديون بتنتسى بالدفتر</li><li class="r" style="--d:1.9s">تذكير محرج، أو ولا تذكير</li></ul></div>
+  <div class="card sl" style="--d:3s;border-color:var(--teal2)"><h3 class="t2">مع دفترجي</h3><ul><li class="r" style="--d:3.6s">بتبعت الكشف وبس</li><li class="r" style="--d:4.1s">كل اسم مع زبونه، ومعه السبب</li><li class="r" style="--d:4.6s">بتعرف مين عليه وقديش، هلأ</li><li class="r" style="--d:5.1s">تذكير مهذّب بموافقتك</li></ul></div></div></section>
+
+<section class="scene" id="r_who"><h2 class="r">مين بيستفيد؟</h2><div class="who"><div class="card p" style="--d:.5s"><div class="i">🏪</div><h3>صاحب المحل</h3><p>وقته إله، ومصاريه ما بتضيع بين السطور</p></div><div class="card p" style="--d:1.7s"><div class="i">🤝</div><h3>الزبون</h3><p>دفعته بتنحسب، وما حدا بيطالبه بدين دفعه</p></div><div class="card p" style="--d:2.9s"><div class="i">🏘️</div><h3>الحارة</h3><p>البيع على الدفتر بيضل… بس بثقة وبدون خلاف</p></div></div>
+  <div class="mid r" style="--d:4.6s;margin-top:46px;font-size:46px">ما بيحرّك مصاري · ما بيقرر عنك · ولا إشي بيصير بلا موافقتك</div></section>
+
+<section class="scene" id="r_end"><div class="logo p" style="font-size:230px">دفترجي</div><div class="bar" style="--d:.5s"></div><div class="tag r" style="--d:.8s;font-size:66px">دفترك مرتّب… وليلك إلك</div><div class="meta r" style="--d:1.8s">مسار المالية والتمويل الأصغر · بيانات اصطناعية 100%</div></section>
+
+<script>
+  // Every frame is a pure function of time: window.seek(seconds) draws it, so frames can be rendered in parallel.
+  let D, cur = null, imgs = {};
+  const $ = (id) => document.getElementById(id);
+  window.setup = (data) => { D = data; if (D.pdf) $("pdfimg").src = D.pdf; };
+  const ease = (x) => { x = Math.min(1, Math.max(0, x)); return x < .5 ? 4*x*x*x : 1 - Math.pow(-2*x + 2, 3) / 2; };
+  const last = (arr, t, key) => { let lo = 0, hi = arr.length - 1; while (lo < hi) { const m = (lo + hi + 1) >> 1; if (key(arr[m]) <= t) lo = m; else hi = m - 1; } return arr[lo]; };
+  function camAt(keys, t) {  // keys: [time, cx, cy, width] in the page's own pixels; moves take 1.1 s
+    let v = keys[0].slice(1);
+    for (const k of keys.slice(1)) { const e = ease((t - k[0]) / 1.1); v = v.map((a, i) => a + (k[i + 1] - a) * e); }
+    return v;
+  }
+  async function footage(scene, t, keys) {
+    const box = scene.querySelector(".cam"), img = box.querySelector("img");
+    const name = last(D.frames, t, f => f[1])[0];
+    if (img.dataset.n !== name) { img.dataset.n = name; img.src = D.framesUrl + name; await img.decode().catch(() => {}); }
+    const bw = box.clientWidth, bh = box.clientHeight; let [cx, cy, w] = camAt(keys, t); const h = w * bh / bw;
+    const x = Math.min(Math.max(cx - w/2, 0), D.W - w), y = Math.min(Math.max(cy - h/2, 0), Math.max(0, D.H - h)), s = bw / w;
+    img.style.width = D.W + "px"; img.style.transform = `translate(${-x*s}px,${-y*s}px) scale(${s})`;
+  }
+  window.seek = async (T) => {
+    const s = last(D.scenes, T, x => x.start), t = T - s.start, el = $(s.tpl || s.id);
+    if (cur !== s) {
+      document.querySelectorAll(".scene.on").forEach(e => e.classList.remove("on")); el.classList.add("on"); cur = s;
+      if (s.tpl === "clip") { $("cn").textContent = s.n; $("ch").textContent = s.h; $("cs").textContent = s.s; }
+      el.querySelectorAll("[data-key]").forEach(e => e.dataset.count = D.stats[e.dataset.key]);
+      el.querySelectorAll("[data-text]").forEach(e => e.textContent = D.stats[e.dataset.text]);
+      await document.fonts.ready;
+    }
+    const inn = s.cutIn ? 1 : ease(t / .4), out = s.cutOut ? 1 : ease((s.dur - t) / .4);
+    el.style.opacity = Math.min(inn, out);
+    $("grid").style.backgroundPosition = `${(T * 9) % 80}px ${(T * 5) % 80}px`;
+    $("night").style.opacity = (D.nightUntil && T < D.nightUntil + 1) ? 1 - ease(T - D.nightUntil) : 0;
+    let animT = t;
+    if (s.id === "live") {
+      const ft = t + s.from, c = last(D.captions, ft, x => x.t);
+      if ($("ln").textContent !== c.n || $("la").textContent !== c.a) { $("ln").textContent = c.n; $("ln").className = "n " + (c.k || ""); $("la").textContent = c.a; $("lb").textContent = c.b; }
+      animT = Math.max(0, ft - c.t); const sec = Math.floor(t); $("lc").textContent = `${String(Math.floor(sec/60)).padStart(2,"0")}:${String(sec%60).padStart(2,"0")}`;
+      await footage(el, ft, D.cam);
+    } else if (s.tpl === "clip") await footage(el, Math.min(s.from + t * s.speed, s.to), s.cam);
+    for (const a of document.getAnimations()) { a.pause(); a.currentTime = animT * 1000; }
+    el.querySelectorAll("[data-count]").forEach(e => { const p = Math.min(1, Math.max(0, (t - e.dataset.delay) / 1.3)); e.textContent = (e.dataset.count * (1 - Math.pow(1 - p, 3))).toFixed(e.dataset.dec || 0); });
+  };
+</script>
+</body>
+</html>
