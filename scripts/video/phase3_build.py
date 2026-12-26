@@ -27,6 +27,19 @@ TYPE = [861, 484, 1010]  # the same, lower: the box where the owner types is in 
 load = lambda n: json.loads((TAKE / n).read_text())
 frames, marks, events = load("frames.json"), {s["name"]: s["t"] for s in load("scenes.json")}, load("events.json")
 stats = load("stats.json") if (TAKE / "stats.json").exists() else {"rows": 273, "linked": 34, "cleared": 612, "time": "؟"}
+LEAD, TAIL = 0.6, 0.7  # quiet around each spoken line
+
+
+def spoken() -> dict[str, tuple[Path, float]]:
+    """Scene id -> (sound file, seconds) of the reel's voice-over, when the take has one (scripts/video/voice.py)."""
+    if KIND != "reel" or not (TAKE / "voice").exists():
+        return {}
+    secs = lambda f: float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(f)]))
+    names = json.loads((HERE / "voice_lines.json").read_text())
+    return {k: (f, secs(f)) for i, k in enumerate(names) if (f := TAKE / "voice" / f"{i:02d}.wav").exists()}
+
+
+VOICE = spoken()
 
 HAND, TEST = "hand", "test"
 CAPTIONS = {
@@ -92,7 +105,13 @@ def reel():
 def timeline():
     d = demo() if KIND == "demo" else reel()
     clock = 0.0
+    assert set(VOICE) <= {s["id"] for s in d["scenes"]}, "a spoken line has no scene"
     for s in d["scenes"]:
+        if s["id"] in VOICE:  # a scene lasts at least as long as its line
+            longer = max(s["dur"], LEAD + VOICE[s["id"]][1] + TAIL)
+            if "speed" in s:
+                s["speed"] *= s["dur"] / longer
+            s["dur"] = longer
         s["start"], s["dur"] = round(clock, 4), round(s["dur"], 4)
         clock += s["dur"]
     d.update(frames=frames, framesUrl=(TAKE / "frames").as_uri() + "/", W=W, H=H, stats=stats, total=clock,
@@ -172,8 +191,16 @@ async def main():
     from sfx import render
     render(sounds(d), d["total"], str(sfx))
     vol = "0.34" if KIND == "demo" else "0.6"
-    ff("-i", str(silent), "-i", str(music), "-i", str(sfx), "-map", "0:v", "-c:v", "copy", "-filter_complex",
-       f"[1:a]volume={vol}[m];[2:a]volume=1.2[k];[m][k]amix=inputs=2:normalize=0:duration=first,loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000[a]",
+    says = [(f, int((at[k] + LEAD) * 1000)) for k, (f, _) in VOICE.items()]
+    mix = f"[1:a]volume={vol}[m];[2:a]volume={0.6 if says else 1.2}[k];"
+    if says:  # the music steps back while he speaks
+        mix += "".join(f"[{i + 3}:a]aformat=channel_layouts=stereo:sample_rates=48000,adelay={ms}:all=1[v{i}];" for i, (_, ms) in enumerate(says))
+        mix += "".join(f"[v{i}]" for i in range(len(says))) + f"amix=inputs={len(says)}:normalize=0,volume=1.5,apad,asplit[v][key];"
+        mix += "[m]aformat=sample_rates=48000[m1];[m1][key]sidechaincompress=threshold=0.02:ratio=9:attack=60:release=600[md];[md][k][v]amix=inputs=3"
+    else:
+        mix += "[m][k]amix=inputs=2"
+    ff("-i", str(silent), "-i", str(music), "-i", str(sfx), *(x for f, _ in says for x in ("-i", str(f))), "-map", "0:v", "-c:v", "copy",
+       "-filter_complex", mix + ":normalize=0:duration=first,loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000[a]",
        "-map", "[a]", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", str(OUT))
     for f in (*segs, lst, silent, music, sfx):
         f.unlink()
