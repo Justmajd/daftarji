@@ -31,7 +31,7 @@ LEAD, TAIL = 0.6, 0.7  # quiet around each spoken line
 
 
 def spoken() -> dict[str, tuple[Path, float]]:
-    """Scene id -> (sound file, seconds) of the reel's voice-over, when the take has one (scripts/video/voice.py)."""
+    """Scene id -> (sound file, seconds) of the reel's voice-over, when the take has one (scripts/video/voice_booth.py)."""
     if KIND != "reel" or not (TAKE / "voice").exists():
         return {}
     secs = lambda f: float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(f)]))
